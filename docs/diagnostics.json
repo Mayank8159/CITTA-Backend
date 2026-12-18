@@ -1,0 +1,28 @@
+{
+  "version": "eb37561fef57bd24",
+  "neural": {
+    "exact": 0.16666666666666666,
+    "precision": 0.225,
+    "recall": 0.2638888888888889,
+    "macro": 0.2333333333333333,
+    "micro": 0.37037037037037035,
+    "brier": 0.2875019592289481,
+    "batch_ms": 5.871300003491342
+  },
+  "tfidf": {
+    "exact": 0.16666666666666666,
+    "precision": 0.23611111111111108,
+    "recall": 0.3333333333333333,
+    "macro": 0.27619047619047615,
+    "micro": 0.5833333333333334,
+    "brier": 0.19183053573469525,
+    "batch_ms": 5.939900001976639
+  },
+  "baseline_bytes": 5316,
+  "response_tokens_per_second": 231.73866240253386,
+  "repetition": 0.0,
+  "exact": 0.16666666666666666,
+  "self_retrieval_at_one": 1.0,
+  "retrieval_ms": 0.03919997834600508,
+  "calculator_accuracy": 1.0
+}

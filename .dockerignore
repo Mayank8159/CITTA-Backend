@@ -1,0 +1,7 @@
+**
+!backend/app/*.py
+!backend/requirements-inference.txt
+!runs/nano/D/GRU/17/model.pt
+!runs/nano/D/GRU/17/tokenizer.json
+!runs/nano/D/GRU/17/manifest.json
+!runs/nano/D/GRU/17/sha256

@@ -1,0 +1,35 @@
+name: Approved Lambda deployment
+on:
+  workflow_dispatch:
+    inputs:
+      approved_sha256:
+        required: true
+        type: string
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  deploy:
+    environment: production
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/setup-sam@v2
+      - name: Verify approved inference bundle
+        env:
+          URL: ${{ secrets.BUNDLE_HTTPS_URL }}
+          SHA: ${{ inputs.approved_sha256 }}
+        run: |
+          [[ "$SHA" =~ ^[a-f0-9]{64}$ ]]
+          curl --proto '=https' --fail --silent --show-error "$URL" -o model.zip
+          echo "$SHA  model.zip" | sha256sum -c -
+          unzip model.zip 'runs/nano/D/GRU/17/*'
+          sam build -t infrastructure/template.yaml
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.DEPLOY_ROLE }}
+          aws-region: ap-south-1
+      - env:
+          ORIGIN: ${{ vars.ORIGIN }}
+          EMAIL: ${{ secrets.ALERT_EMAIL }}
+        run: sam deploy --stack-name citta --resolve-image-repos --resolve-s3 --capabilities CAPABILITY_IAM --parameter-overrides "Origin=$ORIGIN" "AlertEmail=$EMAIL"

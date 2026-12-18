@@ -1,0 +1,6 @@
+torch
+fastapi
+tokenizers==0.22.2
+mangum
+boto3
+numpy

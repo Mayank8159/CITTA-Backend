@@ -1,0 +1,103 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: CITTA bounded research inference
+Parameters:
+  Origin:
+    Type: String
+    AllowedPattern: 'https://[a-zA-Z0-9.-]+'
+  AlertEmail:
+    Type: String
+  Memory:
+    Type: Number
+    Default: 1024
+    AllowedValues: [512, 1024, 1536, 2048]
+Resources:
+  Access:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      GenerateSecretString:
+        ExcludePunctuation: true
+        PasswordLength: 48
+  State:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: owner, AttributeType: S}]
+      KeySchema: [{AttributeName: owner, KeyType: HASH}]
+  Artifacts:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire
+            Status: Enabled
+            ExpirationInDays: 30
+  Gateway:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 4
+        ThrottlingRateLimit: 2
+  Inference:
+    Type: AWS::Serverless::Function
+    Metadata:
+      DockerContext: ..
+      Dockerfile: infrastructure/Dockerfile.lambda
+      DockerTag: nano
+    Properties:
+      PackageType: Image
+      Architectures: [x86_64]
+      MemorySize: !Ref Memory
+      Timeout: 24
+      ReservedConcurrentExecutions: 2
+      AutoPublishAlias: live
+      Environment:
+        Variables:
+          CITTA_TABLE: !Ref State
+          CITTA_ORIGINS: !Ref Origin
+          CITTA_TOKENS: !Sub '{{resolve:secretsmanager:${Access}:SecretString}}'
+          CITTA_THREADS: '1'
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:PutItem]
+              Resource: !GetAtt State.Arn
+      Events:
+        Proxy:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Gateway
+            Path: /{proxy+}
+            Method: ANY
+            PayloadFormatVersion: '2.0'
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${Inference}'
+      RetentionInDays: 7
+  Budget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: {Amount: 5, Unit: USD}
+      NotificationsWithSubscribers:
+        - Notification: {NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 80, ThresholdType: PERCENTAGE}
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref AlertEmail
+Outputs:
+  Endpoint:
+    Value: !Sub 'https://${Gateway}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
+  Function:
+    Value: !Ref Inference
+  Secret:
+    Value: !Ref Access
+  Bucket:
+    Value: !Ref Artifacts

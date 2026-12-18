@@ -1,0 +1,1 @@
+{"version":"2.0","routeKey":"$default","rawPath":"/ready","rawQueryString":"","headers":{"host":"localhost"},"requestContext":{"http":{"method":"GET","path":"/ready","sourceIp":"127.0.0.1","protocol":"HTTP/1.1"}},"isBase64Encoded":false}

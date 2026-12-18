@@ -1,0 +1,3 @@
+# NEURAL NETWORKS
+
+Run `python -c "from training.education import xor; print(xor())"` to see a two-layer tanh network learn XOR. In vanilla(), the recurrent gradient includes the next step's contribution multiplied by the transposed recurrent matrix. Multiplication by 1 − h² differentiates tanh. The finite difference test checks a recurrent weight. Switch --cell between RNN, GRU and LSTM to compare a direct update, gated interpolation and a separate memory cell in PyTorch.

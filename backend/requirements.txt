@@ -1,0 +1,9 @@
+-r requirements-inference.txt
+uvicorn
+pytest
+httpx
+psutil
+scikit-learn
+ruff
+onnx
+onnxruntime

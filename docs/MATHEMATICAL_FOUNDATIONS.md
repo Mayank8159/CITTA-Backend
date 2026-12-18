@@ -1,0 +1,3 @@
+# MATHEMATICAL FOUNDATIONS
+
+For a correct token with probability p, loss is −log p. Perplexity is exp of mean token loss. BCE scores each affect target independently. Class cross entropy scores the stimulus and policy. State error adds squared affect and tone residuals. AdamW adjusts weights using gradients clipped to norm 1. The five coefficients in --loss-weights follow language, emotion, stimulus, state and policy order. Equal defaults are exploratory. Zero a coefficient to exclude that target. A lower training loss alone says little about new prompts.

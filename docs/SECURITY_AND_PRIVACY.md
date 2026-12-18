@@ -1,0 +1,5 @@
+# SECURITY AND PRIVACY
+
+Local access requires a random bearer token in CITTA_TOKENS. Comma-separated distinct tokens map to independent SHA-256 storage keys. Each token is a capability. Anyone who knows it can read and delete that owner's data. Rotating it changes the storage partition. There is no password recovery or account lifecycle. Model metadata is public. Training runs only via local CLI. Browser authentication stays in memory. Use HTTPS beyond loopback.
+
+Do not enter sensitive information. SQLite stores plaintext. Session deletion removes associated active records but does not securely erase disk pages or backup copies. The research server uses conditional writes, bounded histories and exact allowed origins. It does not provide production moderation, body-size enforcement before parsing, abuse monitoring, automatic expiration, robust identity management or a full dependency audit. Its generated-output regex is only a basic check. No user text or ratings enter training. Do not expose this configuration to the public pending review. Use a disposable database during tests.
