@@ -1,35 +1,75 @@
 # CITTA Backend
 
-FastAPI service, PyTorch training code and AWS Lambda infrastructure for Cognitive Intelligence through Transient Thought Architecture. The [Vercel frontend](https://citta-rose.vercel.app/) is maintained separately.
+**Cognitive Intelligence through Transient Thought Architecture**
+
+CITTA is an experimental conversational AI backend built with FastAPI and PyTorch. It combines a recurrent conversation state with a small language model, arithmetic, a limited set of astronomy facts, and saved-note retrieval.
+
+[Frontend](https://citta-rose.vercel.app/) | [API reference](docs/API_CONTRACT.md) | [Training guide](docs/FREE_TRAINING_GUIDE.md) | [Experiment results](docs/IMPLEMENTATION_PROGRESS.md)
+
+## Project status
+
+| Model | Status | Evidence |
+| --- | --- | --- |
+| Nano | Deployed on AWS Lambda in Sydney for authenticated research | [Deployment checks](docs/IMPLEMENTATION_PROGRESS.md) and [local benchmark](docs/results/nano-deployment-benchmark.json) |
+| Small | Local pilot with 2,025,367 parameters | [125 training steps and synthetic test results](docs/results/small-pilot.json) |
+
+The models train on synthetic examples. They can misunderstand questions and generate incorrect answers. Treat simulated emotion as model state. Avoid sensitive data and review the [security and privacy limitations](docs/SECURITY_AND_PRIVACY.md) before deploying.
 
 ## Run locally
 
-From the repository root with Python 3.13 in PowerShell, create an environment on first use.
+Use Python 3.13 and PowerShell from the repository root. The frontend lives in a separate project. This setup runs on CPU without an AWS account.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r backend/requirements.txt
-python -m training.cli smoke-test
-```
-
-Skip smoke-test if you already have a trained export in runs/nano/D/GRU/17. Running it replaces the default joint checkpoint. Model weights and user data stay outside Git.
-
-```powershell
+python -m training.cli smoke-test --root runs/quickstart
+$env:CITTA_MODEL = "runs/quickstart/nano/D/GRU/17"
 $env:CITTA_TOKENS = python -c "import secrets; print(secrets.token_urlsafe(32))"
-$env:CITTA_TOKENS | Set-Clipboard
+python -m pytest backend -q
 python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Visit [Swagger](http://127.0.0.1:8000/docs). Pass the clipboard value as a bearer token, then clear the clipboard. Save the token privately if you want continued access to the same sessions. The service reads process environment variables. The example file documents them and is not loaded automatically.
+The smoke test creates a small demonstration checkpoint. It replaces previous files in the quickstart directory. To use a trained export instead, set `CITTA_MODEL` to its directory. Git excludes weights, session databases and credentials. The service reads process environment variables directly. See [the configuration example](.env.example).
 
-## Verification
+Open [readiness](http://127.0.0.1:8000/ready) to confirm the model loaded. Browse [Swagger UI](http://127.0.0.1:8000/docs) for the full API.
 
-Run `python -m pytest backend -q` after exporting Nano. Check `GET /health` for HTTP status and `GET /ready` for model readiness. See [API contract](docs/API_CONTRACT.md), [training](docs/FREE_TRAINING_GUIDE.md), [results](docs/RESEARCH_EVALUATION.md) and [security limitations](docs/SECURITY_AND_PRIVACY.md).
+## Try a conversation
 
-The default model is a synthetic research experiment. Its simulated affect is a computational signal. Replies are unreliable. [AWS deployment](docs/AWS_DEPLOYMENT.md) requires container testing, security review and [cost approval](docs/COST_ESTIMATION.md). Publishing this repository does not start an API or change Vercel.
+To use the same token from a second PowerShell window, run `$env:CITTA_TOKENS | Set-Clipboard` in the first window **before** starting Uvicorn. Then run the following in the second window. Skip the clipboard step on shared machines.
 
-## Automation
+```powershell
+$api = "http://127.0.0.1:8000"
+$headers = @{ Authorization = "Bearer $(Get-Clipboard)" }
+Set-Clipboard -Value " "
+$session = Invoke-RestMethod "$api/sessions" -Method Post -Headers $headers -ContentType application/json -Body '{}'
+$body = @{
+    session_id = $session.id
+    message = "2 + 3 * 4"
+    previous_state = @{ step = 0 }
+} | ConvertTo-Json
+$reply = Invoke-RestMethod "$api/chat" -Method Post -Headers $headers -ContentType application/json -Body $body
+$reply.response
+Invoke-RestMethod "$api/sessions/$($session.id)" -Method Delete -Headers $headers
+```
 
-The manual research and deployment workflows are inactive examples in infrastructure/workflow-templates. Review permissions and production approvals before enabling either template.
+The expected result is 14. For a follow-up, keep the session and pass `$reply.transition.current.step` as the next step. Anyone with the bearer token can access that owner's data. Keep it out of frontend source and Git.
+
+## Repository guide
+
+| Path | Contents |
+| --- | --- |
+| [backend/app](backend/app/) | HTTP routes, inference, tools, storage and Lambda handler |
+| [backend/tests](backend/tests/) | API, model, training and deployment checks |
+| [training](training/) | Data generation, training, evaluation and benchmarks |
+| [notebooks](notebooks/) | Colab and Kaggle training notebooks |
+| [infrastructure](infrastructure/) | Lambda image, SAM template, pricing and deployment verification |
+| [docs](docs/) | Architecture, experiments and operating instructions |
+| [docs/results](docs/results/) | Machine-readable evaluation reports |
+
+## Training and deployment
+
+Start with the [architecture](docs/CITTA_ARCHITECTURE.md) and [dataset registry](docs/DATASET_REGISTRY.md). Follow the [training guide](docs/FREE_TRAINING_GUIDE.md) to reproduce the dialogue experiments. Compare [evaluation methods](docs/RESEARCH_EVALUATION.md) before interpreting scores.
+
+Review the [AWS deployment guide](docs/AWS_DEPLOYMENT.md) and [cost estimates](docs/COST_ESTIMATION.md) before provisioning resources. Deployment is manual. The [workflow templates](infrastructure/workflow-templates/) are inactive examples. Pushing code does not deploy the API or modify the Vercel frontend.

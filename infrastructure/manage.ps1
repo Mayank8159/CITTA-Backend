@@ -1,4 +1,4 @@
-param([ValidateSet('local','review','deploy','rollback','cleanup')][string]$Action='local',[string]$Region='ap-south-1',[string]$Function,[string]$Version)
+param([ValidateSet('local','review','deploy','rollback','cleanup')][string]$Action='local',[string]$Region='ap-southeast-2',[string]$Function,[string]$Version)
 $ErrorActionPreference='Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 switch ($Action) {

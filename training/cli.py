@@ -16,6 +16,7 @@ from torch.nn import functional as F
 
 from backend.app.model import MindMomentEngine, presets, profiles
 from training.corpus import prepare, trajectories
+from training.dialogues import dialogues
 
 examples = [
     (
@@ -130,10 +131,21 @@ def main():
     ).items():
         p.add_argument("--" + k, type=type(v), default=v)
     p.add_argument("--registry", type=Path)
+    p.add_argument("--dialogues", action="store_true")
     p.add_argument("--loss-weights", nargs=5, type=float, default=[1.0] * 5)
     p.add_argument("--resume", action="store_true")
+    p.add_argument(
+        "--patience",
+        type=int,
+        default=0,
+        help="Stop after N validation checks without lower token loss (0 disables)",
+    )
     p.add_argument("--init", type=Path)
     args = p.parse_args()
+    if args.patience < 0 or (
+        args.patience and args.stage not in ("joint", "train-chat", "pretrain")
+    ):
+        p.error("Use nonnegative patience for joint, train-chat or pretrain")
     torch.set_num_threads(args.threads)
     torch.manual_seed(args.seed)
     v, d, n, heads, limit = profiles[args.profile]
@@ -153,6 +165,17 @@ def main():
         )
         return
     folder = Path(args.root) / args.profile / args.mode / args.cell / str(args.seed)
+    if args.dialogues:
+        if args.registry:
+            p.error("Choose one corpus")
+        folder = (
+            Path(args.root)
+            / "dialogues"
+            / args.profile
+            / args.mode
+            / args.cell
+            / str(args.seed)
+        )
     folder.mkdir(parents=True, exist_ok=True)
     provenance = {}
     if args.registry:
@@ -164,15 +187,15 @@ def main():
             dict(nano=512, small=2048, medium=4096, large=8192)[args.profile],
         )
     else:
-        rows = data()
+        rows = dialogues() if args.dialogues else data()
         (folder / "trajectories.json").write_text(
             json.dumps(list(trajectories(args.seed)))
         )
     file = folder / "data.json"
     file.write_text(json.dumps(rows))
     manifest = dict(
-        name="citta-synthetic-v1",
-        source="training/cli.py",
+        name="citta-dialogues-v1" if args.dialogues else "citta-synthetic-v1",
+        source="training/dialogues.py" if args.dialogues else "training/cli.py",
         license="original project examples only",
         bytes=file.stat().st_size,
         sha256=digest(file),
@@ -188,6 +211,13 @@ def main():
             license=provenance["license"],
             source="private registry",
         )
+    if args.dialogues:
+        manifest.update(
+            synthetic=True,
+            topics=len({r["topic"] for r in rows}),
+            split_counts={k: len(v) for k, v in manifest["splits"].items()},
+            schema="q, a, prior, memory, topic, group, split, label, action, synthetic",
+        )
     (folder / "manifest.json").write_text(json.dumps(manifest))
     if args.stage == "prepare-data":
         return
@@ -197,14 +227,21 @@ def main():
     if args.stage == "train-tokenizer":
         return
     config = dict(profile=args.profile, cell=args.cell, mode=args.mode)
+    if args.dialogues:
+        config["encoded_prompt"] = True
     device = args.device
     model = MindMomentEngine(**config).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=0.003)
-    scheduler = torch.optim.lr_scheduler.StepLR(opt, 100, 0.8)
+    scheduler = torch.optim.lr_scheduler.StepLR(
+        opt, 400 if args.dialogues else 100, 0.8
+    )
     stage = (
         "joint" if args.stage in ["smoke-test", "evaluate", "export"] else args.stage
     )
     path = folder / (stage + ".pt")
+    best_path = folder / (stage + ".best.pt")
+    best_loss = math.inf
+    stale = 0
     start = 0
     if args.resume or args.init or args.stage in ["evaluate", "export"]:
         state = torch.load(args.init or path, map_location="cpu", weights_only=True)
@@ -219,6 +256,14 @@ def main():
             opt.load_state_dict(state["optimizer"])
             scheduler.load_state_dict(state["scheduler"])
             start = state["step"]
+            if args.patience:
+                if "selection" in state:
+                    best_loss, stale = state["selection"]
+                    if not best_path.exists():
+                        raise ValueError("Resume with the matching best checkpoint")
+                else:
+                    best_loss = state["metrics"]["loss"]
+                    save(state, best_path)
             torch.set_rng_state(state["rng"])
             if device == "cuda" and state["cuda"] is not None:
                 torch.cuda.set_rng_state(state["cuda"])
@@ -229,14 +274,23 @@ def main():
                 [torch.tensor(i, device=device) for i in items], batch_first=True
             )
 
-        qs = [[1] + tok.encode(r["q"]).ids[: limit // 2 - 2] + [4] for r in records]
+        def prompt(text):
+            text = " " + text if args.dialogues and stage != "pretrain" else text
+            return [1] + tok.encode(text).ids[: limit // 2 - 2] + [4]
+
+        qs = [prompt(r["q"]) for r in records]
+        # The encoder sees the entire question. Start each conditioned reply
+        # at the same position so its length doesn't depend on prompt length.
+        prefixes = (
+            [[4] for _ in records] if args.dialogues and stage != "pretrain" else qs
+        )
         full = [
             q + tok.encode(r["a"]).ids[: limit - len(q)] + [2]
-            for q, r in zip(qs, records)
+            for q, r in zip(prefixes, records)
         ]
         y = pad(full)[:, 1:].clone()
         if stage != "pretrain":
-            for target, q in zip(y, qs):
+            for target, q in zip(y, prefixes):
                 target[: len(q) - 1] = 0
         return (
             pad(qs),
@@ -244,20 +298,37 @@ def main():
             y,
             torch.tensor([r["label"] for r in records], device=device),
             torch.tensor([r["action"] for r in records], device=device),
+            pad([prompt(r["prior"]) if r.get("prior") else [0] for r in records]),
+            pad(
+                [
+                    tok.encode(r["memory"]).ids[:limit] if r.get("memory") else [0]
+                    for r in records
+                ]
+            ),
         )
 
     sets = {s: batch([rows[i] for i in ids]) for s, ids in manifest["splits"].items()}
     targets = torch.tensor(list(presets.values()), device=device)
 
     def losses(items):
-        q, x, y, label, a = items
+        q, x, y, label, a, prior, memory = items
         h = torch.zeros(len(q), 128, device=device)
         if args.cell == "LSTM":
             h = (h, h)
         old = targets[0].expand(len(q), 6)
         mem = torch.zeros_like(q)
-        # Two successive stimuli form a truncated recurrent training window.
-        if stage != "pretrain":
+        if args.dialogues and stage != "pretrain":
+            # Reset individual rows at episode boundaries, including the LSTM cell.
+            mask = prior.any(1, keepdim=True)
+            _, previous, affect, *_ = model.moment(prior, mem, old, h)
+            h = (
+                tuple(v * mask for v in previous)
+                if isinstance(previous, tuple)
+                else previous * mask
+            )
+            old = torch.where(mask, affect, old)
+            mem = memory
+        elif stage != "pretrain":
             _, h, old, *_ = model.moment(q.roll(1, 0), mem, old, h)
             mem = q.roll(1, 0)
         c, h, e, u, i, policy_logits, f = model.moment(q, mem, old, h)
@@ -323,7 +394,22 @@ def main():
                     epoch=step * args.batch * args.accumulate / len(sets["train"][0]),
                     metrics=metrics,
                 )
+                if args.patience:
+                    improved = metrics["loss"] < best_loss
+                    if improved:
+                        best_loss = metrics["loss"]
+                        stale = 0
+                    else:
+                        stale += 1
+                    state["selection"] = (best_loss, stale)
+                    if improved:
+                        save(state, best_path)
                 save(state, path)
+                if args.patience and stale >= args.patience:
+                    print(
+                        f"Stopped at step {step}. Best validation loss {best_loss:.5f}"
+                    )
+                    break
     if args.stage == "evaluate":
         print(evaluate("test"))
     if args.stage in ["export", "smoke-test"]:

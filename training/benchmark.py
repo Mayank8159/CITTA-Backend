@@ -73,7 +73,7 @@ def run():
             mode, cell, seed = file.parts[-4:-1]
             rows.append(dict(mode=mode, cell=cell, seed=seed, **metrics))
     (root / "experiments.json").write_text(json.dumps(rows))
-    Path("docs/benchmarks.json").write_text(
+    Path("docs/results/benchmarks.json").write_text(
         json.dumps(dict(results=results, runs=rows), indent=2)
     )
     print(results)

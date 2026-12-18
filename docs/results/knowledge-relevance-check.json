@@ -1,0 +1,37 @@
+[
+  {
+    "version": "8476fd2108e61616",
+    "split": "test",
+    "results": {
+      "supported": {
+        "n": 12,
+        "first": 11,
+        "both": 10
+      },
+      "clarify": {
+        "n": 6,
+        "first": 6,
+        "both": 6
+      },
+      "unknown": {
+        "n": 12,
+        "first": 12,
+        "both": 12
+      }
+    },
+    "misses": [
+      [
+        "is this conversation saved",
+        "privacy",
+        "I cannot verify that here. What source are you using?",
+        "Check who published the claim and look for independent evidence."
+      ],
+      [
+        "why train a language model",
+        "learning",
+        "Learning adjusts a model using examples and feedback.",
+        "For example, a long word may split into several tokens."
+      ]
+    ]
+  }
+]

@@ -9,7 +9,7 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 
-from .inference import cognitive, load, rank, respond, root, vector
+from .inference import cognitive, encode_message, load, rank, respond, root, vector
 from .model import actions, keys, presets, profiles
 from .storage import Document, owner, uid
 
@@ -113,7 +113,12 @@ def ready():
 
 @app.get("/capabilities")
 def capabilities():
-    return dict(chat="synthetic", simulation=True, online_training=False)
+    return dict(
+        chat="synthetic",
+        simulation=True,
+        online_training=False,
+        tools=["calculator", "solar_system", "semantic_recall"],
+    )
 
 
 @app.get("/models")
@@ -248,6 +253,7 @@ def chat(b: Chat, d: DB, request: Request):
             title=b.message[:42],
             description=b.message + " " + reply["response"],
             kind="episodic",
+            subject=reply.get("subject"),
             tags=[max(reply["state"], key=reply["state"].get), reply["action"]],
             timestamp=now(),
             relevance=1,
@@ -348,21 +354,8 @@ def stimuli():
 def predict(b: Prompt):
     model, tok, _ = load()
     with torch.inference_mode():
-        return vector(
-            model.emotion(
-                model.encode(
-                    torch.tensor(
-                        [
-                            [1]
-                            + tok.encode(b.message.lower()).ids[: model.limit - 2]
-                            + [4]
-                        ]
-                    )
-                )
-            )
-            .sigmoid()[0]
-            .tolist()
-        )
+        prompt = torch.tensor([encode_message(model, tok, b.message)])
+        return vector(model.emotion(model.encode(prompt)).sigmoid()[0].tolist())
 
 
 @app.get("/emotions/history")

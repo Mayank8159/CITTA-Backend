@@ -5,7 +5,7 @@ import urllib.request
 
 
 def read(service):
-    url = f"https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/{service}/current/ap-south-1/index.json"
+    url = f"https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/{service}/current/ap-southeast-2/index.json"
     with urllib.request.urlopen(url, timeout=35) as response:
         doc = json.load(response)
     for sku, entry in doc["terms"]["OnDemand"].items():

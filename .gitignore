@@ -18,3 +18,19 @@ __pycache__/
 runs/
 *.zip
 datasets/raw/
+
+# Local assistant settings and AWS setup preferences
+/.cursor/
+/.kiro/
+/.codex/
+/.agents/
+/AGENTS.md
+/CLAUDE.md
+
+# Private deployment inputs and training outputs
+*.key
+*.p12
+*.safetensors
+*.pth
+*.ckpt
+*.sqlite3*

@@ -1,0 +1,192 @@
+[
+  {
+    "version": "09c7471dc50296f1",
+    "split": "validation",
+    "results": {
+      "supported": {
+        "n": 12,
+        "first": 4,
+        "both": 4
+      },
+      "clarify": {
+        "n": 6,
+        "first": 2,
+        "both": 2
+      },
+      "unknown": {
+        "n": 12,
+        "first": 3,
+        "both": 2
+      }
+    },
+    "misses": [
+      [
+        "why do we need memory",
+        "memory",
+        "I do not have enough information to know that.",
+        "You could check a reliable source for the latest details."
+      ],
+      [
+        "what is attention used for",
+        "attention",
+        "Memory keeps information available for later use.",
+        "For example, a previous message can help explain a follow-up."
+      ],
+      [
+        "i struggle with concentration",
+        "focus",
+        "Learning adjusts a model using examples and feedback.",
+        "For example, a prediction error can guide a weight update."
+      ],
+      [
+        "will you keep this chat",
+        "privacy",
+        "I simulate emotions. I do not experience feelings.",
+        "A joy score is a number that can influence my reply."
+      ],
+      [
+        "i need debugging tips",
+        "code",
+        "Start with a task small enough to finish in five minutes.",
+        "For example, open the document and write one sentence."
+      ],
+      [
+        "how do i revise effectively",
+        "study",
+        "Choose one priority and break it into small steps.",
+        "For example, a pronoun can draw attention to an earlier noun."
+      ],
+      [
+        "explain training a model",
+        "learning",
+        "Affect is a changing pattern of emotional signals.",
+        "For example, a calmness score can rise after reassurance."
+      ],
+      [
+        "i failed another exam",
+        "failure",
+        "I can listen. What would you like to share?",
+        "Take your time. You can say as much or as little as you want."
+      ],
+      [
+        "can you do that",
+        "clarify",
+        "I cannot verify that here. What source are you using?",
+        "Check who published the claim and look for independent evidence."
+      ],
+      [
+        "how about this",
+        "clarify",
+        "A rating records feedback for later review.",
+        "A rating does not immediately change my model weights."
+      ],
+      [
+        "what now",
+        "clarify",
+        "I am CITTA, a small experimental language model.",
+        "I use text, memory and changing state to generate replies."
+      ],
+      [
+        "can you take care of it",
+        "clarify",
+        "Which part did I get wrong?",
+        "Share the incorrect detail and I can try to correct it."
+      ],
+      [
+        "what is the distance to mars",
+        "unknown",
+        "I can answer simple questions, but I can make mistakes.",
+        "For example, a sound arises and gradually fades away."
+      ],
+      [
+        "when does the train arrive",
+        "unknown",
+        "I can answer simple questions, but I can make mistakes.",
+        "For example, a long word may split into several tokens."
+      ],
+      [
+        "who wrote hamlet",
+        "unknown",
+        "I can answer simple questions, but I can make mistakes.",
+        "For example, I can explain memory or calculate a small sum."
+      ],
+      [
+        "what is my birthday",
+        "unknown",
+        "I do not have enough information to know that.",
+        "Could you tell me what you mean?"
+      ],
+      [
+        "who will win the election",
+        "unknown",
+        "Which part feels unclear?",
+        "Tell me where you got stuck and we can take it slowly."
+      ],
+      [
+        "can you book a taxi",
+        "unknown",
+        "I simulate emotions. I do not experience feelings.",
+        "A joy score is a number that can influence my reply."
+      ],
+      [
+        "what is the price of a laptop",
+        "unknown",
+        "Pick one topic and test yourself without looking at your notes.",
+        "Try writing three questions and answering them from memory."
+      ],
+      [
+        "what is the best camera",
+        "unknown",
+        "I cannot verify that here. What source are you using?",
+        "Goodbye. Take care!"
+      ],
+      [
+        "who is leading the race",
+        "unknown",
+        "I can answer simple questions, but I can make mistakes.",
+        "For example, I can explain memory or calculate a small sum."
+      ],
+      [
+        "where is my wallet",
+        "unknown",
+        "Which part feels unclear?",
+        "Tell me where you got stuck and we can take it slowly."
+      ]
+    ]
+  },
+  {
+    "version": "8476fd2108e61616",
+    "split": "validation",
+    "results": {
+      "supported": {
+        "n": 12,
+        "first": 12,
+        "both": 12
+      },
+      "clarify": {
+        "n": 6,
+        "first": 5,
+        "both": 5
+      },
+      "unknown": {
+        "n": 12,
+        "first": 11,
+        "both": 11
+      }
+    },
+    "misses": [
+      [
+        "can you take care of it",
+        "clarify",
+        "I do not have enough information to know that.",
+        "You could check a reliable source for the latest details."
+      ],
+      [
+        "when does the train arrive",
+        "unknown",
+        "Could you tell me what you mean?",
+        "A rating records feedback for later review."
+      ]
+    ]
+  }
+]

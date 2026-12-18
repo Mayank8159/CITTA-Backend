@@ -1,5 +1,23 @@
 # DATASET REGISTRY
 
+## citta-intents-v1
+
+training/relevance_data.py supplies 420 original synthetic English question labels. These include 192 training questions reused from the two-turn dataset, 192 additional phrasings and 36 subject phrases. The 30 validation and 30 test prompts remain separate from fitting. The 20 stress questions live in training/stress_eval.py. The export records the hash of intents.json, which contains only the training pairs. No external corpus or private chat data was used.
+
+The classifier uses binary TF-IDF word, prefix and word-pair features. The model chooses a topic using regularized multinomial logistic regression. Rules for sparse lexical evidence, low score margins and missing referents can redirect a question toward uncertainty or clarification. These rules do not provide calibrated probabilities. The 32 topics share a small set of known response patterns. New names and multiple simultaneous intents can be lost when the question is normalized.
+
+## citta-six-turn-v1
+
+training/episodes.py constructs 144 synthetic training sessions, 24 validation sessions and 24 test sessions in English. Each asks about a topic, requests an example, corrects the topic, requests a follow-up, switches topic and requests another example. The three topics differ within a session. Each ordered triple appears in only one split. There are 12 subjects, with two appearances of each subject per position per evaluation split. Reuse of questions within a split and of the original response templates across splits limits the independence of these measurements.
+
+The trainer alternates batches of six complete conversations with batches of 16 shorter conversations sampled from 4,032 prior training pairs. The tokenizer stays fixed. Gradients pass through the six recurrent updates. At each step only earlier exchanges populate memory. Reference replies supply the training history. Evaluation uses the service's generated history. The manifest checksum covers both the new conversations and the short replay set.
+
+## citta-dialogues-v1
+
+training/dialogues.py defines original synthetic English examples covering 32 topics. Each has six training openings, one validation opening and one test opening. All turns derived from an opening remain in its split. Switches pair two openings within that split. Each training opening contributes an initial turn, two follow-up wordings and a topic change. This makes 768 base training examples. Six generated variations per example add 4,608 rows through extra words and changed preceding topics. These are correlated samples. Some phrasing is artificial. There are 64 distinct reference replies. Two further splits each contain 96 rows. No user records or third-party text were used.
+
+The model sees the prior user message, recurrent state and episodic text of the first turn. The training target for the second turn never enters the memory input. Only the first response is supplied as a reference during training. The conversation evaluator feeds back the actual generated reply. Inspect the generated manifest and data.json under the run directory for provenance and exact group membership.
+
 The included citta-synthetic-v1 corpus is generated locally from training/cli.py and requires no external download. There are 24 training prompts, six validation prompts and six test prompts. Each split covers all stimulus types. Repeated answer templates cross splits, so scores measure narrow interpolation. The tokenizer sees only training text. runs/nano/D/GRU/17 contains the manifest, normalized rows, tokenizer and generated trajectory examples. Trajectory rewards describe scripted reference choices. Training synthesizes two-step windows from rows separately.
 
 For reviewed JSONL, pass --registry path/to/registry.json to each CLI stage. A registry needs approved set to true, license, restrictions, version, source (local file or HTTPS), name, task and lowercase sha256. Place private files outside Git. Each line requires q, a, stimulus and action strings. Supply group for related records and split when official splits are available. Choose train, validation or test. The importer streams to a local cache, checks integrity, normalizes Unicode and whitespace, rejects simple personal-data patterns, drops duplicate normalized prompts, enforces group separation and writes 512-row shards. This filter cannot guarantee de-identification. Manually check consent, near duplicates and licenses. The loader batches up to 512, 2048, 4096 or 8192 examples by profile. Keep the separate registry run directory private. Only the built-in dataset was used for model training.

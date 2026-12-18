@@ -2,5 +2,7 @@ FROM public.ecr.aws/lambda/python:3.13
 COPY backend/requirements-inference.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu && pip install --no-cache-dir -r /tmp/requirements.txt
 COPY backend/app ./backend/app
-COPY runs/nano/D/GRU/17/model.pt runs/nano/D/GRU/17/tokenizer.json runs/nano/D/GRU/17/manifest.json runs/nano/D/GRU/17/sha256 ./runs/nano/D/GRU/17/
+COPY runs/active/model.pt runs/active/tokenizer.json runs/active/manifest.json runs/active/sha256 ./runs/active/
+ENV CITTA_MODEL=runs/active
+RUN python -c "from backend.app.inference import load; print(load()[2]['version'])"
 CMD ["backend.app.lambda_handler.handler"]

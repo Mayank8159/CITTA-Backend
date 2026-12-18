@@ -98,7 +98,7 @@ def run():
         / 100,
     )
     print(result)
-    Path("docs/diagnostics.json").write_text(json.dumps(result, indent=2))
+    Path("docs/results/diagnostics.json").write_text(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

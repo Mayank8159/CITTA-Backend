@@ -10,10 +10,16 @@ from fastapi import HTTPException
 from tokenizers import Tokenizer
 
 from .calculator import calculate
+from .knowledge import Answer, facts, recall, relevance, terms
 from .model import MindMomentEngine, actions, keys, presets
+from .relevance import route
 
 torch.set_num_threads(int(os.getenv("CITTA_THREADS", "2")))
-root = Path(os.getenv("CITTA_MODEL", "runs/nano/D/GRU/17"))
+# A locally selected release lives separately from all training outputs.
+active = Path("runs/active")
+root = Path(
+    os.getenv("CITTA_MODEL", str(active) if active.is_dir() else "runs/nano/D/GRU/17")
+)
 
 
 def digest(path):
@@ -34,6 +40,7 @@ def load():
             raise ValueError
         model = MindMomentEngine(**state["config"])
         model.load_state_dict(state.pop("weights"))
+        model.router = state.pop("router", None)
         return (
             model.eval(),
             Tokenizer.from_file(str(root / "tokenizer.json")),
@@ -62,9 +69,12 @@ def cognitive(e=None, step=0, action="reflect", context="Baseline state"):
 
 def rank(records, query, old):
     words = set(re.findall(r"\w+", query.lower()))
+    keywords = terms(query)
 
     def score(pair):
         i, r = pair
+        if r.get("kind") == "semantic":
+            return relevance(r, keywords)
         terms = set(re.findall(r"\w+", r["description"].lower()))
         return (
             len(words & terms) / math.sqrt(max(1, len(words) * len(terms)))
@@ -78,15 +88,77 @@ def rank(records, query, old):
     ]
 
 
+def dialogue_input(message, records, affect, focused):
+    """Resolve topic-free follow-ups against the last exchange."""
+    text = message.lower().strip().rstrip("?.!")
+    if focused:
+        words = set(re.findall(r"\w+", text))
+        filler = set(
+            "can could would you i we please me it that this a an the another one some of about on in how do get show give tell say provide explain elaborate expand more further detail details example examples bit go".split()
+        )
+        if (
+            words
+            and words <= filler
+            and (
+                words
+                & {
+                    "example",
+                    "examples",
+                    "more",
+                    "further",
+                    "elaborate",
+                    "expand",
+                    "detail",
+                    "details",
+                }
+                or re.search(r"\bgo\s+on\b", text)
+            )
+        ):
+            recent = next(
+                (r for r in records if r.get("kind", "episodic") == "episodic"), None
+            )
+            if recent:
+                prompt = (
+                    "give me an example"
+                    if words & {"example", "examples"}
+                    else "tell me more"
+                )
+                return prompt, recent["description"]
+    selected = rank(records, message, affect)
+    return message, selected[0]["description"] if selected else ""
+
+
+def encode_message(model, tok, message):
+    text = message.lower()
+    if model.encoded_prompt:
+        text = " " + " ".join(text.split()).rstrip("?.!")
+        text = text.replace(" i'm ", " i am ").replace(" what's ", " what is ")
+    return [1] + tok.encode(text).ids[: model.limit - 2] + [4]
+
+
 @torch.inference_mode()
 def respond(message, previous, hidden, records, alpha, variant):
     model, tok, meta = load()
-    prompt = [1] + tok.encode(message.lower()).ids[: model.limit - 2] + [4]
     old = previous["affect"]
-    selected = rank(records, message, old)
-    memory = (
-        tok.encode(selected[0]["description"]).ids[: model.limit] if selected else []
+    question, context = dialogue_input(
+        message, records, old, meta.get("focused", False)
     )
+    calculation = calculate(message)
+    tool = (
+        Answer(calculation, "calculator")
+        if calculation
+        else recall(message, records) or facts(message, records)
+    )
+    routing = None
+    if model.router and not tool:
+        # Free-standing questions are normalized. Retain memory and the
+        # original follow-up behavior when the current topic is implicit.
+        if context and question in ("give me an example", "tell me more"):
+            routing = dict(intent="followup", decision="context")
+        else:
+            question, routing = route(model.router, message)
+    prompt = encode_message(model, tok, question)
+    memory = tok.encode(context).ids[: model.limit] if context else []
     c, h, e, u, i, policy_logits, f = model.moment(
         torch.tensor([prompt]),
         torch.tensor([memory or [0]]),
@@ -95,13 +167,25 @@ def respond(message, previous, hidden, records, alpha, variant):
         alpha,
     )
     action = actions[int(policy_logits.argmax())]
+    if tool:
+        action = "clarify" if tool.source == "clarification" else "inform"
+    if routing and question != message:
+        # Emotion telemetry describes the user's wording, not the topic prototype.
+        raw = torch.tensor([encode_message(model, tok, message)])
+        u = model.emotion(model.encode(raw))
     stimulus = list(presets)[int(i.argmax())]
     current = cognitive(e[0].tolist(), previous["step"] + 1, action, stimulus)
-    tokens = model.generate(
-        prompt, c, tok.get_vocab_size(), variant, 0.85 if variant else 0
-    )
-    tool = calculate(message)
-    reply = tool or tok.decode(tokens).strip()
+    if tool:
+        reply = tool.text
+    else:
+        tokens = model.generate(
+            [4] if model.encoded_prompt else prompt,
+            c,
+            tok.get_vocab_size(),
+            variant,
+            0.85 if variant else 0,
+        )
+        reply = tok.decode(tokens).strip()
     if not reply or re.search(
         r"[\x00-\x08\x0b-\x1f]|https?://|<script|\b(?:kill|suicide|hate)\b",
         reply,
@@ -111,7 +195,10 @@ def respond(message, previous, hidden, records, alpha, variant):
     return dict(
         transition_id=current["step"],
         response=reply,
-        source="calculator" if tool else "decoder",
+        routing=routing,
+        source=tool.source if tool else "decoder",
+        reference=tool.reference if tool else None,
+        subject=tool.subject if tool else None,
         user_emotion=vector(u.sigmoid()[0].tolist()),
         state=current["affect"],
         action=action,
@@ -121,5 +208,7 @@ def respond(message, previous, hidden, records, alpha, variant):
         ),
         tone=f.item(),
         policy=dict(zip(actions, policy_logits.softmax(-1)[0].tolist())),
-        model_status="synthetic smoke model",
+        model_status="synthetic dialogue model"
+        if model.encoded_prompt
+        else "synthetic smoke model",
     ), h[0].tolist()

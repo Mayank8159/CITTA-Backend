@@ -138,6 +138,18 @@ def test_resume(tmp_path, monkeypatch):
     assert all(torch.equal(a[k], b[k]) for k in a)
 
 
+def test_checkpoint_selection(tmp_path, monkeypatch):
+    args = ["cli", "joint", "--root", str(tmp_path), "--patience", "2"]
+    for options in [["--steps", "75"], ["--steps", "150", "--resume"]]:
+        monkeypatch.setattr(sys, "argv", args + options)
+        main()
+    folder = tmp_path / "nano/D/GRU/17"
+    latest = torch.load(folder / "joint.pt", weights_only=True)
+    best = torch.load(folder / "joint.best.pt", weights_only=True)
+    assert latest["selection"] == (best["metrics"]["loss"], 2)
+    assert best["step"] < latest["step"] < 150
+
+
 def test_lambda():
     assert (
         handler(json.loads(Path("infrastructure/event.json").read_text()), None)[

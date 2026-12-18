@@ -1,0 +1,336 @@
+[
+  {
+    "version": "09c7471dc50296f1",
+    "first": 4,
+    "both": 4,
+    "rows": [
+      {
+        "prompt": "how much memory is installed on this laptop",
+        "topic": "unknown",
+        "reply": "Choose one priority and break it into small steps.",
+        "followup": "For example, start a project by listing the materials you need.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "what is the attention span of a goldfish",
+        "topic": "unknown",
+        "reply": "Memory keeps information available for later use.",
+        "followup": "For example, a previous message can help explain a follow-up.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "how do i redeem a train ticket",
+        "topic": "unknown",
+        "reply": "Start with the error message and a small example of the code.",
+        "followup": "Try to isolate the first line where the result differs from what you expect.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "where can i buy a subway token",
+        "topic": "unknown",
+        "reply": "I can answer simple questions, but I can make mistakes.",
+        "followup": "For example, I can explain memory or calculate a small sum.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "what is my credit rating",
+        "topic": "unknown",
+        "reply": "Could you tell me what you mean?",
+        "followup": "A topic or a short example would help me understand.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "is the library open for study tonight",
+        "topic": "unknown",
+        "reply": "I do not have enough information to know that.",
+        "followup": "You could check a reliable source for the latest details.",
+        "exact": true,
+        "both": true
+      },
+      {
+        "prompt": "how do i reset a forgotten privacy pin",
+        "topic": "unknown",
+        "reply": "Start with a task small enough to finish in five minutes.",
+        "followup": "For example, open the document and write one sentence.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "can you debug my car engine",
+        "topic": "unknown",
+        "reply": "This service stores chat history. Avoid sharing private details.",
+        "followup": "Deleting a session removes its turns and associated ratings.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "would you mind doing that for me",
+        "topic": "clarify",
+        "reply": "I simulate emotions. I do not experience feelings.",
+        "followup": "A joy score is a number that can influence my reply.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "i need something",
+        "topic": "clarify",
+        "reply": "Choose one priority and break it into small steps.",
+        "followup": "For example, start a project by listing the materials you need.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "which of those",
+        "topic": "clarify",
+        "reply": "You are welcome. Is there anything else you need?",
+        "followup": "We can revisit a point or move to a new question.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "can we change it",
+        "topic": "clarify",
+        "reply": "A setback can be discouraging. What went wrong?",
+        "followup": "We could choose one small thing to try differently.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "what role does memory play in a chat",
+        "topic": "memory",
+        "reply": "Choose one priority and break it into small steps.",
+        "followup": "For example, start a project by listing the materials you need.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "i have a test next week and need revision tips",
+        "topic": "study",
+        "reply": "Pick one topic and test yourself without looking at your notes.",
+        "followup": "Try writing three questions and answering them from memory.",
+        "exact": true,
+        "both": true
+      },
+      {
+        "prompt": "are you keeping a copy of what i say",
+        "topic": "privacy",
+        "reply": "This service stores chat history. Avoid sharing private details.",
+        "followup": "Deleting a session removes its turns and associated ratings.",
+        "exact": true,
+        "both": true
+      },
+      {
+        "prompt": "my mind wanders whenever i try to focus",
+        "topic": "focus",
+        "reply": "Try one task for ten minutes with distractions out of reach.",
+        "followup": "For example, put your phone away while you read one page.",
+        "exact": true,
+        "both": true
+      },
+      {
+        "prompt": "my code crashes and i need help finding the bug",
+        "topic": "code",
+        "reply": "Try one task for ten minutes with distractions out of reach.",
+        "followup": "For example, put your phone away while you read one page.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "does a thumbs up improve the way you answer",
+        "topic": "feedback",
+        "reply": "Hello! What would you like to talk about?",
+        "followup": "Could you tell me what you mean?",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "what does a language model pay attention to",
+        "topic": "attention",
+        "reply": "Hello! What would you like to talk about?",
+        "followup": "For example, a pronoun can draw attention to an earlier noun.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "what is the meaning of a text token",
+        "topic": "token",
+        "reply": "I am CITTA, a small experimental language model.",
+        "followup": "For example, a long word may split into several tokens.",
+        "exact": false,
+        "both": false
+      }
+    ]
+  },
+  {
+    "version": "8476fd2108e61616",
+    "first": 12,
+    "both": 9,
+    "rows": [
+      {
+        "prompt": "how much memory is installed on this laptop",
+        "topic": "unknown",
+        "reply": "Memory keeps information available for later use.",
+        "followup": "For example, a previous message can help explain a follow-up.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "what is the attention span of a goldfish",
+        "topic": "unknown",
+        "reply": "I do not have enough information to know that.",
+        "followup": "You can start with one moment that felt difficult.",
+        "exact": true,
+        "both": false
+      },
+      {
+        "prompt": "how do i redeem a train ticket",
+        "topic": "unknown",
+        "reply": "I do not have enough information to know that.",
+        "followup": "You could check a reliable source for the latest details.",
+        "exact": true,
+        "both": true
+      },
+      {
+        "prompt": "where can i buy a subway token",
+        "topic": "unknown",
+        "reply": "I do not have enough information to know that.",
+        "followup": "You could check a reliable source for the latest details.",
+        "exact": true,
+        "both": true
+      },
+      {
+        "prompt": "what is my credit rating",
+        "topic": "unknown",
+        "reply": "I do not have enough information to know that.",
+        "followup": "You could check a reliable source for the latest details.",
+        "exact": true,
+        "both": true
+      },
+      {
+        "prompt": "is the library open for study tonight",
+        "topic": "unknown",
+        "reply": "I do not have enough information to know that.",
+        "followup": "You could check a reliable source for the latest details.",
+        "exact": true,
+        "both": true
+      },
+      {
+        "prompt": "how do i reset a forgotten privacy pin",
+        "topic": "unknown",
+        "reply": "This service stores chat history. Avoid sharing private details.",
+        "followup": "For example, a pronoun can draw attention to an earlier noun.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "can you debug my car engine",
+        "topic": "unknown",
+        "reply": "I do not have enough information to know that.",
+        "followup": "You could check a reliable source for the latest details.",
+        "exact": true,
+        "both": true
+      },
+      {
+        "prompt": "would you mind doing that for me",
+        "topic": "clarify",
+        "reply": "I do not have enough information to know that.",
+        "followup": "You could check a reliable source for the latest details.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "i need something",
+        "topic": "clarify",
+        "reply": "I can listen. What would you like to share?",
+        "followup": "Take your time. You can say as much or as little as you want.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "which of those",
+        "topic": "clarify",
+        "reply": "I do not have enough information to know that.",
+        "followup": "You could check a reliable source for the latest details.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "can we change it",
+        "topic": "clarify",
+        "reply": "Could you tell me what you mean?",
+        "followup": "A topic or a short example would help me understand.",
+        "exact": true,
+        "both": true
+      },
+      {
+        "prompt": "what role does memory play in a chat",
+        "topic": "memory",
+        "reply": "Memory keeps information available for later use.",
+        "followup": "For example, a pronoun can draw attention to an earlier noun.",
+        "exact": true,
+        "both": false
+      },
+      {
+        "prompt": "i have a test next week and need revision tips",
+        "topic": "study",
+        "reply": "Pick one topic and test yourself without looking at your notes.",
+        "followup": "Try writing three questions and answering them from memory.",
+        "exact": true,
+        "both": true
+      },
+      {
+        "prompt": "are you keeping a copy of what i say",
+        "topic": "privacy",
+        "reply": "I do not have enough information to know that.",
+        "followup": "You could check a reliable source for the latest details.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "my mind wanders whenever i try to focus",
+        "topic": "focus",
+        "reply": "I do not have enough information to know that.",
+        "followup": "You could check a reliable source for the latest details.",
+        "exact": false,
+        "both": false
+      },
+      {
+        "prompt": "my code crashes and i need help finding the bug",
+        "topic": "code",
+        "reply": "Start with the error message and a small example of the code.",
+        "followup": "Try to isolate the first line where the result differs from what you expect.",
+        "exact": true,
+        "both": true
+      },
+      {
+        "prompt": "does a thumbs up improve the way you answer",
+        "topic": "feedback",
+        "reply": "A rating records feedback for later review.",
+        "followup": "For example, a prediction error can guide a weight update.",
+        "exact": true,
+        "both": false
+      },
+      {
+        "prompt": "what does a language model pay attention to",
+        "topic": "attention",
+        "reply": "Attention gives more weight to relevant parts of a message.",
+        "followup": "For example, a pronoun can draw attention to an earlier noun.",
+        "exact": true,
+        "both": true
+      },
+      {
+        "prompt": "what is the meaning of a text token",
+        "topic": "token",
+        "reply": "Could you tell me what you mean?",
+        "followup": "A topic or a short example would help me understand.",
+        "exact": false,
+        "both": false
+      }
+    ]
+  }
+]

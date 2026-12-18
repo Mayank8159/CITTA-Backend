@@ -48,10 +48,13 @@ class Block(nn.Module):
 
 
 class MindMomentEngine(nn.Module):
-    def __init__(self, profile="nano", p=64, h=128, cell="GRU", mode="D"):
+    def __init__(
+        self, profile="nano", p=64, h=128, cell="GRU", mode="D", encoded_prompt=False
+    ):
         super().__init__()
         v, d, n, a, self.limit = profiles[profile]
         self.mode = mode
+        self.encoded_prompt = encoded_prompt
         self.emb = nn.Embedding(v, d, padding_idx=0)
         self.pos = nn.Embedding(self.limit, d)
         self.encoder = nn.Sequential(nn.Linear(d, p), nn.Tanh())

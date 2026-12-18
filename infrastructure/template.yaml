@@ -54,7 +54,6 @@ Resources:
       Architectures: [x86_64]
       MemorySize: !Ref Memory
       Timeout: 24
-      ReservedConcurrentExecutions: 2
       AutoPublishAlias: live
       Environment:
         Variables:

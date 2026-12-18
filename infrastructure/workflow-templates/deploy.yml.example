@@ -23,12 +23,12 @@ jobs:
           [[ "$SHA" =~ ^[a-f0-9]{64}$ ]]
           curl --proto '=https' --fail --silent --show-error "$URL" -o model.zip
           echo "$SHA  model.zip" | sha256sum -c -
-          unzip model.zip 'runs/nano/D/GRU/17/*'
+          unzip model.zip 'runs/active/*'
           sam build -t infrastructure/template.yaml
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.DEPLOY_ROLE }}
-          aws-region: ap-south-1
+          aws-region: ap-southeast-2
       - env:
           ORIGIN: ${{ vars.ORIGIN }}
           EMAIL: ${{ secrets.ALERT_EMAIL }}
