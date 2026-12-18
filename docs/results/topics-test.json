@@ -1,0 +1,202 @@
+[
+  {
+    "version": "8476fd2108e61616",
+    "step": 75,
+    "split": "test",
+    "six": {
+      "phases": {
+        "opening": {
+          "n": 24,
+          "exact": 22,
+          "topic": 22
+        },
+        "example": {
+          "n": 24,
+          "exact": 20,
+          "topic": 20
+        },
+        "correction": {
+          "n": 24,
+          "exact": 23,
+          "topic": 23
+        },
+        "after_correction": {
+          "n": 24,
+          "exact": 22,
+          "topic": 22
+        },
+        "switch": {
+          "n": 24,
+          "exact": 23,
+          "topic": 23
+        },
+        "after_switch": {
+          "n": 24,
+          "exact": 18,
+          "topic": 18
+        }
+      },
+      "all_six": 13,
+      "previous_topic_on_redirect": 0,
+      "rejected": 0
+    },
+    "reset": {
+      "phases": {
+        "opening": {
+          "n": 24,
+          "exact": 22,
+          "topic": 22
+        },
+        "example": {
+          "n": 24,
+          "exact": 0,
+          "topic": 0
+        },
+        "correction": {
+          "n": 24,
+          "exact": 24,
+          "topic": 24
+        },
+        "after_correction": {
+          "n": 24,
+          "exact": 0,
+          "topic": 0
+        },
+        "switch": {
+          "n": 24,
+          "exact": 24,
+          "topic": 24
+        },
+        "after_switch": {
+          "n": 24,
+          "exact": 0,
+          "topic": 2
+        }
+      },
+      "all_six": 0,
+      "previous_topic_on_redirect": 0,
+      "rejected": 0
+    },
+    "two": {
+      "opening": {
+        "count": 32,
+        "exact": 29,
+        "policy": 30,
+        "distinct": 30
+      },
+      "followup": {
+        "count": 32,
+        "exact": 28,
+        "policy": 32,
+        "distinct": 29
+      },
+      "switch": {
+        "count": 32,
+        "exact": 29,
+        "policy": 29,
+        "distinct": 31
+      },
+      "both_exact": 28
+    }
+  },
+  {
+    "version": "063eac5004e1efe1",
+    "step": 100,
+    "split": "test",
+    "six": {
+      "phases": {
+        "opening": {
+          "n": 24,
+          "exact": 14,
+          "topic": 14
+        },
+        "example": {
+          "n": 24,
+          "exact": 14,
+          "topic": 14
+        },
+        "correction": {
+          "n": 24,
+          "exact": 11,
+          "topic": 11
+        },
+        "after_correction": {
+          "n": 24,
+          "exact": 11,
+          "topic": 11
+        },
+        "switch": {
+          "n": 24,
+          "exact": 14,
+          "topic": 14
+        },
+        "after_switch": {
+          "n": 24,
+          "exact": 12,
+          "topic": 12
+        }
+      },
+      "all_six": 1,
+      "previous_topic_on_redirect": 2,
+      "rejected": 0
+    },
+    "reset": {
+      "phases": {
+        "opening": {
+          "n": 24,
+          "exact": 14,
+          "topic": 14
+        },
+        "example": {
+          "n": 24,
+          "exact": 0,
+          "topic": 0
+        },
+        "correction": {
+          "n": 24,
+          "exact": 16,
+          "topic": 16
+        },
+        "after_correction": {
+          "n": 24,
+          "exact": 0,
+          "topic": 0
+        },
+        "switch": {
+          "n": 24,
+          "exact": 16,
+          "topic": 16
+        },
+        "after_switch": {
+          "n": 24,
+          "exact": 0,
+          "topic": 2
+        }
+      },
+      "all_six": 0,
+      "previous_topic_on_redirect": 0,
+      "rejected": 0
+    },
+    "two": {
+      "opening": {
+        "count": 32,
+        "exact": 22,
+        "policy": 30,
+        "distinct": 24
+      },
+      "followup": {
+        "count": 32,
+        "exact": 18,
+        "policy": 32,
+        "distinct": 21
+      },
+      "switch": {
+        "count": 32,
+        "exact": 24,
+        "policy": 29,
+        "distinct": 26
+      },
+      "both_exact": 18
+    }
+  }
+]

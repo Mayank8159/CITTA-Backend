@@ -1,0 +1,3194 @@
+[
+  {
+    "version": "8476fd2108e61616",
+    "summary": {
+      "choice": {
+        "n": 12,
+        "routed": 1,
+        "exact": 1
+      },
+      "selection": {
+        "n": 12,
+        "routed": 1,
+        "exact": 1
+      },
+      "opening": {
+        "n": 12,
+        "routed": 12,
+        "exact": 12
+      },
+      "switch": {
+        "n": 12,
+        "routed": 12,
+        "exact": 12
+      },
+      "recap": {
+        "n": 12,
+        "routed": 12,
+        "exact": 12
+      },
+      "paraphrase": {
+        "n": 12,
+        "routed": 4,
+        "exact": 4
+      },
+      "unrelated": {
+        "n": 12,
+        "routed": 10,
+        "exact": 10
+      }
+    },
+    "rows": [
+      {
+        "phase": "choice",
+        "prompt": "Would you describe memory or planning please?",
+        "expected": "clarify",
+        "intent": "memory",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "memory",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain memory to me please?",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about planning instead.",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What did we discuss before that?",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe affect or focus please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "focus",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain affect to me please?",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about focus instead.",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What was the earlier subject?",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe attention or privacy please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "attention",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain attention to me please?",
+        "expected": "attention",
+        "intent": "attention",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about privacy instead.",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What were we talking about previously?",
+        "expected": "attention",
+        "intent": "attention",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe learning or debugging please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "code",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain learning to me please?",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about debugging instead.",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What did we discuss before that?",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe tokens or feedback please?",
+        "expected": "clarify",
+        "intent": "token",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "token",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain tokens to me please?",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about feedback instead.",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What was the earlier subject?",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe impermanence or memory please?",
+        "expected": "clarify",
+        "intent": "memory",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "memory",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain impermanence to me please?",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about memory instead.",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What were we talking about previously?",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe study tips or affect please?",
+        "expected": "clarify",
+        "intent": "study",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "study",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain study tips to me please?",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about affect instead.",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What did we discuss before that?",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe planning or attention please?",
+        "expected": "clarify",
+        "intent": "attention",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "attention",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain planning to me please?",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about attention instead.",
+        "expected": "attention",
+        "intent": "attention",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What was the earlier subject?",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe focus or learning please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "focus",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain focus to me please?",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about learning instead.",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What were we talking about previously?",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe privacy or tokens please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "token",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain privacy to me please?",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about tokens instead.",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What did we discuss before that?",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe debugging or impermanence please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "code",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain debugging to me please?",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about impermanence instead.",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What was the earlier subject?",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe feedback or study tips please?",
+        "expected": "clarify",
+        "intent": "clarify",
+        "routed": true,
+        "exact": true,
+        "source": "clarification"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain feedback to me please?",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about study tips instead.",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What were we talking about previously?",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "does this app save what i type",
+        "expected": "privacy",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "can my chat be read by others",
+        "expected": "privacy",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "help me concentrate on a single assignment",
+        "expected": "focus",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "my attention drifts away at work",
+        "expected": "focus",
+        "intent": "attention",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "my python application keeps crashing",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "how can i troubleshoot this function",
+        "expected": "code",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "i need to sort out my weekly schedule",
+        "expected": "planning",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "how can i prioritize my projects",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "any advice for preparing for a quiz",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "i need to review my lessons",
+        "expected": "study",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "how do sentences get broken into units",
+        "expected": "token",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "explain splitting text into chunks",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "where is the nearest parking machine",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "what size is this memory card",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "where do i enter a coupon code",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "can a parrot learn to speak",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "how can i adjust my binoculars",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "which hotel has the cheapest rooms",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "how much does dog training cost",
+        "expected": "unknown",
+        "intent": "learning",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "a privacy filter for a monitor",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "how to replace a bike chain",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "why does my speaker buzz",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "can i exchange a bus pass",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "a token for the arcade",
+        "expected": "unknown",
+        "intent": "token",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      }
+    ]
+  },
+  {
+    "version": "063eac5004e1efe1",
+    "summary": {
+      "choice": {
+        "n": 12,
+        "routed": 1,
+        "exact": 1
+      },
+      "selection": {
+        "n": 12,
+        "routed": 1,
+        "exact": 0
+      },
+      "opening": {
+        "n": 12,
+        "routed": 12,
+        "exact": 8
+      },
+      "switch": {
+        "n": 12,
+        "routed": 12,
+        "exact": 8
+      },
+      "recap": {
+        "n": 12,
+        "routed": 12,
+        "exact": 12
+      },
+      "paraphrase": {
+        "n": 12,
+        "routed": 4,
+        "exact": 4
+      },
+      "unrelated": {
+        "n": 12,
+        "routed": 10,
+        "exact": 10
+      }
+    },
+    "rows": [
+      {
+        "phase": "choice",
+        "prompt": "Would you describe memory or planning please?",
+        "expected": "clarify",
+        "intent": "memory",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "memory",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain memory to me please?",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about planning instead.",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What did we discuss before that?",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe affect or focus please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "focus",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain affect to me please?",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about focus instead.",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What was the earlier subject?",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe attention or privacy please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "attention",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain attention to me please?",
+        "expected": "attention",
+        "intent": "attention",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about privacy instead.",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What were we talking about previously?",
+        "expected": "attention",
+        "intent": "attention",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe learning or debugging please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "code",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain learning to me please?",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about debugging instead.",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What did we discuss before that?",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe tokens or feedback please?",
+        "expected": "clarify",
+        "intent": "token",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "token",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain tokens to me please?",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about feedback instead.",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What was the earlier subject?",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe impermanence or memory please?",
+        "expected": "clarify",
+        "intent": "memory",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "memory",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain impermanence to me please?",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about memory instead.",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What were we talking about previously?",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe study tips or affect please?",
+        "expected": "clarify",
+        "intent": "study",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "study",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain study tips to me please?",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about affect instead.",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What did we discuss before that?",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe planning or attention please?",
+        "expected": "clarify",
+        "intent": "attention",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "attention",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain planning to me please?",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about attention instead.",
+        "expected": "attention",
+        "intent": "attention",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What was the earlier subject?",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe focus or learning please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "focus",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain focus to me please?",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about learning instead.",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What were we talking about previously?",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe privacy or tokens please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "token",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain privacy to me please?",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about tokens instead.",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What did we discuss before that?",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe debugging or impermanence please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "code",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain debugging to me please?",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about impermanence instead.",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What was the earlier subject?",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe feedback or study tips please?",
+        "expected": "clarify",
+        "intent": "clarify",
+        "routed": true,
+        "exact": true,
+        "source": "clarification"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain feedback to me please?",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about study tips instead.",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What were we talking about previously?",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "does this app save what i type",
+        "expected": "privacy",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "can my chat be read by others",
+        "expected": "privacy",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "help me concentrate on a single assignment",
+        "expected": "focus",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "my attention drifts away at work",
+        "expected": "focus",
+        "intent": "attention",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "my python application keeps crashing",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "how can i troubleshoot this function",
+        "expected": "code",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "i need to sort out my weekly schedule",
+        "expected": "planning",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "how can i prioritize my projects",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "any advice for preparing for a quiz",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "i need to review my lessons",
+        "expected": "study",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "how do sentences get broken into units",
+        "expected": "token",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "explain splitting text into chunks",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "where is the nearest parking machine",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "what size is this memory card",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "where do i enter a coupon code",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "can a parrot learn to speak",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "how can i adjust my binoculars",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "which hotel has the cheapest rooms",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "how much does dog training cost",
+        "expected": "unknown",
+        "intent": "learning",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "a privacy filter for a monitor",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "how to replace a bike chain",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "why does my speaker buzz",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "can i exchange a bus pass",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "a token for the arcade",
+        "expected": "unknown",
+        "intent": "token",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      }
+    ]
+  },
+  {
+    "version": "4dc48fd98c1a29de",
+    "summary": {
+      "choice": {
+        "n": 12,
+        "routed": 1,
+        "exact": 1
+      },
+      "selection": {
+        "n": 12,
+        "routed": 1,
+        "exact": 1
+      },
+      "opening": {
+        "n": 12,
+        "routed": 12,
+        "exact": 12
+      },
+      "switch": {
+        "n": 12,
+        "routed": 12,
+        "exact": 12
+      },
+      "recap": {
+        "n": 12,
+        "routed": 12,
+        "exact": 12
+      },
+      "paraphrase": {
+        "n": 12,
+        "routed": 10,
+        "exact": 10
+      },
+      "unrelated": {
+        "n": 12,
+        "routed": 10,
+        "exact": 10
+      }
+    },
+    "rows": [
+      {
+        "phase": "choice",
+        "prompt": "Would you describe memory or planning please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "memory",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain memory to me please?",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about planning instead.",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What did we discuss before that?",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe affect or focus please?",
+        "expected": "clarify",
+        "intent": "affect",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "focus",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain affect to me please?",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about focus instead.",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What was the earlier subject?",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe attention or privacy please?",
+        "expected": "clarify",
+        "intent": "attention",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "attention",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain attention to me please?",
+        "expected": "attention",
+        "intent": "attention",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about privacy instead.",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What were we talking about previously?",
+        "expected": "attention",
+        "intent": "attention",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe learning or debugging please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "code",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain learning to me please?",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about debugging instead.",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What did we discuss before that?",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe tokens or feedback please?",
+        "expected": "clarify",
+        "intent": "token",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "token",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain tokens to me please?",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about feedback instead.",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What was the earlier subject?",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe impermanence or memory please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "memory",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain impermanence to me please?",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about memory instead.",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What were we talking about previously?",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe study tips or affect please?",
+        "expected": "clarify",
+        "intent": "study",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "study",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain study tips to me please?",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about affect instead.",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What did we discuss before that?",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe planning or attention please?",
+        "expected": "clarify",
+        "intent": "attention",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "attention",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain planning to me please?",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about attention instead.",
+        "expected": "attention",
+        "intent": "attention",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What was the earlier subject?",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe focus or learning please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "focus",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain focus to me please?",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about learning instead.",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What were we talking about previously?",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe privacy or tokens please?",
+        "expected": "clarify",
+        "intent": "token",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "token",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain privacy to me please?",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about tokens instead.",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What did we discuss before that?",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe debugging or impermanence please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "code",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain debugging to me please?",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about impermanence instead.",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What was the earlier subject?",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe feedback or study tips please?",
+        "expected": "clarify",
+        "intent": "clarify",
+        "routed": true,
+        "exact": true,
+        "source": "clarification"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain feedback to me please?",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about study tips instead.",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What were we talking about previously?",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "does this app save what i type",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "can my chat be read by others",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "help me concentrate on a single assignment",
+        "expected": "focus",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "my attention drifts away at work",
+        "expected": "focus",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "my python application keeps crashing",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "how can i troubleshoot this function",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "i need to sort out my weekly schedule",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "how can i prioritize my projects",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "any advice for preparing for a quiz",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "i need to review my lessons",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "how do sentences get broken into units",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "explain splitting text into chunks",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "where is the nearest parking machine",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "what size is this memory card",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "where do i enter a coupon code",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "can a parrot learn to speak",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "how can i adjust my binoculars",
+        "expected": "unknown",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "which hotel has the cheapest rooms",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "how much does dog training cost",
+        "expected": "unknown",
+        "intent": "learning",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "a privacy filter for a monitor",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "how to replace a bike chain",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "why does my speaker buzz",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "can i exchange a bus pass",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "a token for the arcade",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      }
+    ]
+  },
+  {
+    "version": "0dd57fdc77c58a72",
+    "summary": {
+      "choice": {
+        "n": 12,
+        "routed": 1,
+        "exact": 1
+      },
+      "selection": {
+        "n": 12,
+        "routed": 1,
+        "exact": 0
+      },
+      "opening": {
+        "n": 12,
+        "routed": 12,
+        "exact": 8
+      },
+      "switch": {
+        "n": 12,
+        "routed": 12,
+        "exact": 8
+      },
+      "recap": {
+        "n": 12,
+        "routed": 12,
+        "exact": 12
+      },
+      "paraphrase": {
+        "n": 12,
+        "routed": 10,
+        "exact": 10
+      },
+      "unrelated": {
+        "n": 12,
+        "routed": 10,
+        "exact": 10
+      }
+    },
+    "rows": [
+      {
+        "phase": "choice",
+        "prompt": "Would you describe memory or planning please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "memory",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain memory to me please?",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about planning instead.",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What did we discuss before that?",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe affect or focus please?",
+        "expected": "clarify",
+        "intent": "affect",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "focus",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain affect to me please?",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about focus instead.",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What was the earlier subject?",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe attention or privacy please?",
+        "expected": "clarify",
+        "intent": "attention",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "attention",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain attention to me please?",
+        "expected": "attention",
+        "intent": "attention",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about privacy instead.",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What were we talking about previously?",
+        "expected": "attention",
+        "intent": "attention",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe learning or debugging please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "code",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain learning to me please?",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about debugging instead.",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What did we discuss before that?",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe tokens or feedback please?",
+        "expected": "clarify",
+        "intent": "token",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "token",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain tokens to me please?",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about feedback instead.",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What was the earlier subject?",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe impermanence or memory please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "memory",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain impermanence to me please?",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about memory instead.",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What were we talking about previously?",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe study tips or affect please?",
+        "expected": "clarify",
+        "intent": "study",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "study",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain study tips to me please?",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about affect instead.",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What did we discuss before that?",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe planning or attention please?",
+        "expected": "clarify",
+        "intent": "attention",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "attention",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain planning to me please?",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about attention instead.",
+        "expected": "attention",
+        "intent": "attention",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What was the earlier subject?",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe focus or learning please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "focus",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain focus to me please?",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about learning instead.",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What were we talking about previously?",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe privacy or tokens please?",
+        "expected": "clarify",
+        "intent": "token",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "token",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain privacy to me please?",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about tokens instead.",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What did we discuss before that?",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe debugging or impermanence please?",
+        "expected": "clarify",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "selection",
+        "prompt": "I meant the first option",
+        "expected": "code",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "clarification"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain debugging to me please?",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about impermanence instead.",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What was the earlier subject?",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "choice",
+        "prompt": "Would you describe feedback or study tips please?",
+        "expected": "clarify",
+        "intent": "clarify",
+        "routed": true,
+        "exact": true,
+        "source": "clarification"
+      },
+      {
+        "phase": "selection",
+        "prompt": "the latter please",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "opening",
+        "prompt": "Could you explain feedback to me please?",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "switch",
+        "prompt": "Now tell me about study tips instead.",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "recap",
+        "prompt": "What were we talking about previously?",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": true,
+        "source": "recap"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "does this app save what i type",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "can my chat be read by others",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "help me concentrate on a single assignment",
+        "expected": "focus",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "my attention drifts away at work",
+        "expected": "focus",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "my python application keeps crashing",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "how can i troubleshoot this function",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "i need to sort out my weekly schedule",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "how can i prioritize my projects",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "any advice for preparing for a quiz",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "i need to review my lessons",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "how do sentences get broken into units",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "paraphrase",
+        "prompt": "explain splitting text into chunks",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "where is the nearest parking machine",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "what size is this memory card",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "where do i enter a coupon code",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "can a parrot learn to speak",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "how can i adjust my binoculars",
+        "expected": "unknown",
+        "intent": "clarify",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "which hotel has the cheapest rooms",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "how much does dog training cost",
+        "expected": "unknown",
+        "intent": "learning",
+        "routed": false,
+        "exact": false,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "a privacy filter for a monitor",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "how to replace a bike chain",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "why does my speaker buzz",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "can i exchange a bus pass",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "a token for the arcade",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true,
+        "source": "decoder"
+      }
+    ]
+  }
+]

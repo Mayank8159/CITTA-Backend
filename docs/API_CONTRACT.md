@@ -22,3 +22,13 @@ See /openapi.json for request types. Session, memory, feedback and simulation ca
 Use the same token for the lifetime of the session. Never embed it in a public client build.
 
 Chat replies include an optional routing object with intent and decision. Decisions include matched, clarification, unsupported and context. Calculator responses and older checkpoints return null. The decision describes the input sent to the decoder. It is neither a factual confidence score nor a guarantee about generated text.
+## Returning to a previous topic
+
+With a routed model, send two distinct supported subjects in one session, then ask "Can we go back to the previous topic?" A resolved return has routing.decision set to context and routing.intent set to the earlier topic. The model generates a new answer. This does not retrieve a verbatim transcript.
+
+Session turns now include an optional intent label in episodic memory. The resolver skips short follow-ups and duplicate subjects. Tools, unsupported requests and legacy turns without labels stop the search. A recognized return with insufficient history routes to clarification. Clearing memory removes this history. User-created notes cannot seed topic returns.
+## Clarification and short recaps
+
+In local routed builds, a supported choice such as "Explain memory or attention" returns source `clarification` and ordered intent IDs in `routing.choices`. In the same session, "the latter" selects attention. An ordinal selection applies only to the most recent retained session turn. User-created notes cannot supply options.
+
+"What were we discussing before this?" looks for a previous distinct supported topic. A successful reply uses source `recap` and offers to return to that topic. "Yes please" accepts the most recent offer. This feature summarizes the classified topic only. It does not quote earlier messages. A missing reference prompts clarification. Memory records may now include `choices` and `offered_topic`.

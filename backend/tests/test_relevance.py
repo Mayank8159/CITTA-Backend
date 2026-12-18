@@ -64,3 +64,140 @@ def test_api_route_and_calculator(router, monkeypatch, tmp_path):
         math = send("14+8", 1)
         assert math["source"] == "calculator" and math["routing"] is None
         assert "router" not in client.get("/ready").json()
+
+
+def test_topic_change_and_unrelated_senses(router):
+    for prompt in (
+        "On another subject, explain attention",
+        "New topic: attention",
+        "Could we discuss attention?",
+    ):
+        assert route(router, prompt)[1] == dict(intent="attention", decision="matched")
+    for prompt in (
+        "my laptop memory",
+        "my privacy passcode",
+        "changing topics, explain parking tokens",
+    ):
+        assert route(router, prompt)[1]["decision"] == "unsupported"
+
+
+def test_previous_distinct_topic(router):
+    def turn(intent):
+        return dict(session_id="local", kind="episodic", intent=intent)
+
+    question = "Could we return to the previous subject?"
+    current = [turn("followup"), turn("code"), turn("code")]
+    for records in ([], current, [*current, turn(None), turn("memory")]):
+        assert route(router, question, records)[1]["decision"] == "clarification"
+    prior = [*current, dict(kind="semantic", intent="affect"), turn("memory")]
+    prompt, result = route(router, question, prior)
+    assert prompt == router["anchors"]["memory"]
+    assert result == dict(intent="memory", decision="context")
+
+
+def test_previous_topic_session_isolation(router, monkeypatch, tmp_path):
+    model, _, _ = inference.load()
+    monkeypatch.setattr(model, "router", router)
+    monkeypatch.setenv("CITTA_TOKENS", "local-test")
+    monkeypatch.setenv("CITTA_DB", str(tmp_path / "db"))
+    monkeypatch.delenv("CITTA_TABLE", raising=False)
+    with TestClient(app, headers={"Authorization": "Bearer local-test"}) as client:
+        a, b = [
+            client.post("/sessions").raise_for_status().json()["id"] for _ in range(2)
+        ]
+
+        def send(sid, step, message):
+            body = dict(session_id=sid, message=message, previous_state={"step": step})
+            return client.post("/chat", json=body).raise_for_status().json()["routing"]
+
+        send(a, 0, "explain memory")
+        send(a, 1, "explain attention")
+        q = "go back to the previous topic"
+        assert send(b, 0, q)["decision"] == "clarification"
+        assert send(a, 2, q) == dict(intent="memory", decision="context")
+        assert send(a, 3, q)["intent"] == "attention"
+        client.delete("/memory").raise_for_status()
+        assert send(a, 4, q)["decision"] == "clarification"
+
+
+def test_expanded_data_separation():
+    from backend.app.relevance import words
+    from training.episodes import extra_training
+    from training.relevance_data import expanded_examples
+    from training.semantic_cases import holdout, semantic_cases
+
+    training = {q for q, _ in expanded_examples()}
+    assert len(training) == 492
+    # The development suite reuses familiar setup questions.
+    held = {
+        q
+        for case in semantic_cases()
+        for phase, q, _ in case
+        if phase not in ("opening", "switch")
+    }
+    held.update(q for case in holdout() for _, q, _ in case)
+    held.update(q for split in ("validation", "test") for q, _ in probes(split))
+    assert not training & held
+    training.update(r["q"] for r in dialogues() if r["split"] == "train")
+    training.update(
+        t["q"] for row in [*episodes("train"), *extra_training()] for t in row["turns"]
+    )
+    normalized = {tuple(words(q)) for q in training}
+    assert not normalized.intersection(
+        tuple(words(q)) for case in holdout() for _, q, _ in case
+    )
+
+
+def test_choice_and_recap_in_sessions(router, monkeypatch, tmp_path):
+    model, _, _ = inference.load()
+    monkeypatch.setattr(model, "router", router)
+    monkeypatch.setenv("CITTA_TOKENS", "local-test")
+    monkeypatch.setenv("CITTA_DB", str(tmp_path / "db"))
+    monkeypatch.delenv("CITTA_TABLE", raising=False)
+    with TestClient(app, headers={"Authorization": "Bearer local-test"}) as client:
+        a, b = [
+            client.post("/sessions").raise_for_status().json()["id"] for _ in range(2)
+        ]
+
+        def send(sid, step, message):
+            body = dict(session_id=sid, message=message, previous_state={"step": step})
+            return client.post("/chat", json=body).raise_for_status().json()
+
+        ask = send(a, 0, "Describe memory or attention")
+        assert ask["source"] == "clarification"
+        assert ask["routing"]["choices"] == ["memory", "attention"]
+        assert send(b, 0, "the latter")["source"] == "clarification"
+        assert send(a, 1, "the latter")["routing"]["intent"] == "attention"
+        assert send(a, 2, "explain tokens")["routing"]["intent"] == "token"
+        recap = send(a, 3, "what were we discussing before this?")
+        assert recap["source"] == "recap" and "attention" in recap["response"]
+        assert send(a, 4, "yes please")["routing"] == dict(
+            intent="attention", decision="context"
+        )
+        assert send(a, 5, "the first option")["source"] == "clarification"
+        send(b, 1, "memory or privacy")
+        send(b, 2, "6 + 1")
+        assert send(b, 3, "the former")["source"] == "clarification"
+
+
+def test_refs_are_bounded(router):
+    from backend.app.references import resolve
+
+    for prompt in (
+        "Would you describe focus or attention please?",
+        "Explain privacy or study tips please",
+    ):
+        assert resolve(router, prompt, [])[2].source == "clarification"
+    for prompt in (
+        "buy a subway token or memory stick",
+        "first aid",
+        "what were we discussing about pizza",
+        "explain memory or memory",
+    ):
+        assert resolve(router, prompt, []) is None
+    assert (
+        resolve(
+            router, "the first one", [dict(kind="semantic", choices=["code", "memory"])]
+        )[2].source
+        == "clarification"
+    )

@@ -1,0 +1,436 @@
+[
+  {
+    "version": "4dc48fd98c1a29de",
+    "summary": {
+      "distinct": 24,
+      "recognized": 12,
+      "ordered": 0,
+      "math": 2
+    },
+    "rows": [
+      {
+        "topic": "memory",
+        "answers": [
+          "For example, a previous message can help explain a follow-up.",
+          "For example, a long word may split into several tokens.",
+          "For example, a long word may split into several tokens."
+        ],
+        "distinct": 2,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "affect",
+        "answers": [
+          "For example, a calmness score can rise after reassurance.",
+          "For example, a calmness score can rise after reassurance.",
+          "For example, a calmness score can rise after reassurance."
+        ],
+        "distinct": 1,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "attention",
+        "answers": [
+          "For example, a pronoun can draw attention to an earlier noun.",
+          "For example, a long word may split into several tokens.",
+          "For example, a long word may split into several tokens."
+        ],
+        "distinct": 2,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "learning",
+        "answers": [
+          "For example, a prediction error can guide a weight update.",
+          "For example, a calmness score can rise after reassurance.",
+          "For example, a calmness score can rise after reassurance."
+        ],
+        "distinct": 2,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "token",
+        "answers": [
+          "For example, a long word may split into several tokens.",
+          "For example, a long word may split into several tokens.",
+          "For example, a long word may split into several tokens."
+        ],
+        "distinct": 1,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "impermanence",
+        "answers": [
+          "For example, a sound arises and gradually fades away.",
+          "A rating records feedback for later review.",
+          "A rating does not immediately change my model weights."
+        ],
+        "distinct": 3,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "study",
+        "answers": [
+          "Try writing three questions and answering them from memory.",
+          "For example, a prediction error can guide a weight update.",
+          "Try to isolate the first line where the result differs from what you expect."
+        ],
+        "distinct": 3,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "planning",
+        "answers": [
+          "For example, start a project by listing the materials you need.",
+          "For example, a calmness score can rise after reassurance.",
+          "For example, a calmness score can rise after reassurance."
+        ],
+        "distinct": 2,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "focus",
+        "answers": [
+          "For example, put your phone away while you read one page.",
+          "For example, a calmness score can rise after reassurance.",
+          "For example, a calmness score can rise after reassurance."
+        ],
+        "distinct": 2,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "privacy",
+        "answers": [
+          "Deleting a session removes its turns and associated ratings.",
+          "For example, a long word may split into several tokens.",
+          "For example, a long word may split into several tokens."
+        ],
+        "distinct": 2,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "code",
+        "answers": [
+          "Try to isolate the first line where the result differs from what you expect.",
+          "For example, a prediction error can guide a weight update.",
+          "Try to isolate the first line where the result differs from what you expect."
+        ],
+        "distinct": 2,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "feedback",
+        "answers": [
+          "A rating does not immediately change my model weights.",
+          "For example, a long word may split into several tokens.",
+          "For example, a long word may split into several tokens."
+        ],
+        "distinct": 2,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      }
+    ],
+    "arithmetic": [
+      {
+        "prompt": "start with 12, add 3, then multiply by 2",
+        "expected": "30",
+        "response": "I do not have enough information to know that.",
+        "correct": false
+      },
+      {
+        "prompt": "divide that by 4",
+        "expected": "15/2",
+        "response": "I do not have enough information to know that.",
+        "correct": false
+      },
+      {
+        "prompt": "subtract 2 from that",
+        "expected": "11/2",
+        "response": "I do not have enough information to know that.",
+        "correct": false
+      },
+      {
+        "prompt": "0.1 + 0.2",
+        "expected": "3/10",
+        "response": "Calculator \u00b7 3/10",
+        "correct": true
+      },
+      {
+        "prompt": "multiply that by ten",
+        "expected": "3",
+        "response": "I do not have enough information to know that.",
+        "correct": false
+      },
+      {
+        "prompt": "start with twenty then subtract 5 then divide by 3",
+        "expected": "5",
+        "response": "I do not have enough information to know that.",
+        "correct": false
+      },
+      {
+        "prompt": "start with -2, multiply by 3, add 1",
+        "expected": "-5",
+        "response": "I do not have enough information to know that.",
+        "correct": false
+      },
+      {
+        "prompt": "start with 5 then divide by 0",
+        "expected": "Division by zero is undefined.",
+        "response": "I do not have enough information to know that.",
+        "correct": false
+      },
+      {
+        "prompt": "2 + 3 * 4",
+        "expected": "14",
+        "response": "Calculator \u00b7 14",
+        "correct": true
+      },
+      {
+        "prompt": "add 6 to that",
+        "expected": "20",
+        "response": "I do not have enough information to know that.",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "version": "0dd57fdc77c58a72",
+    "summary": {
+      "distinct": 35,
+      "recognized": 8,
+      "ordered": 0,
+      "math": 2
+    },
+    "rows": [
+      {
+        "topic": "memory",
+        "answers": [
+          "For example, a previous message can help explain a follow-up.",
+          "For example, a calmness score can rise after reassurance.",
+          "For example, a long word may split into several tokens."
+        ],
+        "distinct": 3,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "affect",
+        "answers": [
+          "For example, a sound arises and gradually fades away.",
+          "For example, a calmness score can rise after reassurance.",
+          "For example, a long word may split into several tokens."
+        ],
+        "distinct": 3,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "attention",
+        "answers": [
+          "For example, a pronoun can draw attention to an earlier noun.",
+          "For example, a previous message can help explain a follow-up.",
+          "For example, a sound arises and gradually fades away."
+        ],
+        "distinct": 3,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "learning",
+        "answers": [
+          "For example, a prediction error can guide a weight update.",
+          "For example, a calmness score can rise after reassurance.",
+          "For example, a long word may split into several tokens."
+        ],
+        "distinct": 3,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "token",
+        "answers": [
+          "For example, a long word may split into several tokens.",
+          "For example, I can explain memory or calculate a small sum.",
+          "For example, a calmness score can rise after reassurance."
+        ],
+        "distinct": 3,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "impermanence",
+        "answers": [
+          "For example, a prediction error can guide a weight update.",
+          "For example, a calmness score can rise after reassurance.",
+          "For example, a long word may split into several tokens."
+        ],
+        "distinct": 3,
+        "recognized": 0,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "study",
+        "answers": [
+          "For example, put your phone away while you read one page.",
+          "For example, a prediction error can guide a weight update.",
+          "For example, a calmness score can rise after reassurance."
+        ],
+        "distinct": 3,
+        "recognized": 0,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "planning",
+        "answers": [
+          "Try writing three questions and answering them from memory.",
+          "For example, a previous message can help explain a follow-up.",
+          "For example, a calmness score can rise after reassurance."
+        ],
+        "distinct": 3,
+        "recognized": 0,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "focus",
+        "answers": [
+          "For example, put your phone away while you read one page.",
+          "For example, a calmness score can rise after reassurance.",
+          "For example, a long word may split into several tokens."
+        ],
+        "distinct": 3,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "privacy",
+        "answers": [
+          "Deleting a session removes its turns and associated ratings.",
+          "Try writing three questions and answering them from memory.",
+          "For example, a calmness score can rise after reassurance."
+        ],
+        "distinct": 3,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "code",
+        "answers": [
+          "Try to isolate the first line where the result differs from what you expect.",
+          "For example, a sound arises and gradually fades away.",
+          "For example, a sound arises and gradually fades away."
+        ],
+        "distinct": 2,
+        "recognized": 1,
+        "ordered": false,
+        "decoder": true
+      },
+      {
+        "topic": "feedback",
+        "answers": [
+          "For example, a long word may split into several tokens.",
+          "For example, I can explain memory or calculate a small sum.",
+          "For example, a calmness score can rise after reassurance."
+        ],
+        "distinct": 3,
+        "recognized": 0,
+        "ordered": false,
+        "decoder": true
+      }
+    ],
+    "arithmetic": [
+      {
+        "prompt": "start with 12, add 3, then multiply by 2",
+        "expected": "30",
+        "response": "I do not have enough information to know that.",
+        "correct": false
+      },
+      {
+        "prompt": "divide that by 4",
+        "expected": "15/2",
+        "response": "I do not have enough information to know that.",
+        "correct": false
+      },
+      {
+        "prompt": "subtract 2 from that",
+        "expected": "11/2",
+        "response": "I do not have enough information to know that.",
+        "correct": false
+      },
+      {
+        "prompt": "0.1 + 0.2",
+        "expected": "3/10",
+        "response": "Calculator \u00b7 3/10",
+        "correct": true
+      },
+      {
+        "prompt": "multiply that by ten",
+        "expected": "3",
+        "response": "Could you tell me what you mean?",
+        "correct": false
+      },
+      {
+        "prompt": "start with twenty then subtract 5 then divide by 3",
+        "expected": "5",
+        "response": "I do not have enough information to know that.",
+        "correct": false
+      },
+      {
+        "prompt": "start with -2, multiply by 3, add 1",
+        "expected": "-5",
+        "response": "I do not have enough information to know that.",
+        "correct": false
+      },
+      {
+        "prompt": "start with 5 then divide by 0",
+        "expected": "Division by zero is undefined.",
+        "response": "I do not have enough information to know that.",
+        "correct": false
+      },
+      {
+        "prompt": "2 + 3 * 4",
+        "expected": "14",
+        "response": "Calculator \u00b7 14",
+        "correct": true
+      },
+      {
+        "prompt": "add 6 to that",
+        "expected": "20",
+        "response": "I do not have enough information to know that.",
+        "correct": false
+      }
+    ]
+  }
+]

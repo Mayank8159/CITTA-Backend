@@ -1,4 +1,16 @@
-# Sydney deployment and CITTA Small pilot
+# Clarification and intent classification
+
+See [the local classifier comparison and clarification results](CLARIFICATION.md).
+
+# Session topic memory
+
+See [topic changes, unnamed returns and fresh evaluation results](TOPIC_MEMORY.md).
+
+# Small conversation milestone
+
+See [six-turn training and comparison with Nano](SMALL_CONVERSATIONS.md). Nano remains deployed.
+
+## Sydney deployment and CITTA Small pilot
 
 The Sydney Lambda API serves the research deployment. The authenticated smoke test verified version 8476fd2108e61616, decoding, arithmetic, regeneration, feedback and session deletion. Anonymous session requests returned 401. The Vercel origin passed CORS preflight. Keep the token private.
 

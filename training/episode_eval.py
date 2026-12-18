@@ -13,6 +13,7 @@ from backend.app import inference
 from backend.app.main import app
 from training.conversation_eval import score
 from training.episodes import FACTS, episodes
+from training.return_probes import probes, transfer
 
 
 def evaluate(client, split, reset=False):
@@ -22,7 +23,10 @@ def evaluate(client, split, reset=False):
     }
     phases = {}
     full = stale = failures = 0
-    for episode in episodes(split):
+    cases = {"return": probes, "transfer": transfer}.get(
+        split, lambda: episodes(split)
+    )()
+    for episode in cases:
         correct = 0
         prior = None
         for i, t in enumerate(episode["turns"]):
@@ -41,6 +45,8 @@ def evaluate(client, split, reset=False):
             )
             if result.status_code == 422:
                 failures += 1
+                if reset or i == 5:
+                    client.delete("/sessions/" + sid).raise_for_status()
                 continue
             reply = result.raise_for_status().json()
             step = reply["transition_id"]
@@ -85,7 +91,7 @@ def compare(folder, split):
                     split=split,
                     six=evaluate(client, split),
                     reset=evaluate(client, split, True),
-                    two=score(split)[0],
+                    two=None if split in ("return", "transfer") else score(split)[0],
                 )
     finally:
         inference.root = old
@@ -95,7 +101,11 @@ def compare(folder, split):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folders", nargs="+", type=Path)
-    parser.add_argument("--split", choices=["validation", "test"], default="validation")
+    parser.add_argument(
+        "--split",
+        choices=["validation", "test", "return", "transfer"],
+        default="validation",
+    )
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     rows = []

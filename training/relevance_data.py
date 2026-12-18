@@ -92,3 +92,23 @@ def probes(split):
     for line in PROBES.splitlines():
         topic, val, test = line.split("|")
         yield (val if split == "validation" else test), topic
+
+
+# Additional authored questions for the optional second classifier.
+CONTRAST = """
+privacy|is our discussion stored|what conversations get saved|are chat transcripts retained|do you record a conversation|is what i type kept|can others read our chats|how long are my messages saved|does the app retain conversations
+focus|my mind drifts off|i keep getting sidetracked|how to stay on task|i cannot concentrate on my book|how do i stop my mind wandering|i lose track while reading|i am easily distracted at work|keeping concentration for one task
+code|a python exception occurred|my program keeps crashing|the script fails to run|how do i troubleshoot software|my function throws errors|i found a bug in a function|python is throwing errors|my application stopped working
+planning|prioritize the items in my backlog|organize tomorrow's tasks|what order should i do things in|i need a work schedule|break down the project into steps|where to start on a task|help me decide what to do first|organizing a list of jobs
+study|help me prepare for exams|how to review a lesson|tips for quiz preparation|i want to practise for a test|revising my class notes|prepare for a school exam|revision for tomorrow's quiz|how to study a chapter
+token|how do models split sentences|how is language broken into chunks|tokenizer and text|what units of text are processed|divide a paragraph into tokens|how is text cut into pieces|how does a tokenizer split words|how are sentences tokenized
+unknown|window privacy film|privacy screen protector|a privacy fence|screen brightness|optical focus under a microscope|focus the binoculars|microscope adjustments|focusing a telescope|puppy obedience training|learning tricks for dogs|training my pet kitten|memory foam pillow|a computer memory stick|payment token for a machine|audio feedback from speakers|phone area code|a hotel door key|plan my holiday flights|memory card reader|how much is a flight|how do animals learn|a security code for the door|gift card voucher code|where is my luggage
+""".strip()
+
+
+def expanded_examples():
+    rows = examples()
+    for line in CONTRAST.splitlines():
+        label, *queries = line.split("|")
+        rows.extend((q, label) for q in queries)
+    return rows

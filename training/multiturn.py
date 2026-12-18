@@ -1,4 +1,4 @@
-"""Continue a Nano dialogue export on complete episodes and short replay batches."""
+"""Continue a Nano or Small dialogue export on complete episodes and short replay batches."""
 
 import argparse
 import json
@@ -13,7 +13,7 @@ from backend.app.inference import dialogue_input, encode_message
 from backend.app.model import MindMomentEngine, keys, presets
 from training.cli import digest, save
 from training.dialogues import dialogues
-from training.episodes import episodes
+from training.episodes import episodes, extra_training
 
 
 def replay():
@@ -40,7 +40,7 @@ def tensors(rows, model, tok, focused=False):
             for column, value in zip(
                 columns,
                 [
-                    encode_message(model, tok, prompt),
+                    encode_message(model, tok, turn.get("model_prompt", prompt)),
                     memory,
                     answer,
                     turn["label"],
@@ -106,8 +106,11 @@ def train(base, out, steps, resume=False, seed=17, focused=False):
         raise ValueError("Base checksum mismatch")
     initial = torch.load(base / "model.pt", weights_only=True, map_location="cpu")
     config = initial["config"]
-    if config != dict(profile="nano", mode="D", cell="GRU", encoded_prompt=True):
-        raise ValueError("Expected full Nano dialogue export")
+    if config not in [
+        dict(profile=size, mode="D", cell="GRU", encoded_prompt=True)
+        for size in ("nano", "small")
+    ]:
+        raise ValueError("Expected full Nano or Small dialogue export")
     if digest(base / "tokenizer.json") != initial["tokenizer"]:
         raise ValueError("Tokenizer mismatch")
     tok = Tokenizer.from_file(str(base / "tokenizer.json"))
@@ -116,6 +119,9 @@ def train(base, out, steps, resume=False, seed=17, focused=False):
     opt = torch.optim.AdamW(model.parameters(), lr=0.0008)
     scheduler = torch.optim.lr_scheduler.StepLR(opt, 200, 0.7)
     corpus = {key: list(episodes(key)) for key in ["train", "validation", "test"]}
+    small = config["profile"] == "small"
+    if small:
+        corpus["train"].extend(extra_training())
     corpus["replay"] = replay()
     serialized = json.dumps(corpus, sort_keys=True).encode()
     import hashlib
@@ -142,7 +148,7 @@ def train(base, out, steps, resume=False, seed=17, focused=False):
     (out / "tokenizer.json").write_bytes((base / "tokenizer.json").read_bytes())
     (out / "data.json").write_bytes(serialized)
     manifest = dict(
-        name="citta-six-turn-v1",
+        name="citta-return-v2" if small else "citta-six-turn-v1",
         synthetic=True,
         source="training/episodes.py + training/dialogues.py",
         license="original project examples only",

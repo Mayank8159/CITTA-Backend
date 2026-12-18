@@ -9,6 +9,7 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 
+from .calculator import stored_result
 from .inference import cognitive, encode_message, load, rank, respond, root, vector
 from .model import actions, keys, presets, profiles
 from .storage import Document, owner, uid
@@ -243,6 +244,7 @@ def chat(b: Chat, d: DB, request: Request):
     if not turns and not retry:
         s["title"] = b.message[:42]
     tid = uid()
+    routing = reply.get("routing") or {}
     turns.append(dict(id=tid, message=b.message, reply=reply, variant=b.variant))
     del turns[:-24]
     d.data["memory"].insert(
@@ -254,6 +256,12 @@ def chat(b: Chat, d: DB, request: Request):
             description=b.message + " " + reply["response"],
             kind="episodic",
             subject=reply.get("subject"),
+            calculation=stored_result(reply),
+            choices=routing.get("choices"),
+            offered_topic=routing.get("intent") if reply["source"] == "recap" else None,
+            intent=routing.get("intent")
+            if routing.get("decision") in ("matched", "context")
+            else None,
             tags=[max(reply["state"], key=reply["state"].get), reply["action"]],
             timestamp=now(),
             relevance=1,

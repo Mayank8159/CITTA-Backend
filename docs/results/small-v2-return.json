@@ -1,0 +1,82 @@
+[
+  {
+    "version": "063eac5004e1efe1",
+    "step": 100,
+    "split": "return",
+    "six": {
+      "phases": {
+        "opening": {
+          "n": 12,
+          "exact": 6,
+          "topic": 6
+        },
+        "example": {
+          "n": 12,
+          "exact": 6,
+          "topic": 6
+        },
+        "correction": {
+          "n": 12,
+          "exact": 10,
+          "topic": 10
+        },
+        "after_correction": {
+          "n": 12,
+          "exact": 10,
+          "topic": 10
+        },
+        "switch": {
+          "n": 12,
+          "exact": 9,
+          "topic": 9
+        },
+        "after_switch": {
+          "n": 12,
+          "exact": 9,
+          "topic": 9
+        }
+      },
+      "all_six": 3,
+      "previous_topic_on_redirect": 0,
+      "rejected": 0
+    },
+    "reset": {
+      "phases": {
+        "opening": {
+          "n": 12,
+          "exact": 6,
+          "topic": 6
+        },
+        "example": {
+          "n": 12,
+          "exact": 0,
+          "topic": 0
+        },
+        "correction": {
+          "n": 12,
+          "exact": 8,
+          "topic": 8
+        },
+        "after_correction": {
+          "n": 12,
+          "exact": 0,
+          "topic": 0
+        },
+        "switch": {
+          "n": 12,
+          "exact": 8,
+          "topic": 8
+        },
+        "after_switch": {
+          "n": 12,
+          "exact": 0,
+          "topic": 0
+        }
+      },
+      "all_six": 0,
+      "previous_topic_on_redirect": 0,
+      "rejected": 0
+    },
+    "two": null
+  }
+]

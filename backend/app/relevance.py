@@ -22,16 +22,71 @@ def features(text):
         yield left + " " + right
 
 
-def route(router, text):
+_TRANSITION = re.compile(
+    r"^(?:(?:on|to) (?:a different|a new|another|an unrelated) (?:topic|subject|note)"
+    r"|(?:changing|switching) (?:the )?(?:subject|topics?)"
+    r"|moving on|new (?:topic|subject)) "
+)
+_RETURN = re.compile(
+    r"(?:(?:can|could|shall) we |let s |lets |please )?"
+    r"(?:(?:go |get |come |switch )?back to|return to|revisit) "
+    r"(?:(?:the|our|that) )?(?:previous|earlier|last) (?:topic|subject)(?: please)?"
+)
+_OTHER_SENSES = {
+    "memory": {
+        "ram",
+        "gigabytes",
+        "gb",
+        "capacity",
+        "installed",
+        "laptop",
+        "phone",
+        "disk",
+    },
+    "privacy": {"pin", "passcode", "password", "bank", "unlock"},
+    "token": {"parking", "subway", "ticket", "crypto", "access", "authentication"},
+    "focus": {"camera", "lens", "autofocus"},
+    "code": {"postal", "zip", "access", "door", "verification"},
+}
+
+
+def previous_topic(records):
+    """Records are newest first and already filtered to the current session."""
+    current = None
+    for record in records:
+        if not record.get("session_id") or record.get("kind") != "episodic":
+            continue
+        topic = record.get("intent")
+        if topic == "followup" or record.get("offered_topic") or record.get("choices"):
+            continue
+        if not topic:
+            break  # Do not jump across tools, unknown subjects or legacy turns.
+        if current is None:
+            current = topic
+        elif topic != current:
+            return topic
+    return None
+
+
+def route(router, text, records=()):
     """Return a model input, routing label and lexical evidence decision."""
+    normalized = " ".join(words(text))
+    if _RETURN.fullmatch(normalized):
+        prior = previous_topic(records)
+        if prior in router["anchors"]:
+            return router["anchors"][prior], dict(intent=prior, decision="context")
+        return router["anchors"]["clarify"], dict(
+            intent="clarify", decision="clarification"
+        )
+    normalized = _TRANSITION.sub("", normalized)
     # Isolate the subject of an explicit correction or topic change.
     subject = re.sub(
         r"^(?:(?:sorry|no|actually|now|please|well|next|so)\s+)*"
         r"(?:(?:what )?i (?:actually )?(?:meant|mean|was asking)(?: (?:was|to ask|about))*"
-        r"|(?:can we |let s |lets )?(?:switch|move on|talk)(?: to| about)?"
-        r"|(?:can you )?(?:tell me about|explain))\s+",
+        r"|(?:(?:can|could) we |let s |lets )?(?:switch|move on|talk|turn|discuss|revisit)(?: to| about)?"
+        r"|(?:(?:can|could) you )?(?:tell me about|explain|what about))\s+",
         "",
-        " ".join(words(text)),
+        normalized,
     )
     if set(words(subject)) - FILLER:
         text = subject
@@ -53,6 +108,8 @@ def route(router, text):
         topic = "clarify"
     if tokens & {"this", "that", "it", "those"} and not content:
         topic = "clarify"
+    elif tokens.intersection(_OTHER_SENSES.get(topic, ())):
+        topic = "unknown"
     elif content and (not known or len(known) / len(content) < 0.5):
         topic = "unknown"
     elif gap < router["min_gap"]:

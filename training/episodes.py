@@ -128,3 +128,43 @@ def episodes(split):
             yield dict(
                 synthetic=True, split=split, group="/".join(topic_order), turns=turns
             )
+
+
+def extra_training():
+    """Practice returning to a prior subject after a correction."""
+    openings = [
+        "can we discuss {}",
+        "what should i know about {}",
+        "i need help understanding {}",
+        "could you cover {}",
+    ]
+    fixes = [
+        "wait i was thinking of {}",
+        "actually my question concerns {}",
+        "not that topic i meant {}",
+    ]
+    details = [
+        "could you expand on this",
+        "one more example please",
+        "can you go on",
+        "elaborate on that",
+        "some more details please",
+        "show another example",
+    ]
+    for i, (first, label, *_) in enumerate(NAMES):
+        for j in range(1, len(NAMES)):
+            second, other, *_ = NAMES[(i + j) % len(NAMES)]
+            turns = [
+                target(first, openings[j % 4].format(label), "opening"),
+                target(first, details[j % 6], "example"),
+                target(second, fixes[j % 3].format(other), "correction"),
+                target(second, details[(i + j + 2) % 6], "after_correction"),
+                target(first, f"back to {label} please", "switch"),
+                target(first, details[(j + 3) % 6], "after_switch"),
+            ]
+            yield dict(
+                synthetic=True,
+                split="train",
+                group=f"{first}/{second}/{first}",
+                turns=turns,
+            )

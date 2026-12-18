@@ -10,8 +10,10 @@ from fastapi import HTTPException
 from tokenizers import Tokenizer
 
 from .calculator import calculate
+from .followups import followup_prompt
 from .knowledge import Answer, facts, recall, relevance, terms
 from .model import MindMomentEngine, actions, keys, presets
+from .references import resolve
 from .relevance import route
 
 torch.set_num_threads(int(os.getenv("CITTA_THREADS", "2")))
@@ -143,7 +145,7 @@ def respond(message, previous, hidden, records, alpha, variant):
     question, context = dialogue_input(
         message, records, old, meta.get("focused", False)
     )
-    calculation = calculate(message)
+    calculation = calculate(message, records)
     tool = (
         Answer(calculation, "calculator")
         if calculation
@@ -153,10 +155,18 @@ def respond(message, previous, hidden, records, alpha, variant):
     if model.router and not tool:
         # Free-standing questions are normalized. Retain memory and the
         # original follow-up behavior when the current topic is implicit.
-        if context and question in ("give me an example", "tell me more"):
+        resolved = resolve(model.router, message, records)
+        if resolved:
+            question, routing, tool = resolved
+        elif context and question in ("give me an example", "tell me more"):
             routing = dict(intent="followup", decision="context")
+            if meta.get("example_topics"):
+                question = (
+                    followup_prompt(model.router, meta["example_topics"], records)
+                    or question
+                )
         else:
-            question, routing = route(model.router, message)
+            question, routing = route(model.router, message, records)
     prompt = encode_message(model, tok, question)
     memory = tok.encode(context).ids[: model.limit] if context else []
     c, h, e, u, i, policy_logits, f = model.moment(

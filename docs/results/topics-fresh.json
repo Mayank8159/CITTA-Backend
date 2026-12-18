@@ -1,0 +1,824 @@
+[
+  {
+    "version": "8476fd2108e61616",
+    "summary": {
+      "opening": {
+        "n": 12,
+        "routed": 12,
+        "exact": 12
+      },
+      "switch": {
+        "n": 12,
+        "routed": 12,
+        "exact": 12
+      },
+      "return": {
+        "n": 12,
+        "routed": 9,
+        "exact": 9
+      },
+      "unrelated": {
+        "n": 12,
+        "routed": 9,
+        "exact": 9
+      }
+    },
+    "rows": [
+      {
+        "phase": "opening",
+        "prompt": "Tell me about memory",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "On a new topic, could you explain planning to me?",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "Let's go back to the earlier subject.",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about affect",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "I'd like to hear about focus instead.",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "Could we return to our previous topic please?",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about attention",
+        "expected": "attention",
+        "intent": "attention",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "Let's move on to privacy please.",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "What were we discussing before this?",
+        "expected": "attention",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about learning",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "Switching topics here, what is debugging?",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "Can we revisit that last subject?",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about tokens",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "On a new topic, could you explain feedback to me?",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "Let's go back to the earlier subject.",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about impermanence",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "I'd like to hear about memory instead.",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "Could we return to our previous topic please?",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about study tips",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "Let's move on to affect please.",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "What were we discussing before this?",
+        "expected": "study",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about planning",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "Switching topics here, what is attention?",
+        "expected": "attention",
+        "intent": "attention",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "Can we revisit that last subject?",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about focus",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "On a new topic, could you explain learning to me?",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "Let's go back to the earlier subject.",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about privacy",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "I'd like to hear about tokens instead.",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "Could we return to our previous topic please?",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about debugging",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "Let's move on to impermanence please.",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "What were we discussing before this?",
+        "expected": "code",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about feedback",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "Switching topics here, what is study tips?",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "Can we revisit that last subject?",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about a memory card for photography",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about the code on a gift voucher",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about my phone unlock password",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about a railway ticket token",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about a privacy screen",
+        "expected": "unknown",
+        "intent": "privacy",
+        "routed": false,
+        "exact": false
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about focus on a microscope",
+        "expected": "unknown",
+        "intent": "focus",
+        "routed": false,
+        "exact": false
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about an expired access token",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about the postal code for Sydney",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about RAM memory prices",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about a car engine warning code",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about the feedback noise from my microphone",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about the learning rate of a puppy",
+        "expected": "unknown",
+        "intent": "learning",
+        "routed": false,
+        "exact": false
+      }
+    ]
+  },
+  {
+    "version": "063eac5004e1efe1",
+    "summary": {
+      "opening": {
+        "n": 12,
+        "routed": 12,
+        "exact": 8
+      },
+      "switch": {
+        "n": 12,
+        "routed": 12,
+        "exact": 6
+      },
+      "return": {
+        "n": 12,
+        "routed": 9,
+        "exact": 8
+      },
+      "unrelated": {
+        "n": 12,
+        "routed": 9,
+        "exact": 9
+      }
+    },
+    "rows": [
+      {
+        "phase": "opening",
+        "prompt": "Tell me about memory",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "On a new topic, could you explain planning to me?",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "Let's go back to the earlier subject.",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about affect",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": false
+      },
+      {
+        "phase": "switch",
+        "prompt": "I'd like to hear about focus instead.",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "Could we return to our previous topic please?",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": false
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about attention",
+        "expected": "attention",
+        "intent": "attention",
+        "routed": true,
+        "exact": false
+      },
+      {
+        "phase": "switch",
+        "prompt": "Let's move on to privacy please.",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "What were we discussing before this?",
+        "expected": "attention",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about learning",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": false
+      },
+      {
+        "phase": "switch",
+        "prompt": "Switching topics here, what is debugging?",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "Can we revisit that last subject?",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about tokens",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "On a new topic, could you explain feedback to me?",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": false
+      },
+      {
+        "phase": "return",
+        "prompt": "Let's go back to the earlier subject.",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about impermanence",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "I'd like to hear about memory instead.",
+        "expected": "memory",
+        "intent": "memory",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "Could we return to our previous topic please?",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about study tips",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "Let's move on to affect please.",
+        "expected": "affect",
+        "intent": "affect",
+        "routed": true,
+        "exact": false
+      },
+      {
+        "phase": "return",
+        "prompt": "What were we discussing before this?",
+        "expected": "study",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about planning",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "Switching topics here, what is attention?",
+        "expected": "attention",
+        "intent": "attention",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "return",
+        "prompt": "Can we revisit that last subject?",
+        "expected": "planning",
+        "intent": "planning",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about focus",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "On a new topic, could you explain learning to me?",
+        "expected": "learning",
+        "intent": "learning",
+        "routed": true,
+        "exact": false
+      },
+      {
+        "phase": "return",
+        "prompt": "Let's go back to the earlier subject.",
+        "expected": "focus",
+        "intent": "focus",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about privacy",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "I'd like to hear about tokens instead.",
+        "expected": "token",
+        "intent": "token",
+        "routed": true,
+        "exact": false
+      },
+      {
+        "phase": "return",
+        "prompt": "Could we return to our previous topic please?",
+        "expected": "privacy",
+        "intent": "privacy",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about debugging",
+        "expected": "code",
+        "intent": "code",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "switch",
+        "prompt": "Let's move on to impermanence please.",
+        "expected": "impermanence",
+        "intent": "impermanence",
+        "routed": true,
+        "exact": false
+      },
+      {
+        "phase": "return",
+        "prompt": "What were we discussing before this?",
+        "expected": "code",
+        "intent": "unknown",
+        "routed": false,
+        "exact": false
+      },
+      {
+        "phase": "opening",
+        "prompt": "Tell me about feedback",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": false
+      },
+      {
+        "phase": "switch",
+        "prompt": "Switching topics here, what is study tips?",
+        "expected": "study",
+        "intent": "study",
+        "routed": true,
+        "exact": false
+      },
+      {
+        "phase": "return",
+        "prompt": "Can we revisit that last subject?",
+        "expected": "feedback",
+        "intent": "feedback",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about a memory card for photography",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about the code on a gift voucher",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about my phone unlock password",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about a railway ticket token",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about a privacy screen",
+        "expected": "unknown",
+        "intent": "privacy",
+        "routed": false,
+        "exact": false
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about focus on a microscope",
+        "expected": "unknown",
+        "intent": "focus",
+        "routed": false,
+        "exact": false
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about an expired access token",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about the postal code for Sydney",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about RAM memory prices",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about a car engine warning code",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about the feedback noise from my microphone",
+        "expected": "unknown",
+        "intent": "unknown",
+        "routed": true,
+        "exact": true
+      },
+      {
+        "phase": "unrelated",
+        "prompt": "Tell me about the learning rate of a puppy",
+        "expected": "unknown",
+        "intent": "learning",
+        "routed": false,
+        "exact": false
+      }
+    ]
+  }
+]

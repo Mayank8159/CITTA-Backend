@@ -13,7 +13,7 @@ from sklearn.linear_model import LogisticRegression
 from backend.app.inference import digest
 from backend.app.relevance import features
 from training.cli import save
-from training.relevance_data import FACTS, examples
+from training.relevance_data import FACTS, examples, expanded_examples
 
 
 def fit(rows):
@@ -35,7 +35,7 @@ def fit(rows):
     )
 
 
-def export(base, out):
+def export(base, out, expanded=False):
     checksum = digest(base / "model.pt")
     if checksum != (base / "sha256").read_text().strip():
         raise ValueError("Parent checksum mismatch")
@@ -48,7 +48,7 @@ def export(base, out):
         raise ValueError(
             "Expected a focused dialogue checkpoint and matching tokenizer"
         )
-    rows = examples()
+    rows = expanded_examples() if expanded else examples()
     router = fit(rows)
     data = json.dumps(rows, ensure_ascii=False).encode()
     metadata = dict(
@@ -61,7 +61,7 @@ def export(base, out):
     state.update(router=router, relevance=metadata)
     manifest = json.loads((base / "manifest.json").read_text())
     manifest["relevance"] = dict(
-        name="citta-intents-v1",
+        name="citta-intents-v2" if expanded else "citta-intents-v1",
         source="training/relevance_data.py",
         synthetic=True,
         **metadata,
@@ -79,4 +79,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--base", type=Path, default=Path("runs/focused"))
     p.add_argument("--out", type=Path, default=Path("runs/relevance"))
+    p.add_argument("--expanded", action="store_true")
     export(**vars(p.parse_args()))

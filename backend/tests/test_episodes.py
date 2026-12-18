@@ -61,3 +61,33 @@ def test_followup_resolution():
         dialogue_input("go on about memory", records, {}, True)[0]
         == "go on about memory"
     )
+
+
+def test_return_training_and_probe_separation():
+    from training.episodes import extra_training
+    from training.relevance_data import examples
+    from training.return_probes import probes, transfer
+
+    extra = list(extra_training())
+    assert len({row["group"] for row in extra}) == len(extra) == 132
+    for row in extra:
+        topics = [turn["topic"] for turn in row["turns"]]
+        a, b, c = topics[::2]
+        assert topics == [a, a, b, b, c, c] and a == c != b
+    seen = {q for q, _ in examples()}
+    seen.update(row["q"] for row in dialogues() if row["split"] == "train")
+    seen.update(t["q"] for r in [*episodes("train"), *extra] for t in r["turns"])
+    cases = list(probes())
+    assert len(cases) == 12
+    assert not seen.intersection(t["q"] for row in cases for t in row["turns"])
+
+    seen.update(t["q"] for row in cases for t in row["turns"])
+    known = {
+        row["group"]
+        for split in ("train", "validation", "test")
+        for row in episodes(split)
+    }
+    reserved = list(transfer())
+    assert len(reserved) == 12
+    assert not known.intersection(row["group"] for row in reserved)
+    assert not seen.intersection(t["q"] for row in reserved for t in row["turns"])
