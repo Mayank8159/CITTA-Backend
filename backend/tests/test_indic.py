@@ -2,22 +2,25 @@ import pytest
 
 from backend.app.indic import Indic, IndicDecoder, flexible_routes, signature, tokens
 from training.indic_data import lessons
+from training.indic_practice import practice
 
 
-@pytest.fixture(params=[False, True])
+@pytest.fixture(params=["v9", "v10", "v11"])
 def engine(request):
     topics, routes = [], {}
     for i, (key, domain, url, lang, questions, _, _) in enumerate(lessons()):
         topics.append((key, domain, url, lang))
         for question in questions:
             routes.setdefault(lang, {})[signature(tokens(question))] = i
+    rows = list(practice()) if request.param == "v11" else []
     return Indic(
         dict(
-            flexible=request.param,
+            flexible=request.param != "v9",
+            practice=rows,
             topics=topics,
             routes=routes,
             vocabulary=["pad", "start", "end"],
-            weights=IndicDecoder(len(topics) * 2, 3).state_dict(),
+            weights=IndicDecoder((len(topics) + len(rows)) * 2, 3).state_dict(),
         )
     )
 
@@ -35,6 +38,14 @@ def test_all_indic_questions_and_context_boundaries(engine):
             is None
         )
         recent["subject"] = f"indic/v/{i}/1"
+        if i in engine.practice:
+            for depth, prompt in [(2, "quiz me"), (3, "show answer")]:
+                result = engine.route(prompt, [recent], 2, "v")
+                assert engine.position(result[0]) == (i, depth)
+                assert engine.route(prompt, [recent], 3, "v") is None
+                assert engine.route(prompt, [recent], 2, "old") is None
+                recent["subject"] = f"indic/v/{i}/{depth}"
+            assert engine.route("show answer", [recent], 2, "v") is None
         assert (engine.route("tell me more", [recent], 2, "v") or [None])[0] is None
     assert engine.route("Diwali kab hai 2031 mein?", [], 0, "v")[1] == "unknown"
 

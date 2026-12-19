@@ -1,3 +1,27 @@
+# Medium v11 recall practice
+
+The local candidate adds a question and a worked answer after the first two replies. Try `अशोक`, `और बताओ`, `सवाल पूछो`, `in Hinglish`, then `show answer` in one session. You can also request a question directly with `quiz me` after opening a supported Hindi or Hinglish lesson. Use the answer to check your own recall. The model does not grade free-text answers.
+
+The [practice data](../training/indic_practice.py) draws on the existing lessons about Ashoka, Gandhi, Nalanda, Qutb Minar, the Gita, bhakti, the Buddha, Buddhism, Mahavira, Jainism, Diwali and study skills. Each has one question in each language. The other topics retain their original two replies. English practice is unavailable.
+
+The auxiliary GRU has 310,687 parameters. After 25 epochs it reproduced 160 replies, including 48 new ones. The English weights stayed fixed. The router uses explicit phrase substitutions for selected variants such as `के विषय में` and `के बारे में`.
+
+## Local API results
+
+The [dialogue run](results/v11-dialogues.json) passed all 24 practice sequences and 24 language switches. It answered all 12 questions from the previous wording set, including the three v10 misses. It answered 9 of 12 additional questions. It requested clarification for “भगवान महावीर का परिचय दीजिए”, “Nalanda kis jagah par tha?” and “Mujhe exam preparation tips do”. These small checks exercise known topics and do not establish general Hindi fluency.
+
+## Reproduce v11
+
+Use the v8 base checkpoint with fresh output directories and the project environment active.
+
+```powershell
+python -m training.indic_train --extended --out runs/v11-core
+python -m training.indic_export --base runs/medium-v8-final --core runs/v11-core --extended --out runs/medium-v11
+python -m training.indic_v11_eval runs/medium-v11 --out docs/results/v11-dialogues.json
+python -m training.india_eval runs/medium-v11 --out docs/results/v11-india.json
+python -m training.medium_generation_eval runs/medium-v11 --parent runs/medium-v4 --out docs/results/v11-regression.json
+```
+
 # Medium v10 Hindi and Hinglish follow-ups
 
 Try these five turns in one session with the local candidate.

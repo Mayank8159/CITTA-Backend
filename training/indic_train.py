@@ -8,13 +8,18 @@ from torch.nn import functional as F
 
 from backend.app.indic import IndicDecoder
 from training.cli import save
-from training.indic_data import lessons
+from training.indic_daily import course
 
 
-def fit(out):
+def fit(out, extended=False, everyday=False):
+    extended = extended or everyday
     torch.manual_seed(47)
     torch.set_num_threads(2)
-    replies = [text for *_, a, b in lessons() for text in (a, b)]
+    replies = [text for *_, a, b in course(everyday) for text in (a, b)]
+    if extended:
+        from training.indic_practice import practice
+
+        replies.extend(text for pair in practice().values() for text in pair)
     vocabulary = ["<pad>", "<bos>", "<eos>"] + sorted(
         {w for r in replies for w in r.split()}
     )
@@ -61,4 +66,6 @@ def fit(out):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--everyday", action="store_true")
+    p.add_argument("--extended", action="store_true")
     fit(**vars(p.parse_args()))

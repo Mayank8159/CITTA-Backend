@@ -210,15 +210,66 @@ DETAILS = {
 }
 
 
+QUIZ = {
+    "quiz me",
+    "practice",
+    "सवाल पूछो",
+    "मुझसे सवाल पूछो",
+    "प्रश्न पूछिए",
+    "sawal pucho",
+    "sawaal poochho",
+}
+REVEAL = {
+    "answer",
+    "show answer",
+    "answer batao",
+    "jawab batao",
+    "जवाब बताओ",
+    "उत्तर बताइए",
+    "पता नहीं",
+}
+
+
+def practice_words(ws):
+    text = " ".join(ws)
+    for phrase, replacement in (
+        ("के विषय में", "के बारे में"),
+        ("के संबंध में", "के बारे में"),
+        ("कितनी ऊँची", "ऊंचाई"),
+        ("कितनी ऊंची", "ऊंचाई"),
+        ("किसे कहते हैं", "क्या है"),
+        ("kise kehte hain", "kya hai"),
+        ("kise kahte hain", "kya hai"),
+        ("ke vishay mein", "ke baare mein"),
+        ("kitni oonchi", "kitni unchi"),
+        ("ka kya matlab hai", "ka matlab"),
+    ):
+        text = (
+            (" " + text + " ")
+            .replace(" " + phrase + " ", " " + replacement + " ")
+            .strip()
+        )
+    return text.split()
+
+
 class Indic:
     def __init__(self, bundle):
         self.vocab = bundle["vocabulary"]
         self.topics = bundle["topics"]
         self.routes = bundle["routes"]
         self.flexible = flexible_routes(self.routes) if bundle.get("flexible") else {}
-        self.decoder = IndicDecoder(len(self.topics) * 2, len(self.vocab))
+        self.practice = bundle.get("practice", [])
+        self.decoder = IndicDecoder(
+            (len(self.topics) + len(self.practice)) * 2, len(self.vocab)
+        )
         self.decoder.load_state_dict(bundle["weights"])
         self.decoder.eval()
+
+    def position(self, index):
+        row, depth = divmod(index, 2)
+        if row >= len(self.topics):
+            return self.practice[row - len(self.topics)], depth + 2
+        return row, depth
 
     def reply(self, index):
         output = self.decoder.generate(torch.tensor([index]))[0].tolist()
@@ -229,6 +280,8 @@ class Indic:
     def route(self, message, records, step, version):
         ws = tokens(message)
         text = " ".join(ws)
+        if self.practice:
+            ws = practice_words(ws)
         lang = language(ws)
         row = self.routes.get(lang, {}).get(signature(ws))
         if self.flexible and row is None and lang != "en" and text not in SWITCH:
@@ -236,13 +289,20 @@ class Indic:
         detail = False
         recent = next((r for r in records if r.get("kind") == "episodic"), {})
         prev = re.fullmatch(
-            r"indic/" + re.escape(version) + r"/(\d{1,4})/([01])",
+            r"indic/" + re.escape(version) + r"/(\d{1,4})/([0-3])",
             recent.get("subject") or "",
         )
         if prev and recent.get("step") == step and int(prev[1]) < len(self.topics):
             last = int(prev[1])
             key, _, _, prior_lang = self.topics[last]
-            if (
+            depth = int(prev[2])
+            if depth >= 2 and last not in self.practice:
+                return None, "unknown", None, prior_lang
+            if last in self.practice and text in QUIZ:
+                row, detail = last, 2
+            elif last in self.practice and depth == 2 and text in REVEAL:
+                row, detail = last, 3
+            elif (
                 self.flexible
                 and prior_lang in ("hi", "mix")
                 and prev[2] == "0"
@@ -269,7 +329,9 @@ class Indic:
                     ),
                     None,
                 )
-                detail = prev[2] == "1"
+                detail = depth
+                if depth >= 2 and row not in self.practice:
+                    return None, "unknown", None, lang
                 if row is None and lang == "en" and key in ENGLISH_KEYS.values():
                     topic = next(t for t, k in ENGLISH_KEYS.items() if k == key)
                     return 2 * topic + int(detail), "english_base", None, "en"
@@ -278,6 +340,8 @@ class Indic:
                 if prev[2] == "0":
                     row = last
                     detail = True
+                elif last in self.practice and depth < 3:
+                    row, detail = last, depth + 1
         if text in SWITCH and recent.get("step") == step:
             english = re.fullmatch(
                 r"gen/" + re.escape(version) + r"/([0-9]{1,4})(?:/1)?",
@@ -297,6 +361,13 @@ class Indic:
                 detail = recent["subject"].count("/") == 3
         if row is not None:
             _, domain, reference, lang = self.topics[row]
+            if detail >= 2:
+                return (
+                    2 * (len(self.topics) + self.practice.index(row)) + detail - 2,
+                    domain,
+                    reference,
+                    lang,
+                )
             return row * 2 + int(detail), domain, reference, lang
         if lang != "en":
             return None, "unknown", None, lang

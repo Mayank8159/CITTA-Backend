@@ -250,14 +250,26 @@ def respond(message, previous, hidden, records, alpha, variant):
                 tool = Answer(
                     "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
                     if language == "hi"
+                    else "Practice is available in Hindi and Hinglish. Say 'in Hindi' or 'in Hinglish' to continue."
+                    if language == "en"
                     else "Topic ka naam batakar sawaal dobara poochhein.",
                     "clarification",
+                    subject=next(
+                        (
+                            r.get("subject")
+                            for r in records
+                            if r.get("kind") == "episodic"
+                        ),
+                        None,
+                    )
+                    if language == "en"
+                    else None,
                 )
                 routing = dict(
                     intent="unknown", decision="unsupported", language=language
                 )
             else:
-                idx, detail = divmod(indic_code, 2)
+                idx, detail = model.indic.position(indic_code)
                 routing = dict(
                     intent=domain,
                     decision="context" if detail else "matched",
