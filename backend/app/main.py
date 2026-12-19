@@ -126,9 +126,9 @@ def capabilities():
                 "metric_conversion",
             ]
         )
-    if meta.get("programming"):
+    if meta.get("programming") or model.legacy:
         tools.append("trace")
-    if model.router and model.router.get("advanced"):
+    if model.legacy or (model.router and model.router.get("advanced")):
         tools.extend(["percentages", "linear_equations", "conditional_trace"])
     return dict(
         chat="synthetic",
@@ -280,6 +280,8 @@ def chat(b: Chat, d: DB, request: Request):
             question_length=len(b.message),
             kind="episodic",
             subject=reply.get("subject"),
+            reply_style=routing.get("style"),
+            alternate=routing.get("alternate", False),
             calculation=stored_result(reply),
             step=reply["transition_id"],
             choices=routing.get("choices"),

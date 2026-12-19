@@ -1,0 +1,323 @@
+{
+  "version": "baa38725e7dc197c",
+  "examples": [
+    {
+      "prompt": "नालंदा",
+      "text": "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+      "source": "decoder",
+      "scores": {
+        "joy": 0.08,
+        "sadness": 0.04,
+        "anger": 0.02,
+        "fear": 0.03,
+        "curiosity": 0.12,
+        "calmness": 0.64
+      },
+      "levels": {
+        "joy": "low",
+        "sadness": "low",
+        "anger": "low",
+        "fear": "low",
+        "curiosity": "low",
+        "calmness": "moderate"
+      }
+    },
+    {
+      "prompt": "quiz me",
+      "text": "प्राचीन नालंदा आज के किस राज्य में था?",
+      "source": "decoder",
+      "scores": {
+        "joy": 0.1514,
+        "sadness": 0.0311,
+        "anger": 0.0111,
+        "fear": 0.0389,
+        "curiosity": 0.7896,
+        "calmness": 0.515
+      },
+      "levels": {
+        "joy": "low",
+        "sadness": "low",
+        "anger": "low",
+        "fear": "low",
+        "curiosity": "high",
+        "calmness": "moderate"
+      }
+    },
+    {
+      "prompt": "Delhi",
+      "text": "यह सही नहीं है। फिर कोशिश करें या 'जवाब बताओ' लिखें।",
+      "source": "clarification",
+      "scores": {
+        "joy": 0.08,
+        "sadness": 0.04,
+        "anger": 0.02,
+        "fear": 0.03,
+        "curiosity": 0.12,
+        "calmness": 0.64
+      },
+      "levels": {
+        "joy": "low",
+        "sadness": "low",
+        "anger": "low",
+        "fear": "low",
+        "curiosity": "low",
+        "calmness": "moderate"
+      }
+    },
+    {
+      "prompt": "Bihar",
+      "text": "सही जवाब! नालंदा बिहार में था। वहाँ पढ़ने के लिए एशिया के कई क्षेत्रों से लोग आते थे।",
+      "source": "decoder",
+      "scores": {
+        "joy": 0.8121,
+        "sadness": 0.0132,
+        "anger": 0.0111,
+        "fear": 0.0121,
+        "curiosity": 0.2093,
+        "calmness": 0.5329
+      },
+      "levels": {
+        "joy": "high",
+        "sadness": "low",
+        "anger": "low",
+        "fear": "low",
+        "curiosity": "low",
+        "calmness": "moderate"
+      }
+    },
+    {
+      "prompt": "Namaste",
+      "text": "Namaste! Aapka din kaisa ja raha hai?",
+      "source": "decoder",
+      "scores": {
+        "joy": 0.5889,
+        "sadness": 0.0043,
+        "anger": 0.0021,
+        "fear": 0.03,
+        "curiosity": 0.9504,
+        "calmness": 0.5775
+      },
+      "levels": {
+        "joy": "moderate",
+        "sadness": "low",
+        "anger": "low",
+        "fear": "low",
+        "curiosity": "high",
+        "calmness": "moderate"
+      }
+    },
+    {
+      "prompt": "17 + 25",
+      "text": "Calculator · 42",
+      "source": "calculator",
+      "scores": {
+        "joy": 0.08,
+        "sadness": 0.04,
+        "anger": 0.02,
+        "fear": 0.03,
+        "curiosity": 0.12,
+        "calmness": 0.64
+      },
+      "levels": {
+        "joy": "low",
+        "sadness": "low",
+        "anger": "low",
+        "fear": "low",
+        "curiosity": "low",
+        "calmness": "moderate"
+      }
+    },
+    {
+      "prompt": "Please help me pack a suitcase",
+      "text": "Start with your ID, tickets, phone charger and clothes for the weather. Add toiletries and anything you use every day.",
+      "source": "decoder",
+      "scores": {
+        "joy": 0.08,
+        "sadness": 0.04,
+        "anger": 0.02,
+        "fear": 0.03,
+        "curiosity": 0.12,
+        "calmness": 0.64
+      },
+      "levels": {
+        "joy": "low",
+        "sadness": "low",
+        "anger": "low",
+        "fear": "low",
+        "curiosity": "low",
+        "calmness": "moderate"
+      }
+    },
+    {
+      "prompt": "Who was Ashoka?",
+      "text": "Ashoka was a Mauryan emperor in the third century BCE who supported Buddhism.",
+      "source": "decoder",
+      "scores": {
+        "joy": 0.08,
+        "sadness": 0.04,
+        "anger": 0.02,
+        "fear": 0.03,
+        "curiosity": 0.12,
+        "calmness": 0.64
+      },
+      "levels": {
+        "joy": "low",
+        "sadness": "low",
+        "anger": "low",
+        "fear": "low",
+        "curiosity": "low",
+        "calmness": "moderate"
+      }
+    },
+    {
+      "prompt": "Kal weather kaisa hai?",
+      "text": "Topic ka naam batakar sawaal dobara poochhein.",
+      "source": "clarification",
+      "scores": {
+        "joy": 0.08,
+        "sadness": 0.04,
+        "anger": 0.02,
+        "fear": 0.03,
+        "curiosity": 0.12,
+        "calmness": 0.64
+      },
+      "levels": {
+        "joy": "low",
+        "sadness": "low",
+        "anger": "low",
+        "fear": "low",
+        "curiosity": "low",
+        "calmness": "moderate"
+      }
+    }
+  ],
+  "intents": [
+    {
+      "prompt": "I need help organizing my schedule",
+      "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+      "passed": false
+    },
+    {
+      "prompt": "Help me with daily planning",
+      "answer": "Pick one thing you want finished by tonight. Give it a time slot before filling in smaller tasks.",
+      "passed": true
+    },
+    {
+      "prompt": "Can you help me avoid distractions?",
+      "answer": "Choose one small task, silence notifications and work on it for ten minutes.",
+      "passed": false
+    },
+    {
+      "prompt": "I keep losing focus studying",
+      "answer": "Choose a tiny first step and set a ten-minute timer. Put your phone out of reach until it rings.",
+      "passed": true
+    },
+    {
+      "prompt": "Give me fun ideas for home",
+      "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+      "passed": false
+    },
+    {
+      "prompt": "Can you help me apologize sincerely?",
+      "answer": "Name what you did, acknowledge its effect and say what you will change.",
+      "passed": true
+    },
+    {
+      "prompt": "I need a checklist for groceries",
+      "answer": "Choose two meals and list their ingredients. Cross off what you already have before shopping.",
+      "passed": true
+    },
+    {
+      "prompt": "Help me pack travel essentials",
+      "answer": "Start with your ID, tickets, phone charger and clothes for the weather. Add toiletries and anything you use every day.",
+      "passed": true
+    },
+    {
+      "prompt": "मुझे दिन व्यवस्थित करना है",
+      "answer": "पहले एक काम चुनें जिसे आज पूरा करना है। बाकी काम लिखने से पहले उसके लिए समय तय करें।",
+      "passed": true
+    },
+    {
+      "prompt": "मुझे ध्यान केंद्रित करना है",
+      "answer": "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।",
+      "passed": false
+    },
+    {
+      "prompt": "किराने का सामान खरीदना है",
+      "answer": "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।",
+      "passed": false
+    },
+    {
+      "prompt": "मुझे यात्रा का सामान पैक करना है",
+      "answer": "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।",
+      "passed": false
+    },
+    {
+      "prompt": "Mujhe apna din plan karna hai",
+      "answer": "Topic ka naam batakar sawaal dobara poochhein.",
+      "passed": false
+    },
+    {
+      "prompt": "Dost ko maafi kaise bolu",
+      "answer": "Apni galti aur uska asar batao. Phir kaho ki agli baar kya badloge.",
+      "passed": true
+    },
+    {
+      "prompt": "Mujhe rashan list banana hai",
+      "answer": "Do meals decide karo aur ingredients likho. Jo ghar par hai use list se hata do.",
+      "passed": true
+    },
+    {
+      "prompt": "Travel ke liye packing karu",
+      "answer": "Topic ka naam batakar sawaal dobara poochhein.",
+      "passed": false
+    }
+  ],
+  "negative": [
+    {
+      "prompt": "What time is my train?",
+      "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+      "passed": true
+    },
+    {
+      "prompt": "What is the price of travel insurance?",
+      "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+      "passed": true
+    },
+    {
+      "prompt": "Will it rain tomorrow?",
+      "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+      "passed": true
+    },
+    {
+      "prompt": "What is the cost of groceries?",
+      "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+      "passed": true
+    },
+    {
+      "prompt": "focus on my shopping list and apologize",
+      "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+      "passed": true
+    },
+    {
+      "prompt": "मेरा टिकट कितने का है?",
+      "answer": "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।",
+      "passed": true
+    },
+    {
+      "prompt": "Packing ka price kya hai?",
+      "answer": "Topic ka naam batakar sawaal dobara poochhein.",
+      "passed": true
+    },
+    {
+      "prompt": "Kal weather kaisa hai?",
+      "answer": "Topic ka naam batakar sawaal dobara poochhein.",
+      "passed": true
+    }
+  ],
+  "regeneration_saved": true,
+  "scores": {
+    "intents": 8,
+    "negative": 8
+  }
+}

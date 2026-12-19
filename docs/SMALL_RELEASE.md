@@ -10,7 +10,7 @@ The primary classifier now has 1,180 training examples. Eight new examples addre
 - All [24 six-turn conversations](results/small-release-six.json) and [eight context checks](results/small-release-context.json) passed.
 - All 112 backend tests passed. The Linux AMD64 container reached readiness in 5.88 seconds locally and used 287,432 KiB peak resident memory under a 1 GiB limit. It passed the 63-turn probe and five additional checks.
 
-The release bundle is in runs/promote/small. The local runs/active bundle matches production. Nano is preserved in runs/nano-rollback-8476fd2108e61616. Use the release bundle with infrastructure.check_image when building Small.
+The Small release bundle is in runs/promote/small. After the [Medium deployment](MEDIUM.md), Small is preserved in runs/small-rollback-793a39d4685a1a12 and Lambda version 2. Nano is preserved in runs/nano-rollback-8476fd2108e61616. Use the release bundle with infrastructure.check_image when building Small.
 
 ## Sydney deployment on 19 December 2026
 

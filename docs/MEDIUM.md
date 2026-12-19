@@ -1,3 +1,70 @@
+# Medium v15 adaptive follow-ups
+
+## Production in Sydney
+
+On 20 December 2026 (India time), the existing [API gateway](https://rkhz7cngr0.execute-api.ap-southeast-2.amazonaws.com/ready) switched to Lambda version 3. The deployed image digest is `sha256:b3e957276aa4d683dd1a77fcaa2628dee7378d7ecc37a0dac69e23221f7fce11`. The local active checkpoint and the verification record in `runs/deployment.json` match the live model. Small is retained as Lambda version 2 and in `runs/small-rollback-793a39d4685a1a12`.
+
+Private and public checks verified anonymous rejection, authenticated chat, regeneration, response emotion levels, a third-turn tip, Hindi quiz grading, arithmetic, feedback and deletion of test sessions. The local backend suite passed 165 tests with Medium selected. The Small-only staging check was skipped in that run and passed separately with Small selected.
+
+The v15 checkpoint `baa38725e7dc197c` adds 36 alternate replies across six everyday topics in English, Hindi and Hinglish. The adaptive GRU reproduced all 84 training replies after 25 epochs. It has 284,361 parameters. The new cue patterns recognize the four previously missed expressions in the v14 report. These are development cases. Unfamiliar wording can still trigger a clarification.
+
+Try “I feel a bit down. Help me pack”, then “Tell me more”, then “Another tip”. The third response uses the original topic and style if the two most recent turns are consecutive and belong to the current checkpoint. An odd regeneration variant swaps the initial advice with the alternate. This leaves the other response available for the third turn.
+
+All [36 variation checks](results/v15-variation.json) and [36 paired conversations](results/v15-adaptive.json) passed. The [emotion](results/v15-emotions.json), [multilingual](results/v15-dialogues.json), [India](results/v15-india.json) and [English](results/v15-regression.json) reports cover additional checks. These are bounded examples, and the cue matcher still relies on explicit expressions of mood.
+
+The release includes the previous Small checkpoint as a compatibility fallback for selected English topics, history references and programming choices. The main model is Medium. Both use the Medium reply tone estimator. Recurrent hidden values are cleared across the fallback boundary. The Linux image passed the 63-turn session probe, five advanced checks, and an additional six-turn v15 conversation under a 1 GiB limit.
+
+## Reproduce v15
+
+Use the v14 checkpoint and the pinned Small release. Build into a fresh directory.
+
+```powershell
+python -m training.indic_v15 --base runs/medium-v14 --small runs/promote/small --out runs/medium-v15
+python -m training.adaptive_eval runs/medium-v15 --out docs/results/v15-adaptive.json
+python -m training.variation_eval runs/medium-v15 --out docs/results/v15-variation.json
+python -m training.reply_eval runs/medium-v15 --out docs/results/v15-emotions.json
+python -m training.indic_v12_eval runs/medium-v15 --out docs/results/v15-dialogues.json
+python -m training.india_eval runs/medium-v15 --out docs/results/v15-india.json
+python -m training.medium_generation_eval runs/medium-v15 --parent runs/medium-v4 --out docs/results/v15-regression.json
+python -m infrastructure.check_image runs/medium-v15
+```
+
+# Medium v14 emotion-aware replies
+
+The local checkpoint `e6c7adf6075e51f8` changes the advice itself when a user directly expresses a supported feeling. Compare two replies from the [API checks](results/v14-adaptive.json).
+
+| User | Assistant |
+| --- | --- |
+| I'm really worried. Help me plan my day. | Take your time. Pick just one thing that needs doing today. Give it a short time slot and leave some room to rest. |
+| I'm excited. Help me plan my day. | Great! Give your favorite project a spot on today's calendar. Choose one small milestone and a way to celebrate it. |
+
+## Scope and limits
+
+The [cue matcher](../backend/app/adaptive.py) recognizes selected first-person expressions of sadness, worry, anger and happiness in English, Hindi and Hinglish. It selects a learned reply using the cue, topic and language. It does not infer a person's mental state from the six numerical scores. Standalone cues can affect the next everyday request in that session. A session step or model version mismatch prevents reuse. The [API reference](API_CONTRACT.md#adaptive-wording-in-medium-v14) explains the optional style fields.
+
+The v13 weights stayed fixed. A separate 229,573-parameter GRU trained for 25 epochs reproduced 48 authored replies. Twelve address standalone feelings. The remaining 36 give two styles of advice on planning, concentrating, boredom, apologies, groceries and packing across three languages. The next detail uses the original everyday lesson. The v13 tone estimator can assign baseline scores to a styled reply if it misses its wording.
+
+## Evaluation
+
+All 12 standalone cases, 36 paired requests and 36 one-turn carryover sequences passed. The 13 controls covered negation, reported speech and other potential false matches. Four interruption checks verified that a calculation or unrelated factual turn ended the effect. The [first wording run](results/v14-first.json) matched 8 of 12 fresh phrasings. Those examples became development cases when the cue parser changed.
+
+The final matcher passed all 12 development rechecks. A second set of 12 phrasings initially matched seven. Correcting the multiword boundary in “right now!” brought this to eight. The four unrecognized cues were “I feel a bit down”, “I am delighted today”, “मुझे थोड़ा डर लग रहा है” and “Main kaafi khush hu”. The first still received a supportive reply from the older English model.
+
+The [English comparison](results/v14-regression.json) changed three responses to emotional statements. The prior exact count fell from 18 to 17, and comparison matches fell from 36 to 35 because the happy reply used different wording. All 432 original decoder checks still matched. The [India checks](results/v14-india.json), [multilingual and quiz checks](results/v14-dialogues.json) and [reply score checks](results/v14-emotions.json) retained their previous scores.
+
+## Reproduce v14
+
+Start from the v13 final checkpoint with a fresh output directory.
+
+```powershell
+python -m training.indic_v14 --base runs/medium-v13-final --out runs/medium-v14
+python -m training.adaptive_eval runs/medium-v14 --out docs/results/v14-adaptive.json
+python -m training.reply_eval runs/medium-v14 --out docs/results/v14-emotions.json
+python -m training.indic_v12_eval runs/medium-v14 --out docs/results/v14-dialogues.json
+python -m training.india_eval runs/medium-v14 --out docs/results/v14-india.json
+python -m training.medium_generation_eval runs/medium-v14 --parent runs/medium-v4 --out docs/results/v14-regression.json
+```
+
 # Medium v13 reply emotions and everyday intent recognition
 
 The local candidate `da39f57fcff0ab1a` adds two small trained components to the frozen v12 model. Each successful chat or regenerated reply carries [six scores and level labels](API_CONTRACT.md#reply-emotion-levels). Try `नालंदा`, `quiz me`, `Delhi`, then `Bihar` in one session. The [recorded responses](results/v13-emotions.json) show curiosity at 0.7896 on the question and joy at 0.8121 on the confirmation.

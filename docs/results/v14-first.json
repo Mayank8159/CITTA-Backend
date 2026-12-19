@@ -1,0 +1,2876 @@
+{
+  "version": "e6c7adf6075e51f8",
+  "scores": {
+    "standalone": 12,
+    "paired": 36,
+    "carry": 36,
+    "guard": 13,
+    "wording": 12,
+    "fresh": 8,
+    "interruption": 4
+  },
+  "groups": {
+    "standalone": [
+      {
+        "prompts": [
+          "I feel sad"
+        ],
+        "replies": [
+          "That sounds hard. I'm here to listen. What part of today has been hardest for you?"
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.4156,
+          "sadness": 0.3141,
+          "anger": 0.0,
+          "fear": 0.0955,
+          "curiosity": 0.7896,
+          "calmness": 0.949
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm really worried"
+        ],
+        "replies": [
+          "Take your time. What's the one thing that's weighing on you most right now?"
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.2458,
+          "sadness": 0.0122,
+          "anger": 0.0016,
+          "fear": 0.0295,
+          "curiosity": 0.7708,
+          "calmness": 0.7697
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I am angry"
+        ],
+        "replies": [
+          "That sounds frustrating. Do you want to talk through what happened or think about what to do next?"
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.2175,
+          "sadness": 0.1018,
+          "anger": 0.0064,
+          "fear": 0.0531,
+          "curiosity": 0.7896,
+          "calmness": 0.6235
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm excited"
+        ],
+        "replies": [
+          "That's wonderful! What made you smile today?"
+        ],
+        "styles": [
+          "upbeat"
+        ],
+        "initial_emotion": {
+          "joy": 0.8836,
+          "sadness": 0.0043,
+          "anger": 0.0021,
+          "fear": 0.0211,
+          "curiosity": 0.8789,
+          "calmness": 0.4079
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं उदास हूँ"
+        ],
+        "replies": [
+          "मैं आपकी बात सुन सकता हूँ। आज सबसे मुश्किल क्या लगा?"
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.2764,
+          "sadness": 0.165,
+          "anger": 0.0021,
+          "fear": 0.0657,
+          "curiosity": 0.7896,
+          "calmness": 0.7204
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे चिंता हो रही है"
+        ],
+        "replies": [
+          "आराम से बताइए। अभी किस बात की सबसे ज़्यादा चिंता है?"
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.3121,
+          "sadness": 0.0043,
+          "anger": 0.0,
+          "fear": 0.0389,
+          "curiosity": 1.0,
+          "calmness": 0.6311
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे गुस्सा आ रहा है"
+        ],
+        "replies": [
+          "पहले थोड़ा रुक सकते हैं। आप बताना चाहेंगे कि क्या हुआ या आगे क्या करना है उस पर बात करें?"
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.1514,
+          "sadness": 0.0311,
+          "anger": 0.0111,
+          "fear": 0.0389,
+          "curiosity": 0.7896,
+          "calmness": 0.515
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं बहुत खुश हूँ"
+        ],
+        "replies": [
+          "बहुत बढ़िया! आज किस बात से आपको खुशी मिली?"
+        ],
+        "styles": [
+          "upbeat"
+        ],
+        "initial_emotion": {
+          "joy": 1.0,
+          "sadness": 0.0,
+          "anger": 0.0,
+          "fear": 0.0032,
+          "curiosity": 0.9682,
+          "calmness": 0.3007
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main udaas hu"
+        ],
+        "replies": [
+          "Main tumhari baat sun sakta hoon. Aaj sabse mushkil kya laga?"
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.2764,
+          "sadness": 0.165,
+          "anger": 0.0021,
+          "fear": 0.0657,
+          "curiosity": 0.7896,
+          "calmness": 0.7204
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main nervous hu"
+        ],
+        "replies": [
+          "Aaram se batao. Abhi kis baat ki sabse zyada chinta hai?"
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.2407,
+          "sadness": 0.0132,
+          "anger": 0.0021,
+          "fear": 0.03,
+          "curiosity": 0.7718,
+          "calmness": 0.7561
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "mujhe gussa aa raha hai"
+        ],
+        "replies": [
+          "Thoda ruk sakte hain. Kya hua woh batana chahoge ya agla kadam sochen?"
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.1514,
+          "sadness": 0.0311,
+          "anger": 0.0111,
+          "fear": 0.0389,
+          "curiosity": 0.7896,
+          "calmness": 0.515
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main khush hoon"
+        ],
+        "replies": [
+          "Bahut badhiya! Aaj kis baat se khushi mili?"
+        ],
+        "styles": [
+          "upbeat"
+        ],
+        "initial_emotion": {
+          "joy": 1.0,
+          "sadness": 0.0,
+          "anger": 0.0,
+          "fear": 0.0032,
+          "curiosity": 0.9682,
+          "calmness": 0.3007
+        },
+        "passed": true
+      }
+    ],
+    "paired": [
+      {
+        "prompts": [
+          "I'm really worried. help me plan my day",
+          "Tell me more"
+        ],
+        "replies": [
+          "Take your time. Pick just one thing that needs doing today. Give it a short time slot and leave some room to rest.",
+          "For example, reserve the first half hour for your main task and leave ten minutes between appointments."
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1743,
+          "sadness": 0.0211,
+          "anger": 0.0106,
+          "fear": 0.0206,
+          "curiosity": 0.1011,
+          "calmness": 0.8947
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm excited. help me plan my day",
+          "Tell me more"
+        ],
+        "replies": [
+          "Great! Give your favorite project a spot on today's calendar. Choose one small milestone and a way to celebrate it.",
+          "For example, reserve the first half hour for your main task and leave ten minutes between appointments."
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.08,
+          "sadness": 0.04,
+          "anger": 0.02,
+          "fear": 0.03,
+          "curiosity": 0.12,
+          "calmness": 0.64
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे चिंता हो रही है. दिन की योजना कैसे बनाऊँ",
+          "Tell me more"
+        ],
+        "replies": [
+          "आराम से शुरू करें। आज का बस एक ज़रूरी काम चुनें। उसके लिए थोड़ा समय और उसके बाद एक विराम रखें।",
+          "मिसाल के लिए, सुबह आधा घंटा उस काम के लिए रखें और दो कामों के बीच थोड़ा खाली समय छोड़ें।"
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं बहुत खुश हूँ. दिन की योजना कैसे बनाऊँ",
+          "Tell me more"
+        ],
+        "replies": [
+          "बहुत बढ़िया! आज अपने पसंदीदा काम के लिए समय रखें। एक छोटा लक्ष्य और उसे पूरा करने पर एक इनाम चुनें।",
+          "मिसाल के लिए, सुबह आधा घंटा उस काम के लिए रखें और दो कामों के बीच थोड़ा खाली समय छोड़ें।"
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main nervous hu. din ka plan kaise banau",
+          "Tell me more"
+        ],
+        "replies": [
+          "Aaram se shuru karo. Aaj ka ek zaroori kaam chuno. Uske liye thoda time aur uske baad ek break rakho.",
+          "Jaise subah aadha ghanta main task ke liye rakho aur do kaamon ke beech thoda gap chhodo."
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main khush hoon. din ka plan kaise banau",
+          "Tell me more"
+        ],
+        "replies": [
+          "Bahut badhiya! Aaj apne favourite project ka time fix karo. Ek chhota goal aur use poora karne par ek reward chuno.",
+          "Jaise subah aadha ghanta main task ke liye rakho aur do kaamon ke beech thoda gap chhodo."
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm really worried. how can i focus",
+          "Tell me more"
+        ],
+        "replies": [
+          "Let's take one step. Put the phone aside and spend just two minutes on the first line. Then decide whether to keep going.",
+          "If another task comes to mind, write it down and return to the one in front of you."
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.207,
+          "sadness": 0.0174,
+          "anger": 0.0064,
+          "fear": 0.0258,
+          "curiosity": 0.4559,
+          "calmness": 0.815
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm excited. how can i focus",
+          "Tell me more"
+        ],
+        "replies": [
+          "Great! Try a ten-minute sprint. Pick a small finish line, silence notifications and see how far you get.",
+          "If another task comes to mind, write it down and return to the one in front of you."
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.08,
+          "sadness": 0.04,
+          "anger": 0.02,
+          "fear": 0.03,
+          "curiosity": 0.12,
+          "calmness": 0.64
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे चिंता हो रही है. ध्यान कैसे लगाऊँ",
+          "Tell me more"
+        ],
+        "replies": [
+          "धीरे शुरू करें। फोन अलग रखें और दो मिनट सिर्फ़ पहली पंक्ति पर ध्यान दें। फिर तय करें कि आगे बढ़ना है या थोड़ा रुकना है।",
+          "बीच में कोई दूसरा काम याद आए तो उसे लिख लें और पहले काम पर लौट आएँ।"
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं बहुत खुश हूँ. ध्यान कैसे लगाऊँ",
+          "Tell me more"
+        ],
+        "replies": [
+          "बहुत बढ़िया! दस मिनट की चुनौती लें। एक छोटा लक्ष्य चुनें और नोटिफिकेशन बंद करके देखें कि कितना कर पाते हैं।",
+          "बीच में कोई दूसरा काम याद आए तो उसे लिख लें और पहले काम पर लौट आएँ।"
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main nervous hu. focus kaise karu",
+          "Tell me more"
+        ],
+        "replies": [
+          "Dheere shuru karo. Phone side mein rakho aur do minute bas pehli line par dhyan do. Phir decide karo ki aage badhna hai ya break lena hai.",
+          "Doosra kaam yaad aaye toh use likh lo aur pehle kaam par laut aao."
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main khush hoon. focus kaise karu",
+          "Tell me more"
+        ],
+        "replies": [
+          "Bahut badhiya! Das minute ka challenge lo. Ek chhota target chuno aur notifications band karke dekho kitna kar paate ho.",
+          "Doosra kaam yaad aaye toh use likh lo aur pehle kaam par laut aao."
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm really worried. i am bored",
+          "Tell me more"
+        ],
+        "replies": [
+          "No rush. Pick a song you like and listen for one sound you hadn't noticed before.",
+          "For example, a key opens a notebook that tells a cup where to find its missing handle."
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm excited. i am bored",
+          "Tell me more"
+        ],
+        "replies": [
+          "Wonderful! Try a photo challenge. Find three ordinary things that look like faces and give each a funny name.",
+          "For example, a key opens a notebook that tells a cup where to find its missing handle."
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे चिंता हो रही है. मैं बोर हो रहा हूँ",
+          "Tell me more"
+        ],
+        "replies": [
+          "आराम से अपना पसंदीदा गाना सुनें। क्या कोई ऐसी धुन सुनाई देती है जिस पर पहले ध्यान नहीं गया?",
+          "जैसे एक चाबी से एक डायरी खुली। उसमें लिखा था कि कप का खोया हुआ हैंडल कहाँ है।"
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2407,
+          "sadness": 0.0132,
+          "anger": 0.0021,
+          "fear": 0.03,
+          "curiosity": 0.7718,
+          "calmness": 0.7561
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं बहुत खुश हूँ. मैं बोर हो रहा हूँ",
+          "Tell me more"
+        ],
+        "replies": [
+          "बहुत बढ़िया! ऐसी तीन चीज़ें ढूँढ़ें जो चेहरे जैसी दिखती हों। हर एक को मज़ेदार नाम दें।",
+          "जैसे एक चाबी से एक डायरी खुली। उसमें लिखा था कि कप का खोया हुआ हैंडल कहाँ है।"
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main nervous hu. main bore ho raha hu",
+          "Tell me more"
+        ],
+        "replies": [
+          "Aaram se apna favourite gaana suno. Kya koi aisi dhun sunai di jo pehle notice nahi ki thi?",
+          "Jaise ek chaabi se diary khuli. Usmein likha tha ki cup ka khoya hua handle kahan hai."
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2407,
+          "sadness": 0.0132,
+          "anger": 0.0021,
+          "fear": 0.03,
+          "curiosity": 0.7718,
+          "calmness": 0.7561
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main khush hoon. main bore ho raha hu",
+          "Tell me more"
+        ],
+        "replies": [
+          "Bahut badhiya! Teen aisi cheezein dhoondo jo chehre jaisi dikhti hain. Har ek ko funny naam do.",
+          "Jaise ek chaabi se diary khuli. Usmein likha tha ki cup ka khoya hua handle kahan hai."
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm really worried. how do i apologize",
+          "Tell me more"
+        ],
+        "replies": [
+          "Take your time before sending anything. Write one sentence naming what you did, then one saying how you'll make it right.",
+          "For example, “I'm sorry I interrupted you. You lost your chance to finish. I'll wait until you're done next time.”"
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1743,
+          "sadness": 0.0211,
+          "anger": 0.0106,
+          "fear": 0.0206,
+          "curiosity": 0.1011,
+          "calmness": 0.8947
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm excited. how do i apologize",
+          "Tell me more"
+        ],
+        "replies": [
+          "Use that energy to make a sincere repair. Say what you're sorry for, offer a specific change and give your friend time to respond.",
+          "For example, “I'm sorry I interrupted you. You lost your chance to finish. I'll wait until you're done next time.”"
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.0672,
+          "sadness": 0.2772,
+          "anger": 0.0264,
+          "fear": 0.0588,
+          "curiosity": 0.1072,
+          "calmness": 0.5471
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे चिंता हो रही है. माफी कैसे मांगूँ",
+          "Tell me more"
+        ],
+        "replies": [
+          "आराम से पहले एक मसौदा लिखें। एक वाक्य में अपनी गलती मानें और दूसरे में बताएँ कि उसे कैसे सुधारेंगे।",
+          "जैसे, मुझे अफ़सोस है कि मैंने तुम्हारी बात काटी। अगली बार मैं पहले तुम्हारी पूरी बात सुनूँगा।"
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं बहुत खुश हूँ. माफी कैसे मांगूँ",
+          "Tell me more"
+        ],
+        "replies": [
+          "अपनी गलती साफ़ शब्दों में स्वीकार करें। बताएँ कि क्या बदलेंगे और दोस्त को अपनी बात कहने का समय दें।",
+          "जैसे, मुझे अफ़सोस है कि मैंने तुम्हारी बात काटी। अगली बार मैं पहले तुम्हारी पूरी बात सुनूँगा।"
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.08,
+          "sadness": 0.04,
+          "anger": 0.02,
+          "fear": 0.03,
+          "curiosity": 0.12,
+          "calmness": 0.64
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main nervous hu. sorry kaise bolu",
+          "Tell me more"
+        ],
+        "replies": [
+          "Aaram se pehle ek draft likho. Ek line mein apni galti maano aur doosri mein batao ki use kaise sudharoge.",
+          "Jaise, sorry maine tumhari baat kaati. Agli baar pehle tumhari poori baat sununga."
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main khush hoon. sorry kaise bolu",
+          "Tell me more"
+        ],
+        "replies": [
+          "Apni galti saaf shabdon mein maano. Batao ki kya badloge aur dost ko apni baat kehne ka time do.",
+          "Jaise, sorry maine tumhari baat kaati. Agli baar pehle tumhari poori baat sununga."
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.08,
+          "sadness": 0.04,
+          "anger": 0.02,
+          "fear": 0.03,
+          "curiosity": 0.12,
+          "calmness": 0.64
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm really worried. help me make a shopping list",
+          "Tell me more"
+        ],
+        "replies": [
+          "One step is enough to start. Choose tonight's meal, look in the kitchen and write down only what's missing.",
+          "For dal and rice, check your lentils, rice, spices and cooking oil. Add only what is missing."
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm excited. help me make a shopping list",
+          "Tell me more"
+        ],
+        "replies": [
+          "Wonderful! Pick a meal you're excited to cook. List its ingredients, check your shelves and add one favorite snack.",
+          "For dal and rice, check your lentils, rice, spices and cooking oil. Add only what is missing."
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे चिंता हो रही है. खरीदारी की सूची कैसे बनाऊँ",
+          "Tell me more"
+        ],
+        "replies": [
+          "धीरे शुरू करें। आज रात का खाना चुनें। रसोई में देखकर सिर्फ़ वही सामान लिखें जो नहीं है।",
+          "दाल चावल के लिए दाल, चावल, मसाले और तेल जाँचें। जो कम है वही खरीदें।"
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं बहुत खुश हूँ. खरीदारी की सूची कैसे बनाऊँ",
+          "Tell me more"
+        ],
+        "replies": [
+          "बहुत बढ़िया! अपनी पसंद का खाना चुनें। सामग्री लिखें, रसोई में जाँचें और एक पसंदीदा नाश्ता भी जोड़ें।",
+          "दाल चावल के लिए दाल, चावल, मसाले और तेल जाँचें। जो कम है वही खरीदें।"
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main nervous hu. grocery list kaise banau",
+          "Tell me more"
+        ],
+        "replies": [
+          "Dheere shuru karo. Aaj dinner mein kya banana hai chuno. Kitchen check karke bas missing cheezein likho.",
+          "Dal chawal ke liye dal, chawal, masale aur tel check karo. Sirf jo kam hai woh kharido."
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main khush hoon. grocery list kaise banau",
+          "Tell me more"
+        ],
+        "replies": [
+          "Bahut badhiya! Apna favourite meal chuno. Ingredients likho, kitchen check karo aur ek pasand ka snack bhi jodo.",
+          "Dal chawal ke liye dal, chawal, masale aur tel check karo. Sirf jo kam hai woh kharido."
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm really worried. what should i pack for a trip",
+          "Tell me more"
+        ],
+        "replies": [
+          "Take it one step at a time. Put your ID, tickets and charger together first. Then check clothes and toiletries against your list.",
+          "Pack by activity. For a rainy walking trip, include a raincoat, spare socks and a bag for wet clothes."
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm excited. what should i pack for a trip",
+          "Tell me more"
+        ],
+        "replies": [
+          "Wonderful! Picture your first day away and pack for it. Check your ID, tickets and charger, then add something fun for the journey.",
+          "Pack by activity. For a rainy walking trip, include a raincoat, spare socks and a bag for wet clothes."
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे चिंता हो रही है. सफर में क्या ले जाऊँ",
+          "Tell me more"
+        ],
+        "replies": [
+          "आराम से पहले पहचान पत्र, टिकट और चार्जर एक जगह रखें। फिर सूची देखकर कपड़े और रोज़मर्रा का सामान रखें।",
+          "बारिश में पैदल घूमना हो तो रेनकोट, अतिरिक्त मोज़े और गीले कपड़ों के लिए थैला रखें।"
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं बहुत खुश हूँ. सफर में क्या ले जाऊँ",
+          "Tell me more"
+        ],
+        "replies": [
+          "बहुत बढ़िया! यात्रा के पहले दिन की कल्पना करके सामान रखें। पहचान पत्र, टिकट और चार्जर के साथ रास्ते के लिए कोई खेल भी रखें।",
+          "बारिश में पैदल घूमना हो तो रेनकोट, अतिरिक्त मोज़े और गीले कपड़ों के लिए थैला रखें।"
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main nervous hu. trip par kya le jau",
+          "Tell me more"
+        ],
+        "replies": [
+          "Aaram se pehle ID, tickets aur charger ek jagah rakho. Phir list dekhkar kapde aur roz ka samaan pack karo.",
+          "Baarish mein walk karni ho toh raincoat, extra socks aur geele kapdon ke liye bag rakho."
+        ],
+        "styles": [
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main khush hoon. trip par kya le jau",
+          "Tell me more"
+        ],
+        "replies": [
+          "Bahut badhiya! Trip ka pehla din sochkar packing karo. ID, ticket aur charger ke saath safar ke liye koi game bhi rakho.",
+          "Baarish mein walk karni ho toh raincoat, extra socks aur geele kapdon ke liye bag rakho."
+        ],
+        "styles": [
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      }
+    ],
+    "carry": [
+      {
+        "prompts": [
+          "I'm really worried",
+          "help me plan my day",
+          "help me plan my day"
+        ],
+        "replies": [
+          "Take your time. What's the one thing that's weighing on you most right now?",
+          "Take your time. Pick just one thing that needs doing today. Give it a short time slot and leave some room to rest.",
+          "Pick one thing you want finished by tonight. Give it a time slot before filling in smaller tasks."
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2458,
+          "sadness": 0.0122,
+          "anger": 0.0016,
+          "fear": 0.0295,
+          "curiosity": 0.7708,
+          "calmness": 0.7697
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm excited",
+          "help me plan my day",
+          "help me plan my day"
+        ],
+        "replies": [
+          "That's wonderful! What made you smile today?",
+          "Great! Give your favorite project a spot on today's calendar. Choose one small milestone and a way to celebrate it.",
+          "Pick one thing you want finished by tonight. Give it a time slot before filling in smaller tasks."
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8836,
+          "sadness": 0.0043,
+          "anger": 0.0021,
+          "fear": 0.0211,
+          "curiosity": 0.8789,
+          "calmness": 0.4079
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे चिंता हो रही है",
+          "दिन की योजना कैसे बनाऊँ",
+          "दिन की योजना कैसे बनाऊँ"
+        ],
+        "replies": [
+          "आराम से बताइए। अभी किस बात की सबसे ज़्यादा चिंता है?",
+          "आराम से शुरू करें। आज का बस एक ज़रूरी काम चुनें। उसके लिए थोड़ा समय और उसके बाद एक विराम रखें।",
+          "पहले एक काम चुनें जिसे आज पूरा करना है। बाकी काम लिखने से पहले उसके लिए समय तय करें।"
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.3121,
+          "sadness": 0.0043,
+          "anger": 0.0,
+          "fear": 0.0389,
+          "curiosity": 1.0,
+          "calmness": 0.6311
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं बहुत खुश हूँ",
+          "दिन की योजना कैसे बनाऊँ",
+          "दिन की योजना कैसे बनाऊँ"
+        ],
+        "replies": [
+          "बहुत बढ़िया! आज किस बात से आपको खुशी मिली?",
+          "बहुत बढ़िया! आज अपने पसंदीदा काम के लिए समय रखें। एक छोटा लक्ष्य और उसे पूरा करने पर एक इनाम चुनें।",
+          "पहले एक काम चुनें जिसे आज पूरा करना है। बाकी काम लिखने से पहले उसके लिए समय तय करें।"
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 1.0,
+          "sadness": 0.0,
+          "anger": 0.0,
+          "fear": 0.0032,
+          "curiosity": 0.9682,
+          "calmness": 0.3007
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main nervous hu",
+          "din ka plan kaise banau",
+          "din ka plan kaise banau"
+        ],
+        "replies": [
+          "Aaram se batao. Abhi kis baat ki sabse zyada chinta hai?",
+          "Aaram se shuru karo. Aaj ka ek zaroori kaam chuno. Uske liye thoda time aur uske baad ek break rakho.",
+          "Pehle ek kaam chuno jo aaj khatam karna hai. Baaki tasks se pehle uske liye time rakho."
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2407,
+          "sadness": 0.0132,
+          "anger": 0.0021,
+          "fear": 0.03,
+          "curiosity": 0.7718,
+          "calmness": 0.7561
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main khush hoon",
+          "din ka plan kaise banau",
+          "din ka plan kaise banau"
+        ],
+        "replies": [
+          "Bahut badhiya! Aaj kis baat se khushi mili?",
+          "Bahut badhiya! Aaj apne favourite project ka time fix karo. Ek chhota goal aur use poora karne par ek reward chuno.",
+          "Pehle ek kaam chuno jo aaj khatam karna hai. Baaki tasks se pehle uske liye time rakho."
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 1.0,
+          "sadness": 0.0,
+          "anger": 0.0,
+          "fear": 0.0032,
+          "curiosity": 0.9682,
+          "calmness": 0.3007
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm really worried",
+          "how can i focus",
+          "how can i focus"
+        ],
+        "replies": [
+          "Take your time. What's the one thing that's weighing on you most right now?",
+          "Let's take one step. Put the phone aside and spend just two minutes on the first line. Then decide whether to keep going.",
+          "Choose a tiny first step and set a ten-minute timer. Put your phone out of reach until it rings."
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2458,
+          "sadness": 0.0122,
+          "anger": 0.0016,
+          "fear": 0.0295,
+          "curiosity": 0.7708,
+          "calmness": 0.7697
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm excited",
+          "how can i focus",
+          "how can i focus"
+        ],
+        "replies": [
+          "That's wonderful! What made you smile today?",
+          "Great! Try a ten-minute sprint. Pick a small finish line, silence notifications and see how far you get.",
+          "Choose a tiny first step and set a ten-minute timer. Put your phone out of reach until it rings."
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8836,
+          "sadness": 0.0043,
+          "anger": 0.0021,
+          "fear": 0.0211,
+          "curiosity": 0.8789,
+          "calmness": 0.4079
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे चिंता हो रही है",
+          "ध्यान कैसे लगाऊँ",
+          "ध्यान कैसे लगाऊँ"
+        ],
+        "replies": [
+          "आराम से बताइए। अभी किस बात की सबसे ज़्यादा चिंता है?",
+          "धीरे शुरू करें। फोन अलग रखें और दो मिनट सिर्फ़ पहली पंक्ति पर ध्यान दें। फिर तय करें कि आगे बढ़ना है या थोड़ा रुकना है।",
+          "एक छोटा काम चुनें और दस मिनट का टाइमर लगाएँ। तब तक फोन दूर रखें।"
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.3121,
+          "sadness": 0.0043,
+          "anger": 0.0,
+          "fear": 0.0389,
+          "curiosity": 1.0,
+          "calmness": 0.6311
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं बहुत खुश हूँ",
+          "ध्यान कैसे लगाऊँ",
+          "ध्यान कैसे लगाऊँ"
+        ],
+        "replies": [
+          "बहुत बढ़िया! आज किस बात से आपको खुशी मिली?",
+          "बहुत बढ़िया! दस मिनट की चुनौती लें। एक छोटा लक्ष्य चुनें और नोटिफिकेशन बंद करके देखें कि कितना कर पाते हैं।",
+          "एक छोटा काम चुनें और दस मिनट का टाइमर लगाएँ। तब तक फोन दूर रखें।"
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 1.0,
+          "sadness": 0.0,
+          "anger": 0.0,
+          "fear": 0.0032,
+          "curiosity": 0.9682,
+          "calmness": 0.3007
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main nervous hu",
+          "focus kaise karu",
+          "focus kaise karu"
+        ],
+        "replies": [
+          "Aaram se batao. Abhi kis baat ki sabse zyada chinta hai?",
+          "Dheere shuru karo. Phone side mein rakho aur do minute bas pehli line par dhyan do. Phir decide karo ki aage badhna hai ya break lena hai.",
+          "Ek chhota kaam chuno aur das minute ka timer lagao. Tab tak phone door rakho."
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2407,
+          "sadness": 0.0132,
+          "anger": 0.0021,
+          "fear": 0.03,
+          "curiosity": 0.7718,
+          "calmness": 0.7561
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main khush hoon",
+          "focus kaise karu",
+          "focus kaise karu"
+        ],
+        "replies": [
+          "Bahut badhiya! Aaj kis baat se khushi mili?",
+          "Bahut badhiya! Das minute ka challenge lo. Ek chhota target chuno aur notifications band karke dekho kitna kar paate ho.",
+          "Ek chhota kaam chuno aur das minute ka timer lagao. Tab tak phone door rakho."
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 1.0,
+          "sadness": 0.0,
+          "anger": 0.0,
+          "fear": 0.0032,
+          "curiosity": 0.9682,
+          "calmness": 0.3007
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm really worried",
+          "i am bored",
+          "i am bored"
+        ],
+        "replies": [
+          "Take your time. What's the one thing that's weighing on you most right now?",
+          "No rush. Pick a song you like and listen for one sound you hadn't noticed before.",
+          "Try a five-minute challenge. Pick three objects near you and invent a story that connects them."
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2458,
+          "sadness": 0.0122,
+          "anger": 0.0016,
+          "fear": 0.0295,
+          "curiosity": 0.7708,
+          "calmness": 0.7697
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm excited",
+          "i am bored",
+          "i am bored"
+        ],
+        "replies": [
+          "That's wonderful! What made you smile today?",
+          "Wonderful! Try a photo challenge. Find three ordinary things that look like faces and give each a funny name.",
+          "Try a five-minute challenge. Pick three objects near you and invent a story that connects them."
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8836,
+          "sadness": 0.0043,
+          "anger": 0.0021,
+          "fear": 0.0211,
+          "curiosity": 0.8789,
+          "calmness": 0.4079
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे चिंता हो रही है",
+          "मैं बोर हो रहा हूँ",
+          "मैं बोर हो रहा हूँ"
+        ],
+        "replies": [
+          "आराम से बताइए। अभी किस बात की सबसे ज़्यादा चिंता है?",
+          "आराम से अपना पसंदीदा गाना सुनें। क्या कोई ऐसी धुन सुनाई देती है जिस पर पहले ध्यान नहीं गया?",
+          "आसपास की तीन चीज़ें चुनें और पाँच मिनट में उन्हें जोड़कर एक कहानी बनाएँ।"
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.3121,
+          "sadness": 0.0043,
+          "anger": 0.0,
+          "fear": 0.0389,
+          "curiosity": 1.0,
+          "calmness": 0.6311
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं बहुत खुश हूँ",
+          "मैं बोर हो रहा हूँ",
+          "मैं बोर हो रहा हूँ"
+        ],
+        "replies": [
+          "बहुत बढ़िया! आज किस बात से आपको खुशी मिली?",
+          "बहुत बढ़िया! ऐसी तीन चीज़ें ढूँढ़ें जो चेहरे जैसी दिखती हों। हर एक को मज़ेदार नाम दें।",
+          "आसपास की तीन चीज़ें चुनें और पाँच मिनट में उन्हें जोड़कर एक कहानी बनाएँ।"
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 1.0,
+          "sadness": 0.0,
+          "anger": 0.0,
+          "fear": 0.0032,
+          "curiosity": 0.9682,
+          "calmness": 0.3007
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main nervous hu",
+          "main bore ho raha hu",
+          "main bore ho raha hu"
+        ],
+        "replies": [
+          "Aaram se batao. Abhi kis baat ki sabse zyada chinta hai?",
+          "Aaram se apna favourite gaana suno. Kya koi aisi dhun sunai di jo pehle notice nahi ki thi?",
+          "Aas paas ki teen cheezein chuno aur paanch minute mein unhe jod kar ek kahani banao."
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2407,
+          "sadness": 0.0132,
+          "anger": 0.0021,
+          "fear": 0.03,
+          "curiosity": 0.7718,
+          "calmness": 0.7561
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main khush hoon",
+          "main bore ho raha hu",
+          "main bore ho raha hu"
+        ],
+        "replies": [
+          "Bahut badhiya! Aaj kis baat se khushi mili?",
+          "Bahut badhiya! Teen aisi cheezein dhoondo jo chehre jaisi dikhti hain. Har ek ko funny naam do.",
+          "Aas paas ki teen cheezein chuno aur paanch minute mein unhe jod kar ek kahani banao."
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 1.0,
+          "sadness": 0.0,
+          "anger": 0.0,
+          "fear": 0.0032,
+          "curiosity": 0.9682,
+          "calmness": 0.3007
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm really worried",
+          "how do i apologize",
+          "how do i apologize"
+        ],
+        "replies": [
+          "Take your time. What's the one thing that's weighing on you most right now?",
+          "Take your time before sending anything. Write one sentence naming what you did, then one saying how you'll make it right.",
+          "Name what you did, acknowledge its effect and say what you will change."
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2458,
+          "sadness": 0.0122,
+          "anger": 0.0016,
+          "fear": 0.0295,
+          "curiosity": 0.7708,
+          "calmness": 0.7697
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm excited",
+          "how do i apologize",
+          "how do i apologize"
+        ],
+        "replies": [
+          "That's wonderful! What made you smile today?",
+          "Use that energy to make a sincere repair. Say what you're sorry for, offer a specific change and give your friend time to respond.",
+          "Name what you did, acknowledge its effect and say what you will change."
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8836,
+          "sadness": 0.0043,
+          "anger": 0.0021,
+          "fear": 0.0211,
+          "curiosity": 0.8789,
+          "calmness": 0.4079
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे चिंता हो रही है",
+          "माफी कैसे मांगूँ",
+          "माफी कैसे मांगूँ"
+        ],
+        "replies": [
+          "आराम से बताइए। अभी किस बात की सबसे ज़्यादा चिंता है?",
+          "आराम से पहले एक मसौदा लिखें। एक वाक्य में अपनी गलती मानें और दूसरे में बताएँ कि उसे कैसे सुधारेंगे।",
+          "बताएँ कि आपसे क्या गलती हुई और उसका क्या असर पड़ा। फिर बताएँ कि आप क्या बदलेंगे।"
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.3121,
+          "sadness": 0.0043,
+          "anger": 0.0,
+          "fear": 0.0389,
+          "curiosity": 1.0,
+          "calmness": 0.6311
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं बहुत खुश हूँ",
+          "माफी कैसे मांगूँ",
+          "माफी कैसे मांगूँ"
+        ],
+        "replies": [
+          "बहुत बढ़िया! आज किस बात से आपको खुशी मिली?",
+          "अपनी गलती साफ़ शब्दों में स्वीकार करें। बताएँ कि क्या बदलेंगे और दोस्त को अपनी बात कहने का समय दें।",
+          "बताएँ कि आपसे क्या गलती हुई और उसका क्या असर पड़ा। फिर बताएँ कि आप क्या बदलेंगे।"
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 1.0,
+          "sadness": 0.0,
+          "anger": 0.0,
+          "fear": 0.0032,
+          "curiosity": 0.9682,
+          "calmness": 0.3007
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main nervous hu",
+          "sorry kaise bolu",
+          "sorry kaise bolu"
+        ],
+        "replies": [
+          "Aaram se batao. Abhi kis baat ki sabse zyada chinta hai?",
+          "Aaram se pehle ek draft likho. Ek line mein apni galti maano aur doosri mein batao ki use kaise sudharoge.",
+          "Apni galti aur uska asar batao. Phir kaho ki agli baar kya badloge."
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2407,
+          "sadness": 0.0132,
+          "anger": 0.0021,
+          "fear": 0.03,
+          "curiosity": 0.7718,
+          "calmness": 0.7561
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main khush hoon",
+          "sorry kaise bolu",
+          "sorry kaise bolu"
+        ],
+        "replies": [
+          "Bahut badhiya! Aaj kis baat se khushi mili?",
+          "Apni galti saaf shabdon mein maano. Batao ki kya badloge aur dost ko apni baat kehne ka time do.",
+          "Apni galti aur uska asar batao. Phir kaho ki agli baar kya badloge."
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 1.0,
+          "sadness": 0.0,
+          "anger": 0.0,
+          "fear": 0.0032,
+          "curiosity": 0.9682,
+          "calmness": 0.3007
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm really worried",
+          "help me make a shopping list",
+          "help me make a shopping list"
+        ],
+        "replies": [
+          "Take your time. What's the one thing that's weighing on you most right now?",
+          "One step is enough to start. Choose tonight's meal, look in the kitchen and write down only what's missing.",
+          "Choose two meals and list their ingredients. Cross off what you already have before shopping."
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2458,
+          "sadness": 0.0122,
+          "anger": 0.0016,
+          "fear": 0.0295,
+          "curiosity": 0.7708,
+          "calmness": 0.7697
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm excited",
+          "help me make a shopping list",
+          "help me make a shopping list"
+        ],
+        "replies": [
+          "That's wonderful! What made you smile today?",
+          "Wonderful! Pick a meal you're excited to cook. List its ingredients, check your shelves and add one favorite snack.",
+          "Choose two meals and list their ingredients. Cross off what you already have before shopping."
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8836,
+          "sadness": 0.0043,
+          "anger": 0.0021,
+          "fear": 0.0211,
+          "curiosity": 0.8789,
+          "calmness": 0.4079
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे चिंता हो रही है",
+          "खरीदारी की सूची कैसे बनाऊँ",
+          "खरीदारी की सूची कैसे बनाऊँ"
+        ],
+        "replies": [
+          "आराम से बताइए। अभी किस बात की सबसे ज़्यादा चिंता है?",
+          "धीरे शुरू करें। आज रात का खाना चुनें। रसोई में देखकर सिर्फ़ वही सामान लिखें जो नहीं है।",
+          "दो समय का खाना तय करें। सामग्री की सूची बनाकर जो घर में है उसे काट दें।"
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.3121,
+          "sadness": 0.0043,
+          "anger": 0.0,
+          "fear": 0.0389,
+          "curiosity": 1.0,
+          "calmness": 0.6311
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं बहुत खुश हूँ",
+          "खरीदारी की सूची कैसे बनाऊँ",
+          "खरीदारी की सूची कैसे बनाऊँ"
+        ],
+        "replies": [
+          "बहुत बढ़िया! आज किस बात से आपको खुशी मिली?",
+          "बहुत बढ़िया! अपनी पसंद का खाना चुनें। सामग्री लिखें, रसोई में जाँचें और एक पसंदीदा नाश्ता भी जोड़ें।",
+          "दो समय का खाना तय करें। सामग्री की सूची बनाकर जो घर में है उसे काट दें।"
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 1.0,
+          "sadness": 0.0,
+          "anger": 0.0,
+          "fear": 0.0032,
+          "curiosity": 0.9682,
+          "calmness": 0.3007
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main nervous hu",
+          "grocery list kaise banau",
+          "grocery list kaise banau"
+        ],
+        "replies": [
+          "Aaram se batao. Abhi kis baat ki sabse zyada chinta hai?",
+          "Dheere shuru karo. Aaj dinner mein kya banana hai chuno. Kitchen check karke bas missing cheezein likho.",
+          "Do meals decide karo aur ingredients likho. Jo ghar par hai use list se hata do."
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2407,
+          "sadness": 0.0132,
+          "anger": 0.0021,
+          "fear": 0.03,
+          "curiosity": 0.7718,
+          "calmness": 0.7561
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main khush hoon",
+          "grocery list kaise banau",
+          "grocery list kaise banau"
+        ],
+        "replies": [
+          "Bahut badhiya! Aaj kis baat se khushi mili?",
+          "Bahut badhiya! Apna favourite meal chuno. Ingredients likho, kitchen check karo aur ek pasand ka snack bhi jodo.",
+          "Do meals decide karo aur ingredients likho. Jo ghar par hai use list se hata do."
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 1.0,
+          "sadness": 0.0,
+          "anger": 0.0,
+          "fear": 0.0032,
+          "curiosity": 0.9682,
+          "calmness": 0.3007
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm really worried",
+          "what should i pack for a trip",
+          "what should i pack for a trip"
+        ],
+        "replies": [
+          "Take your time. What's the one thing that's weighing on you most right now?",
+          "Take it one step at a time. Put your ID, tickets and charger together first. Then check clothes and toiletries against your list.",
+          "Start with your ID, tickets, phone charger and clothes for the weather. Add toiletries and anything you use every day."
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2458,
+          "sadness": 0.0122,
+          "anger": 0.0016,
+          "fear": 0.0295,
+          "curiosity": 0.7708,
+          "calmness": 0.7697
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm excited",
+          "what should i pack for a trip",
+          "what should i pack for a trip"
+        ],
+        "replies": [
+          "That's wonderful! What made you smile today?",
+          "Wonderful! Picture your first day away and pack for it. Check your ID, tickets and charger, then add something fun for the journey.",
+          "Start with your ID, tickets, phone charger and clothes for the weather. Add toiletries and anything you use every day."
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8836,
+          "sadness": 0.0043,
+          "anger": 0.0021,
+          "fear": 0.0211,
+          "curiosity": 0.8789,
+          "calmness": 0.4079
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे चिंता हो रही है",
+          "सफर में क्या ले जाऊँ",
+          "सफर में क्या ले जाऊँ"
+        ],
+        "replies": [
+          "आराम से बताइए। अभी किस बात की सबसे ज़्यादा चिंता है?",
+          "आराम से पहले पहचान पत्र, टिकट और चार्जर एक जगह रखें। फिर सूची देखकर कपड़े और रोज़मर्रा का सामान रखें।",
+          "पहचान पत्र, टिकट, चार्जर और मौसम के हिसाब से कपड़े रखें। रोज़ इस्तेमाल की चीज़ें भी जोड़ें।"
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.3121,
+          "sadness": 0.0043,
+          "anger": 0.0,
+          "fear": 0.0389,
+          "curiosity": 1.0,
+          "calmness": 0.6311
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं बहुत खुश हूँ",
+          "सफर में क्या ले जाऊँ",
+          "सफर में क्या ले जाऊँ"
+        ],
+        "replies": [
+          "बहुत बढ़िया! आज किस बात से आपको खुशी मिली?",
+          "बहुत बढ़िया! यात्रा के पहले दिन की कल्पना करके सामान रखें। पहचान पत्र, टिकट और चार्जर के साथ रास्ते के लिए कोई खेल भी रखें।",
+          "पहचान पत्र, टिकट, चार्जर और मौसम के हिसाब से कपड़े रखें। रोज़ इस्तेमाल की चीज़ें भी जोड़ें।"
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 1.0,
+          "sadness": 0.0,
+          "anger": 0.0,
+          "fear": 0.0032,
+          "curiosity": 0.9682,
+          "calmness": 0.3007
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main nervous hu",
+          "trip par kya le jau",
+          "trip par kya le jau"
+        ],
+        "replies": [
+          "Aaram se batao. Abhi kis baat ki sabse zyada chinta hai?",
+          "Aaram se pehle ID, tickets aur charger ek jagah rakho. Phir list dekhkar kapde aur roz ka samaan pack karo.",
+          "ID, ticket, charger aur mausam ke hisaab se kapde rakho. Roz ki zaroori cheezein bhi jodo."
+        ],
+        "styles": [
+          "gentle",
+          "gentle",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2407,
+          "sadness": 0.0132,
+          "anger": 0.0021,
+          "fear": 0.03,
+          "curiosity": 0.7718,
+          "calmness": 0.7561
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main khush hoon",
+          "trip par kya le jau",
+          "trip par kya le jau"
+        ],
+        "replies": [
+          "Bahut badhiya! Aaj kis baat se khushi mili?",
+          "Bahut badhiya! Trip ka pehla din sochkar packing karo. ID, ticket aur charger ke saath safar ke liye koi game bhi rakho.",
+          "ID, ticket, charger aur mausam ke hisaab se kapde rakho. Roz ki zaroori cheezein bhi jodo."
+        ],
+        "styles": [
+          "upbeat",
+          "upbeat",
+          null
+        ],
+        "initial_emotion": {
+          "joy": 1.0,
+          "sadness": 0.0,
+          "anger": 0.0,
+          "fear": 0.0032,
+          "curiosity": 0.9682,
+          "calmness": 0.3007
+        },
+        "passed": true
+      }
+    ],
+    "guard": [
+      {
+        "prompts": [
+          "I'm not sad"
+        ],
+        "replies": [
+          "I'm not sure I understand. Could you name the topic or rephrase your question?"
+        ],
+        "styles": [
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1892,
+          "sadness": 0.0264,
+          "anger": 0.0064,
+          "fear": 0.0436,
+          "curiosity": 1.0,
+          "calmness": 0.449
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I was happy yesterday"
+        ],
+        "replies": [
+          "Glad to hear it! What went well today?"
+        ],
+        "styles": [
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8836,
+          "sadness": 0.0043,
+          "anger": 0.0021,
+          "fear": 0.0211,
+          "curiosity": 0.8789,
+          "calmness": 0.4079
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Are you happy?"
+        ],
+        "replies": [
+          "I'm not sure I understand. Could you name the topic or rephrase your question?"
+        ],
+        "styles": [
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1892,
+          "sadness": 0.0264,
+          "anger": 0.0064,
+          "fear": 0.0436,
+          "curiosity": 1.0,
+          "calmness": 0.449
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "He says he's worried"
+        ],
+        "replies": [
+          "I'm not sure I understand. Could you name the topic or rephrase your question?"
+        ],
+        "styles": [
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1892,
+          "sadness": 0.0264,
+          "anger": 0.0064,
+          "fear": 0.0436,
+          "curiosity": 1.0,
+          "calmness": 0.449
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "She is sad"
+        ],
+        "replies": [
+          "I'm not sure I understand. Could you name the topic or rephrase your question?"
+        ],
+        "styles": [
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1892,
+          "sadness": 0.0264,
+          "anger": 0.0064,
+          "fear": 0.0436,
+          "curiosity": 1.0,
+          "calmness": 0.449
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I wonder if I am sad?"
+        ],
+        "replies": [
+          "I'm not sure I understand. Could you name the topic or rephrase your question?"
+        ],
+        "styles": [
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1892,
+          "sadness": 0.0264,
+          "anger": 0.0064,
+          "fear": 0.0436,
+          "curiosity": 1.0,
+          "calmness": 0.449
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "\"I am angry\""
+        ],
+        "replies": [
+          "I'm not sure I understand. Could you name the topic or rephrase your question?"
+        ],
+        "styles": [
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1892,
+          "sadness": 0.0264,
+          "anger": 0.0064,
+          "fear": 0.0436,
+          "curiosity": 1.0,
+          "calmness": 0.449
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं खुश नहीं हूँ"
+        ],
+        "replies": [
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "styles": [
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.08,
+          "sadness": 0.04,
+          "anger": 0.02,
+          "fear": 0.03,
+          "curiosity": 0.12,
+          "calmness": 0.64
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main khush nahi hu"
+        ],
+        "replies": [
+          "I'm not sure I understand. Could you name the topic or rephrase your question?"
+        ],
+        "styles": [
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1892,
+          "sadness": 0.0264,
+          "anger": 0.0064,
+          "fear": 0.0436,
+          "curiosity": 1.0,
+          "calmness": 0.449
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm sad and excited"
+        ],
+        "replies": [
+          "I'm not sure I understand. Could you name the topic or rephrase your question?"
+        ],
+        "styles": [
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1892,
+          "sadness": 0.0264,
+          "anger": 0.0064,
+          "fear": 0.0436,
+          "curiosity": 1.0,
+          "calmness": 0.449
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "What does angry mean?"
+        ],
+        "replies": [
+          "I'm not sure I understand. Could you name the topic or rephrase your question?"
+        ],
+        "styles": [
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1892,
+          "sadness": 0.0264,
+          "anger": 0.0064,
+          "fear": 0.0436,
+          "curiosity": 1.0,
+          "calmness": 0.449
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm happy to help you"
+        ],
+        "replies": [
+          "Glad to hear it! What went well today?"
+        ],
+        "styles": [
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.8836,
+          "sadness": 0.0043,
+          "anger": 0.0021,
+          "fear": 0.0211,
+          "curiosity": 0.8789,
+          "calmness": 0.4079
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I am not angry, help me pack"
+        ],
+        "replies": [
+          "I'm not sure I understand. Could you name the topic or rephrase your question?"
+        ],
+        "styles": [
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1892,
+          "sadness": 0.0264,
+          "anger": 0.0064,
+          "fear": 0.0436,
+          "curiosity": 1.0,
+          "calmness": 0.449
+        },
+        "passed": true
+      }
+    ],
+    "wording": [
+      {
+        "prompts": [
+          "I'm feeling really sad today"
+        ],
+        "replies": [
+          "That sounds hard. I'm here to listen. What part of today has been hardest for you?"
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.4156,
+          "sadness": 0.3141,
+          "anger": 0.0,
+          "fear": 0.0955,
+          "curiosity": 0.7896,
+          "calmness": 0.949
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm a little nervous"
+        ],
+        "replies": [
+          "Take your time. What's the one thing that's weighing on you most right now?"
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.2458,
+          "sadness": 0.0122,
+          "anger": 0.0016,
+          "fear": 0.0295,
+          "curiosity": 0.7708,
+          "calmness": 0.7697
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I feel overwhelmed. Help me plan my day."
+        ],
+        "replies": [
+          "Take your time. Pick just one thing that needs doing today. Give it a short time slot and leave some room to rest."
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.1743,
+          "sadness": 0.0211,
+          "anger": 0.0106,
+          "fear": 0.0206,
+          "curiosity": 0.1011,
+          "calmness": 0.8947
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Help me pack, I'm thrilled!"
+        ],
+        "replies": [
+          "Wonderful! Picture your first day away and pack for it. Check your ID, tickets and charger, then add something fun for the journey."
+        ],
+        "styles": [
+          "upbeat"
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm excited about my trip, help me pack"
+        ],
+        "replies": [
+          "Wonderful! Picture your first day away and pack for it. Check your ID, tickets and charger, then add something fun for the journey."
+        ],
+        "styles": [
+          "upbeat"
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I feel frustrated and I keep getting distracted"
+        ],
+        "replies": [
+          "Let's take one step. Put the phone aside and spend just two minutes on the first line. Then decide whether to keep going."
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.207,
+          "sadness": 0.0174,
+          "anger": 0.0064,
+          "fear": 0.0258,
+          "curiosity": 0.4559,
+          "calmness": 0.815
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "आज मैं बहुत खुश हूँ"
+        ],
+        "replies": [
+          "बहुत बढ़िया! आज किस बात से आपको खुशी मिली?"
+        ],
+        "styles": [
+          "upbeat"
+        ],
+        "initial_emotion": {
+          "joy": 1.0,
+          "sadness": 0.0,
+          "anger": 0.0,
+          "fear": 0.0032,
+          "curiosity": 0.9682,
+          "calmness": 0.3007
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे डर लग रहा है। सफर में क्या ले जाऊँ?"
+        ],
+        "replies": [
+          "आराम से पहले पहचान पत्र, टिकट और चार्जर एक जगह रखें। फिर सूची देखकर कपड़े और रोज़मर्रा का सामान रखें।"
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं बहुत खुश हूँ, मेरा दिन प्लान करो"
+        ],
+        "replies": [
+          "बहुत बढ़िया! आज अपने पसंदीदा काम के लिए समय रखें। एक छोटा लक्ष्य और उसे पूरा करने पर एक इनाम चुनें।"
+        ],
+        "styles": [
+          "upbeat"
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Main bahut pareshan hoon, focus kaise karu?"
+        ],
+        "replies": [
+          "Dheere shuru karo. Phone side mein rakho aur do minute bas pehli line par dhyan do. Phir decide karo ki aage badhna hai ya break lena hai."
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Mujhe bahut khushi ho rahi hai"
+        ],
+        "replies": [
+          "Bahut badhiya! Aaj kis baat se khushi mili?"
+        ],
+        "styles": [
+          "upbeat"
+        ],
+        "initial_emotion": {
+          "joy": 1.0,
+          "sadness": 0.0,
+          "anger": 0.0,
+          "fear": 0.0032,
+          "curiosity": 0.9682,
+          "calmness": 0.3007
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Aaj mera mood off hai"
+        ],
+        "replies": [
+          "Main tumhari baat sun sakta hoon. Aaj sabse mushkil kya laga?"
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.2764,
+          "sadness": 0.165,
+          "anger": 0.0021,
+          "fear": 0.0657,
+          "curiosity": 0.7896,
+          "calmness": 0.7204
+        },
+        "passed": true
+      }
+    ],
+    "fresh": [
+      {
+        "prompts": [
+          "I feel a bit anxious. Make a grocery list"
+        ],
+        "replies": [
+          "One step is enough to start. Choose tonight's meal, look in the kitchen and write down only what's missing."
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm so happy today! Help me pack"
+        ],
+        "replies": [
+          "I'm not sure I understand. Could you name the topic or rephrase your question?"
+        ],
+        "styles": [
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1892,
+          "sadness": 0.0264,
+          "anger": 0.0064,
+          "fear": 0.0436,
+          "curiosity": 1.0,
+          "calmness": 0.449
+        },
+        "passed": false
+      },
+      {
+        "prompts": [
+          "I feel low today"
+        ],
+        "replies": [
+          "I'm not sure I understand. Could you name the topic or rephrase your question?"
+        ],
+        "styles": [
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.1892,
+          "sadness": 0.0264,
+          "anger": 0.0064,
+          "fear": 0.0436,
+          "curiosity": 1.0,
+          "calmness": 0.449
+        },
+        "passed": false
+      },
+      {
+        "prompts": [
+          "Help me say sorry, I am really frustrated"
+        ],
+        "replies": [
+          "Take your time before sending anything. Write one sentence naming what you did, then one saying how you'll make it right."
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.1743,
+          "sadness": 0.0211,
+          "anger": 0.0106,
+          "fear": 0.0206,
+          "curiosity": 0.1011,
+          "calmness": 0.8947
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं आज बहुत खुश हूँ, कुछ मजेदार बताओ"
+        ],
+        "replies": [
+          "बहुत बढ़िया! ऐसी तीन चीज़ें ढूँढ़ें जो चेहरे जैसी दिखती हों। हर एक को मज़ेदार नाम दें।"
+        ],
+        "styles": [
+          "upbeat"
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं घबराया हुआ हूँ"
+        ],
+        "replies": [
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "styles": [
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.08,
+          "sadness": 0.04,
+          "anger": 0.02,
+          "fear": 0.03,
+          "curiosity": 0.12,
+          "calmness": 0.64
+        },
+        "passed": false
+      },
+      {
+        "prompts": [
+          "सफर में क्या ले जाऊँ? मुझे चिंता हो रही है"
+        ],
+        "replies": [
+          "आराम से पहले पहचान पत्र, टिकट और चार्जर एक जगह रखें। फिर सूची देखकर कपड़े और रोज़मर्रा का सामान रखें।"
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे बहुत गुस्सा आ रहा है"
+        ],
+        "replies": [
+          "पहले थोड़ा रुक सकते हैं। आप बताना चाहेंगे कि क्या हुआ या आगे क्या करना है उस पर बात करें?"
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.1514,
+          "sadness": 0.0311,
+          "anger": 0.0111,
+          "fear": 0.0389,
+          "curiosity": 0.7896,
+          "calmness": 0.515
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Main aaj bahut excited hu, trip par kya le jau?"
+        ],
+        "replies": [
+          "Bahut badhiya! Trip ka pehla din sochkar packing karo. ID, ticket aur charger ke saath safar ke liye koi game bhi rakho."
+        ],
+        "styles": [
+          "upbeat"
+        ],
+        "initial_emotion": {
+          "joy": 0.8121,
+          "sadness": 0.0132,
+          "anger": 0.0111,
+          "fear": 0.0121,
+          "curiosity": 0.2093,
+          "calmness": 0.5329
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Mera mann udaas hai"
+        ],
+        "replies": [
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "styles": [
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.08,
+          "sadness": 0.04,
+          "anger": 0.02,
+          "fear": 0.03,
+          "curiosity": 0.12,
+          "calmness": 0.64
+        },
+        "passed": false
+      },
+      {
+        "prompts": [
+          "Main stressed hu, shopping list kaise banaye?"
+        ],
+        "replies": [
+          "Dheere shuru karo. Aaj dinner mein kya banana hai chuno. Kitchen check karke bas missing cheezein likho."
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.1693,
+          "sadness": 0.0221,
+          "anger": 0.0111,
+          "fear": 0.0211,
+          "curiosity": 0.1021,
+          "calmness": 0.8811
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Mujhe abhi tension ho rahi hai"
+        ],
+        "replies": [
+          "Aaram se batao. Abhi kis baat ki sabse zyada chinta hai?"
+        ],
+        "styles": [
+          "gentle"
+        ],
+        "initial_emotion": {
+          "joy": 0.2407,
+          "sadness": 0.0132,
+          "anger": 0.0021,
+          "fear": 0.03,
+          "curiosity": 0.7718,
+          "calmness": 0.7561
+        },
+        "passed": true
+      }
+    ],
+    "interruption": [
+      {
+        "prompts": [
+          "I feel worried",
+          "17 + 25",
+          "help me pack"
+        ],
+        "replies": [
+          "Take your time. What's the one thing that's weighing on you most right now?",
+          "Calculator · 42",
+          "Start with your ID, tickets, phone charger and clothes for the weather. Add toiletries and anything you use every day."
+        ],
+        "styles": [
+          "gentle",
+          null,
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2458,
+          "sadness": 0.0122,
+          "anger": 0.0016,
+          "fear": 0.0295,
+          "curiosity": 0.7708,
+          "calmness": 0.7697
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I feel worried",
+          "नालंदा",
+          "help me pack"
+        ],
+        "replies": [
+          "Take your time. What's the one thing that's weighing on you most right now?",
+          "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+          "Start with your ID, tickets, phone charger and clothes for the weather. Add toiletries and anything you use every day."
+        ],
+        "styles": [
+          "gentle",
+          null,
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2458,
+          "sadness": 0.0122,
+          "anger": 0.0016,
+          "fear": 0.0295,
+          "curiosity": 0.7708,
+          "calmness": 0.7697
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I feel worried",
+          "Who was Ashoka?",
+          "help me pack"
+        ],
+        "replies": [
+          "Take your time. What's the one thing that's weighing on you most right now?",
+          "Ashoka was a Mauryan emperor in the third century BCE who supported Buddhism.",
+          "Start with your ID, tickets, phone charger and clothes for the weather. Add toiletries and anything you use every day."
+        ],
+        "styles": [
+          "gentle",
+          null,
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2458,
+          "sadness": 0.0122,
+          "anger": 0.0016,
+          "fear": 0.0295,
+          "curiosity": 0.7708,
+          "calmness": 0.7697
+        },
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I feel worried",
+          "What is photosynthesis?",
+          "help me pack"
+        ],
+        "replies": [
+          "Take your time. What's the one thing that's weighing on you most right now?",
+          "Plants use light energy to make sugars from carbon dioxide and water through photosynthesis. They release oxygen.",
+          "Start with your ID, tickets, phone charger and clothes for the weather. Add toiletries and anything you use every day."
+        ],
+        "styles": [
+          "gentle",
+          null,
+          null
+        ],
+        "initial_emotion": {
+          "joy": 0.2458,
+          "sadness": 0.0122,
+          "anger": 0.0016,
+          "fear": 0.0295,
+          "curiosity": 0.7708,
+          "calmness": 0.7697
+        },
+        "passed": true
+      }
+    ]
+  }
+}

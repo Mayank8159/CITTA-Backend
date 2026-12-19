@@ -13,13 +13,19 @@ from training.indic_daily import course
 
 def fit(out, extended=False, everyday=False):
     extended = extended or everyday
-    torch.manual_seed(47)
-    torch.set_num_threads(2)
     replies = [text for *_, a, b in course(everyday) for text in (a, b)]
     if extended:
         from training.indic_practice import practice
 
         replies.extend(text for pair in practice().values() for text in pair)
+    bundle = train_replies(replies)
+    out.mkdir(parents=True, exist_ok=False)
+    save(bundle, out / "indic.pt")
+
+
+def train_replies(replies):
+    torch.manual_seed(47)
+    torch.set_num_threads(2)
     vocabulary = ["<pad>", "<bos>", "<eos>"] + sorted(
         {w for r in replies for w in r.split()}
     )
@@ -51,15 +57,11 @@ def fit(out, extended=False, everyday=False):
                 break
     if matches != len(data):
         raise RuntimeError("Incomplete training")
-    out.mkdir(parents=True, exist_ok=False)
-    save(
-        dict(
-            weights=model.state_dict(),
-            vocabulary=vocabulary,
-            epochs=epoch,
-            parameters=sum(p.numel() for p in model.parameters()),
-        ),
-        out / "indic.pt",
+    return dict(
+        weights=model.state_dict(),
+        vocabulary=vocabulary,
+        epochs=epoch,
+        parameters=sum(p.numel() for p in model.parameters()),
     )
 
 

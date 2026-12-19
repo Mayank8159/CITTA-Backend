@@ -10,6 +10,7 @@ import torch
 from fastapi import HTTPException
 from tokenizers import Tokenizer
 
+from .adaptive import Adaptive
 from .batching import PendingDecodes
 from .calculator import calculate
 from .followups import example_context, followup_prompt, routed_detail
@@ -66,7 +67,25 @@ def _cached_model():
         model.load_state_dict(state.pop("weights"))
         model.router = state.pop("router", None)
         model.reply_tone = state.pop("reply_tone", None)
+        model.adaptive = (
+            Adaptive(state.pop("adaptive")) if state.get("adaptation") else None
+        )
         model.indic = Indic(state.pop("indic")) if state.get("multilingual") else None
+        model.legacy = None
+        if "legacy" in state:
+            legacy, vocabulary = state.pop("legacy")
+            fallback = MindMomentEngine(**legacy["config"])
+            fallback.load_state_dict(legacy.pop("weights"))
+            fallback.router = legacy.pop("router")
+            fallback.legacy = fallback.pending = fallback.indic = fallback.adaptive = (
+                None
+            )
+            fallback.reply_tone = model.reply_tone
+            model.legacy = (
+                fallback.eval(),
+                Tokenizer.from_str(vocabulary),
+                dict(version=checksum[:16], **legacy),
+            )
         if model.router and "medium" in model.router:
             model.router["medium"] = tuple(
                 (domain, tuple(prompts), answer, detail)
@@ -196,16 +215,16 @@ def encode_message(model, tok, message):
 
 
 @torch.inference_mode()
-def respond(message, previous, hidden, records, alpha, variant):
-    model, tok, meta = load()
+def respond(message, previous, hidden, records, alpha, variant, *, engine=None):
+    model, tok, meta = engine or load()
     old = previous["affect"]
     question, context = dialogue_input(
         message, records, old, meta.get("focused", False)
     )
-    advanced = bool(model.router and model.router.get("advanced"))
+    advanced = bool(model.legacy or (model.router and model.router.get("advanced")))
     tool = (
         trace(message, branches=advanced)
-        if model.router and "questions" in model.router
+        if model.legacy or (model.router and "questions" in model.router)
         else None
     )
     calculation = (
@@ -226,6 +245,12 @@ def respond(message, previous, hidden, records, alpha, variant):
     reading = None
     indic_code = None
     feedback = ""
+    if not tool and model.adaptive is not None:
+        adapted = model.adaptive.respond(
+            message, records, previous["step"], meta["version"], model.indic, variant
+        )
+        if adapted:
+            tool, routing = adapted
     if not tool and model.indic is not None:
         indic_route = model.indic.route(
             message, records, previous["step"], meta["version"], model.router
@@ -319,6 +344,41 @@ def respond(message, previous, hidden, records, alpha, variant):
             variant,
         )
         if turn is None:
+            if model.legacy:
+                # Never transfer recurrent activations between different decoders.
+                result, _ = respond(
+                    message, previous, [], records, alpha, variant, engine=model.legacy
+                )
+                legacy_route = result.get("routing") or {}
+                if (
+                    legacy_route.get("choices")
+                    or result["source"] in {"clarification", "recap"}
+                    or (
+                        legacy_route.get("decision") in {"matched", "context"}
+                        and legacy_route.get("intent")
+                        in {
+                            "memory",
+                            "attention",
+                            "function",
+                            "loop",
+                            "variable",
+                            "programming",
+                            "code",
+                            "token",
+                            "privacy",
+                            "chat_retention",
+                            "interruption",
+                            "python",
+                            "list",
+                            "dictionary",
+                            "condition",
+                            "bug",
+                            "debug",
+                            "algorithm",
+                        }
+                    )
+                ):
+                    return result, []
             tool = Answer(
                 "I'm not sure I understand. Could you name the topic or rephrase your question?",
                 "clarification",
@@ -445,6 +505,8 @@ def respond(message, previous, hidden, records, alpha, variant):
     action = actions[int(policy_logits.argmax())]
     if tool:
         action = "clarify" if tool.source == "clarification" else "inform"
+        if routing and routing.get("style") == "gentle":
+            action = "support"
     if indic_code is not None:
         action = "inform"
     if routing and question != message:

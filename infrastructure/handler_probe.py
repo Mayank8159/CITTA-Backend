@@ -79,6 +79,23 @@ def run(handler):
         call("DELETE", "/sessions/" + session)
     assert not call("GET", "/sessions")
     advanced = "conditional_trace" in call("GET", "/capabilities")["tools"]
+    if ready.get("name") == "citta-medium-v15":
+        probe = call("POST", "/sessions", {})["id"]
+        first = chat(0, "I am nervous. Help me pack", probe)
+        assert (
+            first["routing"]["style"] == "gentle"
+            and len(first["response_emotion"]) == 6
+        )
+        chat(1, "tell me more", probe)
+        extra = chat(2, "another tip", probe)
+        assert (
+            extra["routing"]["style_source"] == "topic_followup"
+            and extra["response"] != first["response"]
+        )
+        assert "बिहार" in chat(3, "नालंदा", probe)["response"]
+        chat(4, "quiz me", probe)
+        assert "सही जवाब" in chat(5, "Bihar", probe)["response"]
+        call("DELETE", "/sessions/" + probe)
     if advanced:
         probe = call("POST", "/sessions", {})["id"]
         assert chat(0, "Solve 3x + 2 = 10", probe)["response"].endswith(" 8/3")

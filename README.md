@@ -8,9 +8,9 @@ CITTA is an experimental conversational AI backend built with FastAPI and PyTorc
 
 ## Project status
 
-[Medium v13](docs/MEDIUM.md) adds a classifier for everyday questions and [six emotion scores per reply](docs/API_CONTRACT.md#reply-emotion-levels). The local backend returns scores and level labels for chat and regeneration. Small remains in production.
+[Medium v15](docs/MEDIUM.md) is live in Sydney on Lambda version 3. [Check readiness](https://rkhz7cngr0.execute-api.ap-southeast-2.amazonaws.com/ready). The gateway and authentication scheme are unchanged. Small version 2 remains available for rollback.
 
-CITTA Small is live on Lambda in Sydney. The [release checks](docs/SMALL_RELEASE.md) cover both repaired conversations, 12/12 completed dialogues and authenticated API verification. [Check readiness](https://rkhz7cngr0.execute-api.ap-southeast-2.amazonaws.com/ready).
+Try “I'm worried. Help me pack”, “Tell me more”, then “Another tip” in one session. Each chat reply includes [six emotion scores](docs/API_CONTRACT.md#reply-emotion-levels). Tone adaptation supports selected everyday topics in English, Hindi and Hinglish.
 
 The [Small release review](docs/HARDENING.md) verified 7,728 concurrent replies across two local runs and tested checkpoint rollback. The earlier candidate completed 8 of 12 conversations in that review. See [reasoning and concurrency](docs/SCALING.md) for the candidate changes.
 
@@ -29,7 +29,8 @@ The [clarification experiment](docs/CLARIFICATION.md) evaluates paraphrases, two
 | Model | Status | Evidence |
 | --- | --- | --- |
 | Nano | Retained as Lambda version 1 for rollback | [Deployment checks](docs/IMPLEMENTATION_PROGRESS.md) and [local benchmark](docs/results/nano-deployment-benchmark.json) |
-| Small | Live on Lambda version 2 for authenticated research | [Managed Lambda and DynamoDB results](docs/SMALL_STAGING.md) |
+| Small | Retained as Lambda version 2 for rollback | [Previous release](docs/SMALL_RELEASE.md) |
+| Medium | Live on Lambda version 3 for authenticated research | [Medium release and evaluation](docs/MEDIUM.md) |
 
 The models train on synthetic examples. They can misunderstand questions and generate incorrect answers. Treat simulated emotion as model state. Avoid sensitive data and review the [security and privacy limitations](docs/SECURITY_AND_PRIVACY.md) before deploying.
 

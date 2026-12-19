@@ -59,6 +59,24 @@ Each score independently estimates the emotional tone of the assistant's final t
 `user_emotion` estimates the user's wording. `state` tracks the session's evolving affect. Neither should be substituted for missing reply scores. These experimental values describe language cues and do not establish a person's feelings or the correctness of an answer.
 
 Chat replies include an optional routing object with intent and decision. Decisions include matched, clarification, unsupported and context. Calculator responses and older checkpoints return null. The decision describes the input sent to the decoder. It is neither a factual confidence score nor a guarantee about generated text.
+## Adaptive wording in Medium
+
+When the local model selects a trained response style, the optional `routing` object includes two extra fields. For example, “I'm worried. Help me pack” returns the following routing metadata.
+
+```json
+{
+  "intent": "daily",
+  "decision": "matched",
+  "language": "en",
+  "style": "gentle",
+  "style_source": "explicit"
+}
+```
+
+`style` can be `gentle` or `upbeat`. An explicit cue in the request produces `explicit`. A standalone cue followed immediately by a supported everyday request produces `previous_turn`. An intervening turn breaks the connection. These keys are absent on ordinary replies. Use the emotion scores to display estimated tone. The style field describes how the reply was selected and can differ from the highest score.
+
+In v15 an odd regeneration variant for a styled everyday opening can return `routing.alternate: true`. After the opening and the regular detail, “Another tip” or “Tell me more” can return `routing.style_source` equal to `topic_followup`. The two preceding turns must share a topic and model version. Render the returned response text and emotion fields for each new variant.
+
 ## Returning to a previous topic
 
 With a routed model, send two distinct supported subjects in one session, then ask "Can we go back to the previous topic?" A resolved return has routing.decision set to context and routing.intent set to the earlier topic. The model generates a new answer. This does not retrieve a verbatim transcript.
