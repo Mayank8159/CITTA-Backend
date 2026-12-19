@@ -1,0 +1,222 @@
+{
+  "version": "9e18a23dc7244b52",
+  "matched": 18,
+  "decoder_exact": 0,
+  "cases": [
+    {
+      "prompt": "Hey, how are you doing?",
+      "expected": "ready to chat",
+      "answer": "I'm here and ready to chat. How are you doing?",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "Could you tell me a short story please?",
+      "expected": "teacup",
+      "answer": "A girl planted a seed in a cracked teacup. By spring, the handle was a perch for a visiting bird.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "I'm overwhelmed.",
+      "expected": "weighing",
+      "answer": "That sounds like a lot. What's the one thing weighing on you most?",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "What is gravity in simple terms?",
+      "expected": "attraction",
+      "answer": "Gravity is the attraction between masses. Earth's gravity pulls objects toward its center.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "Could you explain why the sky is blue?",
+      "expected": "scatter",
+      "answer": "Air molecules scatter short wavelengths of sunlight more strongly, so blue light reaches us from across the sky.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "Can you explain evaporation for me?",
+      "expected": "gas",
+      "answer": "Evaporation happens when molecules leave a liquid's surface as gas.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "What does photosynthesis mean?",
+      "expected": "carbon dioxide",
+      "answer": "Plants use light energy to make sugars from carbon dioxide and water through photosynthesis. They release oxygen.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "Tell me about DNA please.",
+      "expected": "genetic",
+      "answer": "DNA stands for deoxyribonucleic acid. It carries genetic information.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "Could you explain what the heart does?",
+      "expected": "pumps",
+      "answer": "The heart pumps blood through the lungs and the rest of the body.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "What's Japan's capital?",
+      "expected": "Tokyo",
+      "answer": "Tokyo is the capital of Japan.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "What is the capital city of Australia?",
+      "expected": "Canberra",
+      "answer": "Canberra is the capital of Australia.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "Which is the largest ocean on Earth?",
+      "expected": "Pacific",
+      "answer": "The Pacific Ocean is the largest ocean on Earth.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "Tell me when India became independent.",
+      "expected": "1947",
+      "answer": "India became independent from British rule on 15 August 1947.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "Can you tell me who built the Taj Mahal?",
+      "expected": "Shah Jahan",
+      "answer": "Mughal emperor Shah Jahan commissioned the Taj Mahal in memory of Mumtaz Mahal.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "When was World War Two?",
+      "expected": "1945",
+      "answer": "World War II is generally dated from 1939 to 1945.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "How should I plan my day?",
+      "expected": "priority",
+      "answer": "List your commitments, choose one priority and give it a time slot before scheduling smaller tasks.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "Could you help me plan groceries?",
+      "expected": "ingredients",
+      "answer": "Choose a few meals, check what you already have and list the missing ingredients by category.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "How can I tidy up my bedroom?",
+      "expected": "laundry",
+      "answer": "Start with rubbish, collect laundry, return misplaced items and then clear one surface at a time.",
+      "matched": true,
+      "decoder_exact": false
+    }
+  ],
+  "fresh": [
+    {
+      "prompt": "Hello CITTA, could you tell me a joke?",
+      "expected": "notebook",
+      "answer": "Why did the notebook go on holiday? It needed a break between the lines.",
+      "matched": true
+    },
+    {
+      "prompt": "I'm feeling pretty lonely tonight.",
+      "expected": "lonely",
+      "answer": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+      "matched": false
+    },
+    {
+      "prompt": "I have some exciting news!",
+      "expected": "happened",
+      "answer": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+      "matched": false
+    },
+    {
+      "prompt": "Can you describe an atom in simple words?",
+      "expected": "element",
+      "answer": "An atom is the smallest unit of an element that retains its chemical identity.",
+      "matched": true
+    },
+    {
+      "prompt": "How come our clothes dry outside?",
+      "expected": "gas",
+      "answer": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+      "matched": false
+    },
+    {
+      "prompt": "Could you tell me what DNA stands for?",
+      "expected": "acid",
+      "answer": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+      "matched": false
+    },
+    {
+      "prompt": "What is a mitochondrion in simple terms?",
+      "expected": "ATP",
+      "answer": "Mitochondria are cell structures that help turn energy from nutrients into ATP.",
+      "matched": true
+    },
+    {
+      "prompt": "Do you know the capital city of Kenya?",
+      "expected": "Nairobi",
+      "answer": "Nairobi is the capital of Kenya.",
+      "matched": true
+    },
+    {
+      "prompt": "Which country has Tokyo as its capital?",
+      "expected": "Japan",
+      "answer": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+      "matched": false
+    },
+    {
+      "prompt": "Who was India's first prime minister please?",
+      "expected": "Nehru",
+      "answer": "Jawaharlal Nehru was independent India's first prime minister.",
+      "matched": true
+    },
+    {
+      "prompt": "What year did India gain independence?",
+      "expected": "1947",
+      "answer": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+      "matched": false
+    },
+    {
+      "prompt": "What is the best way to pack for a trip?",
+      "expected": "clothes",
+      "answer": "Check the weather and trip length. List documents, clothes, toiletries, chargers and any essentials you use daily.",
+      "matched": true
+    }
+  ],
+  "fresh_matches": 6,
+  "outside": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "context": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ]
+}

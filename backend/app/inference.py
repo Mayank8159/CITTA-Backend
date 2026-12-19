@@ -15,6 +15,7 @@ from .calculator import calculate
 from .followups import example_context, followup_prompt, routed_detail
 from .knowledge import Answer, facts, recall, relevance, terms
 from .lessons import lesson_turn
+from .medium import respond_medium
 from .model import MindMomentEngine, actions, keys, presets
 from .references import resolve
 from .relevance import route
@@ -58,6 +59,11 @@ def _cached_model():
         model = MindMomentEngine(**state["config"])
         model.load_state_dict(state.pop("weights"))
         model.router = state.pop("router", None)
+        if model.router and "medium" in model.router:
+            model.router["medium"] = tuple(
+                (domain, tuple(prompts), answer, detail)
+                for domain, prompts, answer, detail in model.router["medium"]
+            )
         tok = Tokenizer.from_file(str(root / "tokenizer.json"))
         model.pending = None
         if (
@@ -195,6 +201,10 @@ def respond(message, previous, hidden, records, alpha, variant):
         else recall(message, records) or facts(message, records)
     )
     routing = None
+    if model.router and "medium" in model.router and not tool:
+        tool, routing = respond_medium(
+            model.router["medium"], message, records, previous["step"]
+        )
     if model.router and not tool:
         # Free-standing questions are normalized. Retain memory and the
         # original follow-up behavior when the current topic is implicit.
