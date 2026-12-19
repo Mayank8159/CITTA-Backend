@@ -1,6 +1,45 @@
+# Medium generation experiment
+
+Small remains live. The local serving export is runs/medium-v5-serving, version 7d1b7d5d8a6345f2. The intermediate training directory runs/medium-v5 is not a serving export.
+
+## What changed
+
+The old unassisted decoder often repeated a sentence about the French Revolution across unrelated questions. The [new trainer](../training/medium_decoder.py) starts from the previous Medium checkpoint, freezes the encoder and fits the transformer decoder with 272 learned vectors, one opening and one follow-up for each of 136 topics. Each vector has 256 values. Training ran for 18 epochs and 306 optimizer steps, with additional weight on predicting the first token.
+
+The [serving export](../training/medium_export.py) removes the written answer table. A [topic classifier](../backend/app/medium_generation.py) selects a vector and the decoder generates tokens greedily. A follow-up can use only the immediately preceding opening from the same model version and session step. The recurrent state still updates, but the selected vector drives the text. Regeneration produces the same wording. Unsupported requests use a fixed clarification. Arithmetic, astronomy and note tools still have priority.
+
+## Interpretation
+
+The [evaluation report](results/medium-generation.json) separates trained material from questions with new wording.
+
+| Check | Result |
+| --- | ---: |
+| Trained target texts reproduced with the correct vector supplied | 272/272 |
+| Training prompts routed to the intended topic | 580/580 |
+| Earlier 18 openings exactly matching the previous served replies | 18/18 |
+| Previous wording comparison, expected fragment present | 29/40 |
+| Fresh wording, expected fragment present | 11/18 |
+| Unsupported prompts declined | 32/32 |
+| Complete six-turn conversations | 6/6 |
+
+The 18 exact matches use the classifier. The earlier 1/18 score disabled the classifier, so these scores measure different paths. On the same 40-question fragment test, the previous written-answer system scored 30/40. The new system missed the word “lonely” in a supportive response. Seven fresh questions triggered clarification, including questions about fish getting oxygen and the purpose of roots.
+
+The [evaluation script](../training/medium_generation_eval.py) checks the fresh prompts against training variants. It uses the parent answers for scoring only. The six-turn conversations test an opening, a follow-up, a change of topic, another follow-up, arithmetic and a final request for detail. These synthetic results demonstrate memorization and limited paraphrase handling. They do not establish open-ended conversation or the ability to derive new facts.
+
+## Reproduction
+
+Use a project environment with the pinned Medium v4 checkpoint and choose fresh output directories.
+
+~~~powershell
+python -m training.medium_decoder --base runs/medium-v4 --out runs/repro-decoder
+python -m training.medium_export --base runs/repro-decoder --parent runs/medium-v4 --out runs/repro-serving
+python -m training.medium_generation_eval runs/repro-serving --parent runs/medium-v4 --out runs/generation.json
+python -m pytest backend -q
+~~~
+
 # Medium learned topic matching
 
-Small remains live. The current local Medium checkpoint is runs/medium-v4, version a9432c866622124c.
+Small remains live. The earlier local Medium checkpoint was runs/medium-v4, version a9432c866622124c.
 
 The [continuation trainer](../training/medium_continue.py) started from 1511adf87910f2a9 and kept its tokenizer. It ran 240 more optimization steps, sampling from 3,480 synthetic two-turn examples. Three batches in four used only the opening. Every fourth batch replayed both turns. The new topics include plant roots, density, glaciers, early Indian presidential history, weekly planning and taking notes.
 

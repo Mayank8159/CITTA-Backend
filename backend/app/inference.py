@@ -16,6 +16,7 @@ from .followups import example_context, followup_prompt, routed_detail
 from .knowledge import Answer, facts, recall, relevance, terms
 from .lessons import lesson_turn
 from .medium import respond_medium
+from .medium_generation import select as select_generation
 from .model import MindMomentEngine, actions, keys, presets
 from .references import resolve
 from .relevance import route
@@ -64,6 +65,16 @@ def _cached_model():
                 (domain, tuple(prompts), answer, detail)
                 for domain, prompts, answer, detail in model.router["medium"]
             )
+        if state.get("generation") == "topic-v1":
+            if not model.router or set(model.router) != {
+                "matcher",
+                "codes",
+                "allowed",
+                "required",
+                "domains",
+            }:
+                raise ValueError("Expected a serving export")
+            model.fast_greedy = True
         tok = Tokenizer.from_file(str(root / "tokenizer.json"))
         model.pending = None
         if (
@@ -201,6 +212,26 @@ def respond(message, previous, hidden, records, alpha, variant):
         else recall(message, records) or facts(message, records)
     )
     routing = None
+    code = None
+    subject = None
+    if not tool and meta.get("generation") == "topic-v1":
+        code = select_generation(
+            model.router, message, records, previous["step"], meta["version"]
+        )
+        if code is None:
+            tool = Answer(
+                "I'm not sure I understand. Could you name the topic or rephrase your question?",
+                "clarification",
+            )
+            routing = dict(intent="unknown", decision="unsupported")
+        else:
+            topic = code // 2
+            routing = dict(
+                intent=model.router["domains"][topic],
+                decision="context" if code % 2 else "matched",
+            )
+            if not code % 2:
+                subject = f"gen/{meta['version']}/{topic}"
     if model.router and "medium" in model.router and not tool:
         tool, routing = respond_medium(
             model.router["medium"],
@@ -210,7 +241,7 @@ def respond(message, previous, hidden, records, alpha, variant):
             expanded=meta.get("expanded", False),
             matcher=model.router.get("matcher"),
         )
-    if model.router and not tool:
+    if model.router and not tool and code is None:
         # Free-standing questions are normalized. Retain memory and the
         # original follow-up behavior when the current topic is implicit.
         lessons = model.router.get("lessons", {})
@@ -314,6 +345,13 @@ def respond(message, previous, hidden, records, alpha, variant):
     current = cognitive(e[0].tolist(), previous["step"] + 1, action, stimulus)
     if tool:
         reply = tool.text
+    elif code is not None:
+        # This experiment uses deterministic generation for every variant.
+        condition = model.router["codes"][code].unsqueeze(0)
+        tokens = model.generate(
+            [4], condition, tok.get_vocab_size(), penalty=0, reuse_prefix=True
+        )
+        reply = tok.decode(tokens).strip()
     elif not variant and getattr(model, "pending", None) is not None:
         reply = tok.decode(model.pending.submit(c)).strip()
     else:
@@ -339,7 +377,7 @@ def respond(message, previous, hidden, records, alpha, variant):
         routing=routing,
         source=tool.source if tool else "decoder",
         reference=tool.reference if tool else None,
-        subject=tool.subject if tool else None,
+        subject=tool.subject if tool else subject,
         user_emotion=vector(u.sigmoid()[0].tolist()),
         state=current["affect"],
         action=action,
