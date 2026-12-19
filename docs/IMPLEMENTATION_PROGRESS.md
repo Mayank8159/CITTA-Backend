@@ -1,6 +1,10 @@
+# Small production release
+
+[Small replaced Nano](SMALL_RELEASE.md) on 19 December 2026. Lambda version 2 serves the existing API. Version 1 remains available for rollback.
+
 # Conversational maturity
 
-[Small conversation evaluation](MATURITY.md) covers 152 new training examples, follow-up routing and two local candidates. Privacy and focus requests still need work before promotion.
+[Small conversation evaluation](MATURITY.md) covers 152 new training examples, follow-up routing and two local candidates. The subsequent release resolved the privacy and focus failures.
 
 # Production hardening
 

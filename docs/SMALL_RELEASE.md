@@ -10,4 +10,10 @@ The primary classifier now has 1,180 training examples. Eight new examples addre
 - All [24 six-turn conversations](results/small-release-six.json) and [eight context checks](results/small-release-context.json) passed.
 - All 112 backend tests passed. The Linux AMD64 container reached readiness in 5.88 seconds locally and used 287,432 KiB peak resident memory under a 1 GiB limit. It passed the 63-turn probe and five additional checks.
 
-The release bundle is in runs/promote/small. The historical runs/active directory contains Nano. Use the release bundle with infrastructure.check_image when building Small.
+The release bundle is in runs/promote/small. The local runs/active bundle matches production. Nano is preserved in runs/nano-rollback-8476fd2108e61616. Use the release bundle with infrastructure.check_image when building Small.
+
+## Sydney deployment on 19 December 2026
+
+The private Lambda passed both repaired conversations and anonymous rejection before promotion. The production stack updated the live alias to version 2 and retained Nano version 1. The image digest is sha256:4662d29fd869d6cd4a1c5f9f5d1c27c25d7631f8cdc91ffdbb206c6092801e69.
+
+The [existing gateway](https://rkhz7cngr0.execute-api.ap-southeast-2.amazonaws.com/ready) returned the expected model version. Health, anonymous rejection, authenticated chat, arithmetic, regeneration, feedback and synthetic session deletion passed. The verified endpoint and timestamp are in runs/deployment.json.

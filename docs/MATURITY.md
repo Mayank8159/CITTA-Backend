@@ -1,6 +1,6 @@
 ﻿# Small conversation evaluation
 
-Small remains a local candidate. Nano continues to serve production.
+This historical comparison predates the [Small production release](SMALL_RELEASE.md).
 
 ## Candidate selection
 

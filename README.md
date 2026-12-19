@@ -8,9 +8,9 @@ CITTA is an experimental conversational AI backend built with FastAPI and PyTorc
 
 ## Project status
 
-Nano remains live. The latest [Small conversation evaluation](docs/MATURITY.md) improved completion from 6/12 to 10/12 on new wording and reached 12/12 on the previous release set. Two new conversations still failed.
+CITTA Small is live on Lambda in Sydney. The [release checks](docs/SMALL_RELEASE.md) cover both repaired conversations, 12/12 completed dialogues and authenticated API verification. [Check readiness](https://rkhz7cngr0.execute-api.ap-southeast-2.amazonaws.com/ready).
 
-The [Small release review](docs/HARDENING.md) verified 7,728 concurrent replies across two local runs and tested checkpoint rollback. The earlier candidate completed 8 of 12 conversations in that review. Production promotion remains on hold. See [reasoning and concurrency](docs/SCALING.md) for the candidate changes.
+The [Small release review](docs/HARDENING.md) verified 7,728 concurrent replies across two local runs and tested checkpoint rollback. The earlier candidate completed 8 of 12 conversations in that review. See [reasoning and concurrency](docs/SCALING.md) for the candidate changes.
 
 Earlier work includes [classifier training](docs/GENERALIZATION.md), [local HTTP load testing](docs/SMALL_READINESS.md) and [private Sydney staging](docs/SMALL_STAGING.md). All temporary staging resources were removed.
 
@@ -26,8 +26,8 @@ The [clarification experiment](docs/CLARIFICATION.md) evaluates paraphrases, two
 
 | Model | Status | Evidence |
 | --- | --- | --- |
-| Nano | Deployed on AWS Lambda in Sydney for authenticated research | [Deployment checks](docs/IMPLEMENTATION_PROGRESS.md) and [local benchmark](docs/results/nano-deployment-benchmark.json) |
-| Small | Private staging passed, production promotion deferred | [Managed Lambda and DynamoDB results](docs/SMALL_STAGING.md) |
+| Nano | Retained as Lambda version 1 for rollback | [Deployment checks](docs/IMPLEMENTATION_PROGRESS.md) and [local benchmark](docs/results/nano-deployment-benchmark.json) |
+| Small | Live on Lambda version 2 for authenticated research | [Managed Lambda and DynamoDB results](docs/SMALL_STAGING.md) |
 
 The models train on synthetic examples. They can misunderstand questions and generate incorrect answers. Treat simulated emotion as model state. Avoid sensitive data and review the [security and privacy limitations](docs/SECURITY_AND_PRIVACY.md) before deploying.
 
