@@ -212,6 +212,86 @@ def measure(client, suite):
     )
 
 
+def repairs(client, _):
+    """Clarify after an unrelated meaning, then follow the corrected topic."""
+    cases = [
+        (
+            "memory",
+            "Which size memory card do I need?",
+            "By memory I meant chat memory.",
+        ),
+        ("feedback", "I hear feedback on my stereo.", "I was referring to feedback."),
+        (
+            "planning",
+            "Where do I get a building permit?",
+            "What I meant was project planning.",
+        ),
+        ("code", "Can I use a coupon code here?", "No, I was talking about debugging."),
+    ]
+    cases.extend(
+        [
+            (
+                "feedback",
+                "What is a guitar pickup?",
+                "By audio feedback I meant response ratings.",
+            ),
+            (
+                "focus",
+                "Help me fix my camera lens.",
+                "By camera focus I meant mental focus.",
+            ),
+            (
+                "code",
+                "Where do I enter a discount code?",
+                "By discount code I meant programming errors.",
+            ),
+            (
+                "token",
+                "What do subway tickets cost?",
+                "By subway tokens I meant text tokens.",
+            ),
+        ]
+    )
+    return check_recovery(client, cases)
+
+
+def recovery(client, _):
+    return check_recovery(
+        client,
+        [
+            (name, "Can you be more specific?", f"I meant {name}.")
+            for name in ("memory", "attention", "feedback", "focus")
+        ],
+        require_clarification=True,
+    )
+
+
+def check_recovery(client, cases, require_clarification=False):
+    results = []
+    for name, opening, correction in cases:
+        prompts = [opening, correction, "Could you show me a quick example?"]
+        replies = dialogue(client, prompts)
+        first = replies[0]
+        decision = (first["routing"] or {}).get("decision")
+        ok = (
+            (
+                first["source"] == "clarification"
+                if require_clarification
+                else decision in {"unsupported", "clarification"}
+            )
+            and replies[1]["response"] == FACTS[name][2]
+            and replies[2]["response"] == FACTS[name][3]
+        )
+        results.append(
+            dict(prompts=prompts, replies=[r["response"] for r in replies], passed=ok)
+        )
+    return dict(
+        version=inference.load()[2]["version"],
+        cases=results,
+        passed=sum(r["passed"] for r in results),
+    )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("folders", nargs="+", type=Path)
@@ -220,8 +300,11 @@ if __name__ == "__main__":
     group.add_argument("--natural", action="store_true")
     group.add_argument("--blind", action="store_true")
     group.add_argument("--reserved", action="store_true")
+    group.add_argument("--recovery", action="store_true")
+    group.add_argument("--paraphrases", action="store_true")
+    group.add_argument("--repairs", action="store_true")
     args = p.parse_args()
-    from training import blind_cases, natural_cases, reserved_cases
+    from training import blind_cases, natural_cases, paraphrase_cases, reserved_cases
 
     suite = (
         (natural_cases.DIALOGUES, natural_cases.OUTSIDE)
@@ -232,9 +315,17 @@ if __name__ == "__main__":
         suite = (blind_cases.DIALOGUES, blind_cases.OUTSIDE)
     if args.reserved:
         suite = (reserved_cases.DIALOGUES, reserved_cases.OUTSIDE)
+    if args.paraphrases:
+        suite = (paraphrase_cases.DIALOGUES, paraphrase_cases.OUTSIDE)
+    scorer = repairs if args.repairs else recovery if args.recovery else measure
     reports = []
     for folder in args.folders:
-        report = evaluate(folder, suite=suite, scorer=measure)
-        print(report["version"], report["summary"], flush=True)
+        report = evaluate(folder, suite=suite, scorer=scorer)
+        print(
+            report["passed"]
+            if scorer is not measure
+            else (report["version"], report["summary"]),
+            flush=True,
+        )
         reports.append(report)
     args.out.write_text(json.dumps(reports, indent=2))

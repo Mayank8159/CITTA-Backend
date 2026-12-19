@@ -1,0 +1,222 @@
+[
+  {
+    "version": "cf95f9d4cec267b3",
+    "cases": [
+      {
+        "prompts": [
+          "Which size memory card do I need?",
+          "By memory I meant chat memory.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "I do not have enough information to know that.",
+          "Memory keeps information available for later use.",
+          "For example, a previous message can help explain a follow-up."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I hear feedback on my stereo.",
+          "I was referring to feedback.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "I do not have enough information to know that.",
+          "A rating records feedback for later review.",
+          "A rating does not immediately change my model weights."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Where do I get a building permit?",
+          "What I meant was project planning.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "Could you tell me what you mean?",
+          "Choose one priority and break it into small steps.",
+          "For example, start a project by listing the materials you need."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Can I use a coupon code here?",
+          "No, I was talking about debugging.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "I do not have enough information to know that.",
+          "Start with the error message and a small example of the code.",
+          "Try to isolate the first line where the result differs from what you expect."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "What is a guitar pickup?",
+          "By audio feedback I meant response ratings.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "I do not have enough information to know that.",
+          "A rating records feedback for later review.",
+          "A rating does not immediately change my model weights."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Help me fix my camera lens.",
+          "By camera focus I meant mental focus.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "I do not have enough information to know that.",
+          "I do not have enough information to know that.",
+          "Which topic would you like me to explain further?"
+        ],
+        "passed": false
+      },
+      {
+        "prompts": [
+          "Where do I enter a discount code?",
+          "By discount code I meant programming errors.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "I do not have enough information to know that.",
+          "Start with the error message and a small example of the code.",
+          "Try to isolate the first line where the result differs from what you expect."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "What do subway tickets cost?",
+          "By subway tokens I meant text tokens.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "I do not have enough information to know that.",
+          "I do not have enough information to know that.",
+          "Which topic would you like me to explain further?"
+        ],
+        "passed": false
+      }
+    ],
+    "passed": 6
+  },
+  {
+    "version": "23a6a4fa7f9bb683",
+    "cases": [
+      {
+        "prompts": [
+          "Which size memory card do I need?",
+          "By memory I meant chat memory.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "I do not have enough information to know that.",
+          "Memory keeps information available for later use.",
+          "For example, a previous message can help explain a follow-up."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I hear feedback on my stereo.",
+          "I was referring to feedback.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "I do not have enough information to know that.",
+          "A rating records feedback for later review.",
+          "A rating does not immediately change my model weights."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Where do I get a building permit?",
+          "What I meant was project planning.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "I do not have enough information to know that.",
+          "Choose one priority and break it into small steps.",
+          "For example, start a project by listing the materials you need."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Can I use a coupon code here?",
+          "No, I was talking about debugging.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "I do not have enough information to know that.",
+          "Start with the error message and a small example of the code.",
+          "Try to isolate the first line where the result differs from what you expect."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "What is a guitar pickup?",
+          "By audio feedback I meant response ratings.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "I do not have enough information to know that.",
+          "A rating records feedback for later review.",
+          "A rating does not immediately change my model weights."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Help me fix my camera lens.",
+          "By camera focus I meant mental focus.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "I do not have enough information to know that.",
+          "Try one task for ten minutes with distractions out of reach.",
+          "For example, put your phone away while you read one page."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Where do I enter a discount code?",
+          "By discount code I meant programming errors.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "I do not have enough information to know that.",
+          "Start with the error message and a small example of the code.",
+          "Try to isolate the first line where the result differs from what you expect."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "What do subway tickets cost?",
+          "By subway tokens I meant text tokens.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "I do not have enough information to know that.",
+          "A token is a piece of text processed by a model.",
+          "For example, a long word may split into several tokens."
+        ],
+        "passed": true
+      }
+    ],
+    "passed": 8
+  }
+]

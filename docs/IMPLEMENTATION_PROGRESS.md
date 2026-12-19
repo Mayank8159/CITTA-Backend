@@ -1,3 +1,11 @@
+# Topic recognition and correction
+
+Read the [new wording and correction results](MEANING.md) for the fifth Small classifier. Nano remains live.
+
+# Conversational generalization
+
+The [retrained Small classifier](GENERALIZATION.md) completed 9 of 12 reserved conversations locally, up from 4. Nano remains live.
+
 # Topic drift after staging
 
 Small passed [24 scripted conversations](LONG_CONVERSATIONS.md#topic-drift-after-staging) locally after the topic drift fix. The [readiness review](SMALL_READINESS.md) found 3/12 complete dialogues with new wording and 864 successful local HTTP chats. Nano remains live.

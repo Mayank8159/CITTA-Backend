@@ -6,6 +6,10 @@ from .knowledge import Answer
 from .relevance import previous_topic, words
 
 LABELS = {
+    "algorithm": "algorithms",
+    "loop": "loops",
+    "variable": "variables",
+    "function": "functions",
     "memory": "memory",
     "attention": "attention",
     "learning": "learning",
@@ -20,6 +24,10 @@ LABELS = {
     "feedback": "feedback",
 }
 ALIASES = {label: key for key, label in LABELS.items()} | {
+    "algorithm": "algorithm",
+    "loop": "loop",
+    "function": "function",
+    "variable": "variable",
     "token": "token",
     "tokenization": "token",
     "coding": "code",
@@ -45,6 +53,26 @@ _RECAP = re.compile(
 )
 
 
+_REPAIR_TOPICS = ALIASES | {
+    "chat memory": "memory",
+    "conversation history": "memory",
+    "message privacy": "privacy",
+    "response ratings": "feedback",
+    "rating replies": "feedback",
+    "model training": "learning",
+    "text tokens": "token",
+    "programming errors": "code",
+    "mental focus": "focus",
+    "exam preparation": "study",
+    "emotional state": "affect",
+    "self attention": "attention",
+}
+_REPAIR = re.compile(
+    r"(?:(?:no|actually|sorry) )?"
+    r"(?:by .{1,70}? i (?:mean|meant)|i was referring to|what i meant was|"
+    r"i m referring to|i am referring to|i was talking about|the topic is) "
+    r"(?:the )?(.+?)(?: please)?"
+)
 _CORRECT = re.compile(
     r"(?:(?:no|sorry|actually) )?(?:i meant|i mean|make that) (.+?) (?:not|instead of) (.+)"
 )
@@ -102,6 +130,14 @@ def resolve(router, message, records, step=None):
             dict(intent="clarify", decision="clarification", **metadata),
             Answer(reply, "clarification"),
         )
+
+    if router.get("contextual_routing"):
+        repair = _REPAIR.fullmatch(text)
+        if repair:
+            topic = _REPAIR_TOPICS.get(repair[1])
+            if topic in anchors:
+                return anchors[topic], dict(intent=topic, decision="matched"), None
+            return ask("Which subject do you mean? Please name one topic.")
 
     correction = _CORRECT.fullmatch(text)
     if correction:

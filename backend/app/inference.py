@@ -12,6 +12,7 @@ from tokenizers import Tokenizer
 from .calculator import calculate
 from .followups import detail_request, example_context, followup_prompt
 from .knowledge import Answer, facts, recall, relevance, terms
+from .lessons import lesson_turn
 from .model import MindMomentEngine, actions, keys, presets
 from .references import resolve
 from .relevance import route
@@ -155,11 +156,22 @@ def respond(message, previous, hidden, records, alpha, variant):
     if model.router and not tool:
         # Free-standing questions are normalized. Retain memory and the
         # original follow-up behavior when the current topic is implicit.
-        resolved = resolve(model.router, message, records, previous["step"])
+        lessons = model.router.get("lessons", {})
+        resolved = (
+            lesson_turn(model.router, message, records, previous["step"])
+            if lessons
+            else None
+        )
+        if not resolved:
+            resolved = resolve(model.router, message, records, previous["step"])
         if (
             not resolved
             and model.router.get("natural_followups")
-            and detail_request(message)
+            and detail_request(
+                message,
+                extended=model.router.get("extended_followups", False),
+                contextual=model.router.get("contextual_routing", False),
+            )
         ):
             recent = next(
                 (
@@ -208,6 +220,15 @@ def respond(message, previous, hidden, records, alpha, variant):
                     context = example_context(cue, context, records)
         else:
             question, routing = route(model.router, message, records)
+        if (
+            not tool
+            and routing
+            and routing["intent"] in lessons
+            and routing["intent"] not in meta.get("example_topics", ())
+        ):
+            topic = routing["intent"]
+            tool = Answer(lessons[topic][0], "lesson", subject=topic)
+            routing["lesson_index"] = 0
     # A named switch should not inject an unrelated retrieved answer into the
     # decoder. Start a new topical state while retaining affect and history.
     if meta.get("example_topics") and routing and routing["decision"] == "matched":

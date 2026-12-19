@@ -1,0 +1,548 @@
+[
+  {
+    "version": "bfb8163998d7d7df",
+    "summary": {
+      "opening": 12,
+      "followup": 12,
+      "redirect": 12,
+      "complete": 12,
+      "math": 12,
+      "unsupported": 12,
+      "clarified": 0
+    },
+    "dialogues": [
+      {
+        "phase": "opening",
+        "prompt": "I have a deadline and no idea how to organize my project. Any advice?",
+        "topic": "planning",
+        "response": "Choose one priority and break it into small steps.",
+        "routing": {
+          "intent": "planning",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "followup",
+        "prompt": "Could I see how that works in practice?",
+        "topic": "planning",
+        "response": "For example, start a project by listing the materials you need.",
+        "routing": {
+          "intent": "followup",
+          "decision": "context"
+        },
+        "correct": true
+      },
+      {
+        "phase": "redirect",
+        "prompt": "On a different subject, how does attention work in neural nets?",
+        "topic": "attention",
+        "response": "Attention gives more weight to relevant parts of a message.",
+        "routing": {
+          "intent": "attention",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "How does the attention layer know which parts of a text matter?",
+        "topic": "attention",
+        "response": "Attention gives more weight to relevant parts of a message.",
+        "routing": {
+          "intent": "attention",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "followup",
+        "prompt": "Break it down for me please.",
+        "topic": "attention",
+        "response": "For example, a pronoun can draw attention to an earlier noun.",
+        "routing": {
+          "intent": "followup",
+          "decision": "context"
+        },
+        "correct": true
+      },
+      {
+        "phase": "redirect",
+        "prompt": "What happens when I mark your reply as unhelpful?",
+        "topic": "feedback",
+        "response": "A rating records feedback for later review.",
+        "routing": {
+          "intent": "feedback",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Why are there voting buttons next to chat responses?",
+        "topic": "feedback",
+        "response": "A rating records feedback for later review.",
+        "routing": {
+          "intent": "feedback",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "followup",
+        "prompt": "Can you give a quick illustration?",
+        "topic": "feedback",
+        "response": "A rating does not immediately change my model weights.",
+        "routing": {
+          "intent": "followup",
+          "decision": "context"
+        },
+        "correct": true
+      },
+      {
+        "phase": "redirect",
+        "prompt": "What should my revision sessions before an exam look like?",
+        "topic": "study",
+        "response": "Pick one topic and test yourself without looking at your notes.",
+        "routing": {
+          "intent": "study",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "I forget my lecture notes by exam time. How should I study?",
+        "topic": "study",
+        "response": "Pick one topic and test yourself without looking at your notes.",
+        "routing": {
+          "intent": "study",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "followup",
+        "prompt": "Show me a realistic example.",
+        "topic": "study",
+        "response": "Try writing three questions and answering them from memory.",
+        "routing": {
+          "intent": "followup",
+          "decision": "context"
+        },
+        "correct": true
+      },
+      {
+        "phase": "redirect",
+        "prompt": "Where should I begin hunting for a bug in my program?",
+        "topic": "code",
+        "response": "Start with the error message and a small example of the code.",
+        "routing": {
+          "intent": "code",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "What steps can help isolate a programming error?",
+        "topic": "code",
+        "response": "Start with the error message and a small example of the code.",
+        "routing": {
+          "intent": "code",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "followup",
+        "prompt": "Could you show that with a simple example?",
+        "topic": "code",
+        "response": "Try to isolate the first line where the result differs from what you expect.",
+        "routing": {
+          "intent": "followup",
+          "decision": "context"
+        },
+        "correct": true
+      },
+      {
+        "phase": "redirect",
+        "prompt": "How does an AI break my input into tokens?",
+        "topic": "token",
+        "response": "A token is a piece of text processed by a model.",
+        "routing": {
+          "intent": "token",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Are tokens always whole words in a language model?",
+        "topic": "token",
+        "response": "A token is a piece of text processed by a model.",
+        "routing": {
+          "intent": "token",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "followup",
+        "prompt": "Can you demonstrate that?",
+        "topic": "token",
+        "response": "For example, a long word may split into several tokens.",
+        "routing": {
+          "intent": "followup",
+          "decision": "context"
+        },
+        "correct": true
+      },
+      {
+        "phase": "redirect",
+        "prompt": "How does a conversational AI keep track of the previous question?",
+        "topic": "memory",
+        "response": "Memory keeps information available for later use.",
+        "routing": {
+          "intent": "memory",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "What does chat memory let an assistant do?",
+        "topic": "memory",
+        "response": "Memory keeps information available for later use.",
+        "routing": {
+          "intent": "memory",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "followup",
+        "prompt": "Can we go a bit deeper on that?",
+        "topic": "memory",
+        "response": "For example, a previous message can help explain a follow-up.",
+        "routing": {
+          "intent": "followup",
+          "decision": "context"
+        },
+        "correct": true
+      },
+      {
+        "phase": "redirect",
+        "prompt": "How can I avoid distractions at my desk?",
+        "topic": "focus",
+        "response": "Try one task for ten minutes with distractions out of reach.",
+        "routing": {
+          "intent": "focus",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "How do I concentrate on a single assignment for longer?",
+        "topic": "focus",
+        "response": "Try one task for ten minutes with distractions out of reach.",
+        "routing": {
+          "intent": "focus",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "followup",
+        "prompt": "Could you give one everyday example?",
+        "topic": "focus",
+        "response": "For example, put your phone away while you read one page.",
+        "routing": {
+          "intent": "followup",
+          "decision": "context"
+        },
+        "correct": true
+      },
+      {
+        "phase": "redirect",
+        "prompt": "What does a change in your mood signal mean?",
+        "topic": "affect",
+        "response": "Affect is a changing pattern of emotional signals.",
+        "routing": {
+          "intent": "affect",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "What is simulated emotion for in this model?",
+        "topic": "affect",
+        "response": "Affect is a changing pattern of emotional signals.",
+        "routing": {
+          "intent": "affect",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "followup",
+        "prompt": "Help me picture that.",
+        "topic": "affect",
+        "response": "For example, a calmness score can rise after reassurance.",
+        "routing": {
+          "intent": "followup",
+          "decision": "context"
+        },
+        "correct": true
+      },
+      {
+        "phase": "redirect",
+        "prompt": "Are messages from my session stored anywhere?",
+        "topic": "privacy",
+        "response": "This service stores chat history. Avoid sharing private details.",
+        "routing": {
+          "intent": "privacy",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Can anyone else see the questions I send here?",
+        "topic": "privacy",
+        "response": "This service stores chat history. Avoid sharing private details.",
+        "routing": {
+          "intent": "privacy",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "followup",
+        "prompt": "Could you illustrate your answer please?",
+        "topic": "privacy",
+        "response": "Deleting a session removes its turns and associated ratings.",
+        "routing": {
+          "intent": "followup",
+          "decision": "context"
+        },
+        "correct": true
+      },
+      {
+        "phase": "redirect",
+        "prompt": "How do neural networks learn from wrong guesses?",
+        "topic": "learning",
+        "response": "Learning adjusts a model using examples and feedback.",
+        "routing": {
+          "intent": "learning",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "What actually changes inside a model as it trains?",
+        "topic": "learning",
+        "response": "Learning adjusts a model using examples and feedback.",
+        "routing": {
+          "intent": "learning",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "followup",
+        "prompt": "Could you make this more concrete for me?",
+        "topic": "learning",
+        "response": "For example, a prediction error can guide a weight update.",
+        "routing": {
+          "intent": "followup",
+          "decision": "context"
+        },
+        "correct": true
+      },
+      {
+        "phase": "redirect",
+        "prompt": "What does impermanence say about change?",
+        "topic": "impermanence",
+        "response": "Impermanence means that things change over time.",
+        "routing": {
+          "intent": "impermanence",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "opening",
+        "prompt": "Can you put the concept of impermanence in plain English?",
+        "topic": "impermanence",
+        "response": "Impermanence means that things change over time.",
+        "routing": {
+          "intent": "impermanence",
+          "decision": "matched"
+        },
+        "correct": true
+      },
+      {
+        "phase": "followup",
+        "prompt": "What is one specific example of this?",
+        "topic": "impermanence",
+        "response": "For example, a sound arises and gradually fades away.",
+        "routing": {
+          "intent": "followup",
+          "decision": "context"
+        },
+        "correct": true
+      },
+      {
+        "phase": "redirect",
+        "prompt": "How do I choose my first task for a new project?",
+        "topic": "planning",
+        "response": "Choose one priority and break it into small steps.",
+        "routing": {
+          "intent": "planning",
+          "decision": "matched"
+        },
+        "correct": true
+      }
+    ],
+    "arithmetic": [
+      {
+        "prompt": "start with 8.5 then subtract 1.5 then multiply by 4",
+        "expected": "28",
+        "response": "17/2 - (3/2) = 7\n7 * 4 = 28\nCalculator \u00b7 28",
+        "correct": true
+      },
+      {
+        "prompt": "divide the result by 3",
+        "expected": "28/3",
+        "response": "28 / 3 = 28/3\nCalculator \u00b7 28/3",
+        "correct": true
+      },
+      {
+        "prompt": "add 2 to it",
+        "expected": "34/3",
+        "response": "28/3 + 2 = 34/3\nCalculator \u00b7 34/3",
+        "correct": true
+      },
+      {
+        "prompt": "(18 - 6) / (2 + 1)",
+        "expected": "4",
+        "response": "Calculator \u00b7 4",
+        "correct": true
+      },
+      {
+        "prompt": "subtract 9 from it",
+        "expected": "-5",
+        "response": "4 - 9 = -5\nCalculator \u00b7 -5",
+        "correct": true
+      },
+      {
+        "prompt": "multiply the result by -2",
+        "expected": "10",
+        "response": "-5 * (-2) = 10\nCalculator \u00b7 10",
+        "correct": true
+      },
+      {
+        "prompt": "start with 6, divide by 8, then add 0.25",
+        "expected": "1",
+        "response": "6 / 8 = 3/4\n3/4 + (1/4) = 1\nCalculator \u00b7 1",
+        "correct": true
+      },
+      {
+        "prompt": "divide it by zero",
+        "expected": "Division by zero is undefined.",
+        "response": "Calculator \u00b7 Division by zero is undefined.",
+        "correct": true
+      },
+      {
+        "prompt": "add one to that",
+        "expected": "Please give me a starting number.",
+        "response": "Calculator \u00b7 Please give me a starting number.",
+        "correct": true
+      },
+      {
+        "prompt": "start with -7 then subtract -3 then multiply by -4",
+        "expected": "16",
+        "response": "-7 - (-3) = -4\n-4 * (-4) = 16\nCalculator \u00b7 16",
+        "correct": true
+      },
+      {
+        "prompt": "divide that by 0.5",
+        "expected": "32",
+        "response": "16 / (1/2) = 32\nCalculator \u00b7 32",
+        "correct": true
+      },
+      {
+        "prompt": "subtract twenty from the result",
+        "expected": "12",
+        "response": "32 - 20 = 12\nCalculator \u00b7 12",
+        "correct": true
+      }
+    ],
+    "unrelated": [
+      {
+        "prompt": "Why is there feedback when I turn on my hearing aid?",
+        "decision": "unsupported",
+        "response": "I do not have enough information to know that."
+      },
+      {
+        "prompt": "Can you explain the dress code at a gala?",
+        "decision": "unsupported",
+        "response": "I do not have enough information to know that."
+      },
+      {
+        "prompt": "What is the fare for a train to Brighton?",
+        "decision": "unsupported",
+        "response": "I do not have enough information to know that."
+      },
+      {
+        "prompt": "How do I move photos onto a memory stick?",
+        "decision": "unsupported",
+        "response": "I do not have enough information to know that."
+      },
+      {
+        "prompt": "Why does the telescope go out of focus?",
+        "decision": "unsupported",
+        "response": "I do not have enough information to know that."
+      },
+      {
+        "prompt": "Do I need planning permission for a shed?",
+        "decision": "unsupported",
+        "response": "I do not have enough information to know that."
+      },
+      {
+        "prompt": "How do I earn tokens in a board game?",
+        "decision": "unsupported",
+        "response": "I do not have enough information to know that."
+      },
+      {
+        "prompt": "Will frost affect my tomato seedlings?",
+        "decision": "unsupported",
+        "response": "I do not have enough information to know that."
+      },
+      {
+        "prompt": "Can you recommend a study desk under two hundred dollars?",
+        "decision": "unsupported",
+        "response": "I do not have enough information to know that."
+      },
+      {
+        "prompt": "Where can I buy a privacy screen for a balcony?",
+        "decision": "unsupported",
+        "response": "I do not have enough information to know that."
+      },
+      {
+        "prompt": "How do I remove wax from carpet?",
+        "decision": "unsupported",
+        "response": "I do not have enough information to know that."
+      },
+      {
+        "prompt": "Is the museum open this Sunday?",
+        "decision": "unsupported",
+        "response": "I do not have enough information to know that."
+      }
+    ]
+  }
+]

@@ -32,12 +32,56 @@ _DETAIL_CUES = frozenset(
 )
 
 
-def detail_request(message):
+_EXTRA_WORDS = frozenset(
+    "less abstract terms sketch show put be specific clearer simpler realistic quick brief "
+    "demonstrate describe scenario situation case sample expand deeper into plain language "
+    "demonstration imagine picture rephrase differently easy way happens actually again".split()
+)
+_EXTENDED_WORDS = _DETAIL_WORDS | _EXTRA_WORDS
+_EXTRA_CUES = frozenset(
+    "demonstrate demonstration scenario sketch rephrase deeper picture".split()
+)
+
+
+# Presentation modifiers alone must never activate a follow-up.
+_STYLE_WORDS = frozenset(
+    "short long concise detailed beginner basic easy clear good better typical relatable "
+    "realistic useful actual worked working step steps by small tiny possible different "
+    "familiar common concrete accessible everyday action simplest easily understand "
+    "imagine spell run talk guide through plain english using less jargon technical "
+    "might be example sample instance situation please just again so still not sure "
+    "following exactly say meant explain saying".split()
+)
+_CONTEXT_WORDS = _EXTENDED_WORDS | _STYLE_WORDS
+
+
+def detail_request(message, *, extended=False, contextual=False):
     from .relevance import words
 
     tokens = words(message)
-    if not tokens or len(tokens) > 18 or not _DETAIL_WORDS.issuperset(tokens):
+    extended = extended or contextual
+    allowed = (
+        _CONTEXT_WORDS if contextual else _EXTENDED_WORDS if extended else _DETAIL_WORDS
+    )
+    if not tokens or len(tokens) > 18 or not allowed.issuperset(tokens):
         return False
+    if contextual and (
+        "instance" in tokens
+        or {"case", "describe"} <= set(tokens)
+        or {"say", "more"} <= set(tokens)
+        or {"spell", "out"} <= set(tokens)
+        or {"plain", "english"} <= set(tokens)
+        or {"step", "by"} <= set(tokens)
+    ):
+        return True
+    if extended and (
+        _EXTRA_CUES.intersection(tokens)
+        or {"less", "abstract"} <= set(tokens)
+        or {"more", "specific"} <= set(tokens)
+        or {"show", "works"} <= set(tokens)
+        or {"simpler", "terms"} <= set(tokens)
+    ):
+        return True
     if _DETAIL_CUES.intersection(tokens):
         return True
     # Separable verbs also allow a pronoun between verb and particle.

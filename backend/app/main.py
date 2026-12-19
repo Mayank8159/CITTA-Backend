@@ -260,6 +260,8 @@ def chat(b: Chat, d: DB, request: Request):
             calculation=stored_result(reply),
             step=reply["transition_id"],
             choices=routing.get("choices"),
+            lesson_index=routing.get("lesson_index"),
+            pending_example=routing.get("pending_example", False),
             offered_topic=routing.get("intent") if reply["source"] == "recap" else None,
             intent=routing.get("intent")
             if routing.get("decision") in ("matched", "context")

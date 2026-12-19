@@ -105,6 +105,13 @@ def route(router, text, records=()):
     )
     if set(words(subject)) - FILLER:
         text = subject
+    # Disambiguate the verb from the model's affect topic only for reply ratings.
+    if (
+        router.get("contextual_routing")
+        and re.search(r"\b(?:votes?|ratings?|feedback|upvotes?|downvotes?)\b", text)
+        and re.search(r"\b(?:answer|reply|response|model|chatbot)s?\b", text)
+    ):
+        text = re.sub(r"\baffect(?:s|ed)?\b", "influence", text)
     vocab = router["vocab"]
     indices = sorted({vocab[f] for f in features(text) if f in vocab})
     tokens = set(words(text))

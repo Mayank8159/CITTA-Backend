@@ -1,0 +1,33 @@
+[
+  {
+    "version": "23a6a4fa7f9bb683",
+    "phases": {
+      "open": {
+        "total": 12,
+        "passed": 12
+      },
+      "detail": {
+        "total": 36,
+        "passed": 36
+      },
+      "switch": {
+        "total": 24,
+        "passed": 24
+      },
+      "correct": {
+        "total": 12,
+        "passed": 12
+      },
+      "math": {
+        "total": 24,
+        "passed": 24
+      },
+      "recall": {
+        "total": 36,
+        "passed": 36
+      }
+    },
+    "complete": 12,
+    "failures": []
+  }
+]

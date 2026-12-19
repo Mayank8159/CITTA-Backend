@@ -1,0 +1,60 @@
+[
+  {
+    "version": "23a6a4fa7f9bb683",
+    "cases": [
+      {
+        "prompts": [
+          "Can you be more specific?",
+          "I meant memory.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "Which topic would you like me to explain further?",
+          "Memory keeps information available for later use.",
+          "For example, a previous message can help explain a follow-up."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Can you be more specific?",
+          "I meant attention.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "Which topic would you like me to explain further?",
+          "Attention gives more weight to relevant parts of a message.",
+          "For example, a pronoun can draw attention to an earlier noun."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Can you be more specific?",
+          "I meant feedback.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "Which topic would you like me to explain further?",
+          "A rating records feedback for later review.",
+          "A rating does not immediately change my model weights."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Can you be more specific?",
+          "I meant focus.",
+          "Could you show me a quick example?"
+        ],
+        "replies": [
+          "Which topic would you like me to explain further?",
+          "Try one task for ten minutes with distractions out of reach.",
+          "For example, put your phone away while you read one page."
+        ],
+        "passed": true
+      }
+    ],
+    "passed": 4
+  }
+]

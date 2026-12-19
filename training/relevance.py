@@ -12,7 +12,10 @@ from sklearn.linear_model import LogisticRegression
 
 from backend.app.inference import digest
 from backend.app.relevance import features
+from training.breadth_data import LESSONS, breadth_examples, teaching_material
 from training.cli import save
+from training.general_data import general_examples
+from training.meaning_data import meaning_examples
 from training.natural_data import natural_examples
 from training.relevance_data import FACTS, examples, expanded_examples
 
@@ -36,7 +39,20 @@ def fit(rows):
     )
 
 
-def export(base, out, expanded=False, natural=False):
+def export(
+    base,
+    out,
+    expanded=False,
+    natural=False,
+    general=False,
+    meaning=False,
+    breadth=False,
+):
+    if sum((expanded, natural, general, meaning, breadth)) > 1:
+        raise ValueError("Choose one classifier version")
+    meaning = meaning or breadth
+    general = general or meaning
+    natural = natural or general
     checksum = digest(base / "model.pt")
     if checksum != (base / "sha256").read_text().strip():
         raise ValueError("Parent checksum mismatch")
@@ -49,18 +65,28 @@ def export(base, out, expanded=False, natural=False):
         raise ValueError(
             "Expected a focused dialogue checkpoint and matching tokenizer"
         )
-    if natural and expanded:
-        raise ValueError("Choose one classifier version")
-    rows = (
-        natural_examples()
-        if natural
-        else expanded_examples()
-        if expanded
-        else examples()
-    )
+    if breadth:
+        version, source, rows = 6, "breadth_data", breadth_examples()
+    elif meaning:
+        version, source, rows = 5, "meaning_data", meaning_examples()
+    elif general:
+        version, source, rows = 4, "general_data", general_examples()
+    elif natural:
+        version, source, rows = 3, "natural_data", natural_examples()
+    elif expanded:
+        version, source, rows = 2, "relevance_data", expanded_examples()
+    else:
+        version, source, rows = 1, "relevance_data", examples()
     router = fit(rows)
     if natural:
         router["natural_followups"] = True
+    if general:
+        router["extended_followups"] = True
+    if meaning:
+        router["contextual_routing"] = True
+    if breadth:
+        router["lessons"] = teaching_material()
+        router["anchors"].update({name: f"explain {name}" for name in LESSONS})
     data = json.dumps(rows, ensure_ascii=False).encode()
     metadata = dict(
         parent=checksum,
@@ -72,12 +98,8 @@ def export(base, out, expanded=False, natural=False):
     state.update(router=router, relevance=metadata)
     manifest = json.loads((base / "manifest.json").read_text())
     manifest["relevance"] = dict(
-        name="citta-intents-v3"
-        if natural
-        else "citta-intents-v2"
-        if expanded
-        else "citta-intents-v1",
-        source="training/natural_data.py" if natural else "training/relevance_data.py",
+        name=f"citta-intents-v{version}",
+        source=f"training/{source}.py",
         synthetic=True,
         **metadata,
     )
@@ -97,4 +119,7 @@ if __name__ == "__main__":
     version = p.add_mutually_exclusive_group()
     version.add_argument("--expanded", action="store_true")
     version.add_argument("--natural", action="store_true")
+    version.add_argument("--general", action="store_true")
+    version.add_argument("--meaning", action="store_true")
+    version.add_argument("--breadth", action="store_true")
     export(**vars(p.parse_args()))
