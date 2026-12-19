@@ -1,6 +1,6 @@
 # Long conversations and deployment readiness
 
-**Decision: retain Nano on the live endpoint.** Small `3a4c07f31a835d9d` passed the local packaging and handler checks. It still produced off-topic replies in four of twelve scripted conversations. Small has not been exercised against managed Lambda or DynamoDB.
+**Decision: retain Nano on the live endpoint.** Small `3a4c07f31a835d9d` passed the local packaging and handler checks. It still produced off-topic replies in four of twelve scripted conversations. The [subsequent private staging run](SMALL_STAGING.md) verified managed Lambda and DynamoDB.
 
 ## Dialogue behavior
 
@@ -26,7 +26,7 @@ The Sydney project reported an active Free plan and CloudFormation CREATE_COMPLE
 
 A separate [Small container probe](results/long-container.json) ran the Lambda handler locally with API Gateway v2 events, a read-only filesystem, no network, a writable temporary directory, one inference thread and a 1,024 MiB memory limit. It used SQLite. Startup through readiness took 4.699 seconds and peak process RSS was about 284 MiB. The probe checked authentication, model identity, cross-session isolation, recall past the 24-turn display window, automatic memory eviction and manual clearing. These local measurements exclude managed Lambda initialization, API Gateway and network storage latency.
 
-The [image checker](../infrastructure/check_image.py) creates a temporary build context containing only serving code, dependencies and the selected four inference files. It does not replace runs/active, publish an image or modify the stack. The regular deployment still targets runs/active. Before promotion, verify a staged candidate with DynamoDB conditional writes, managed cold starts and a rollback check under the approved plan.
+The [image checker](../infrastructure/check_image.py) creates a temporary build context containing only serving code, dependencies and the selected four inference files. It does not replace runs/active, publish an image or modify the stack. The regular deployment still targets runs/active. The subsequent staging run checked DynamoDB conditional writes, managed cold starts and alias rollback.
 
 ## Reproduce locally
 

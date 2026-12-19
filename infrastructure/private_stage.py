@@ -257,13 +257,21 @@ def cleanup(s, repo):
         listed = client.list_stack_resources(StackName=state["stack"])[
             "StackResourceSummaries"
         ]
-        require(
-            all(
-                row["ResourceStatus"] in {"DELETE_COMPLETE", "CREATE_FAILED"}
-                for row in listed
-            ),
-            "Review stack remnants",
-        )
+        for row in listed:
+            if row["ResourceStatus"] in {"DELETE_COMPLETE", "CREATE_FAILED"}:
+                continue
+            # SAM may retain the version during stack deletion. Verify its
+            # qualified ARN directly before releasing the registry image.
+            if (
+                row["ResourceType"] == "AWS::Lambda::Version"
+                and row["ResourceStatus"] == "DELETE_SKIPPED"
+            ):
+                functions = s.client("lambda")
+                try:
+                    functions.get_function(FunctionName=row["PhysicalResourceId"])
+                except functions.exceptions.ResourceNotFoundException:
+                    continue
+            raise RuntimeError("Review staging resource " + row["LogicalResourceId"])
         print("Removed temporary stack and verified resources", flush=True)
     else:
         # Do not delete a registry while an unrecorded stack could be using it.

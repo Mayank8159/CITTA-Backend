@@ -1,3 +1,7 @@
+# Small private staging
+
+Read the [managed test results, cleanup and promotion decision](SMALL_STAGING.md).
+
 # Longer conversations and deployment checks
 
 See [the Small candidate report](LONG_CONVERSATIONS.md).
