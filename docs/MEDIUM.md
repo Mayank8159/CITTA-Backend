@@ -1,3 +1,41 @@
+# Medium v12 everyday conversations and short answers
+
+The [everyday lessons](../training/indic_daily.py) cover planning a day, concentrating, finding something to do, apologizing, shopping and packing. Each has an opening and a follow-up in English, Hindi and Hinglish. For example, try `Help me pack`, then `in Hindi`, then `और बताओ` in one local session.
+
+## How grading works
+
+Open a Hindi or Hinglish practice lesson and ask for a quiz. Try the following turns in the same session.
+
+| Message | Expected behavior |
+| --- | --- |
+| नालंदा | Introduce Nalanda |
+| quiz me | Ask which present-day state it was in |
+| Delhi | Invite another attempt |
+| Bihar or Delhi | Ask for a shorter answer without grading it |
+| Bihar | Confirm the answer and explain it in Hindi |
+
+The [grading rules](../backend/app/indic_answers.py) compare a normalized short answer with accepted variants and known incorrect choices for the active question. Either script is accepted. A recognized wrong answer keeps the question open. Unrecognized short answers may trigger a clarification or switch to a recognized topic. Users can request `show answer`. The grader cannot assess essays or all valid paraphrases. A response in a new session or after changing topics cannot earn credit for the previous question.
+
+## Training and evaluation
+
+The local export `63cef047599d8520` has 30 topics and 274 example prompts. The auxiliary GRU has 379,371 parameters and reproduced 196 replies after 25 epochs. The new lessons account for 36 replies. Selected phrase substitutions handle synonym and wording variants. The grading decisions and feedback prefixes are rules, while the decoder generates the lesson replies and worked answers.
+
+The [first run](results/v12-first.json) matched 8 of 12 everyday development prompts exactly. One other response was a relevant alternative from the earlier English model. After routing changes, the [final API run](results/v12-dialogues.json) matched all 12 development prompts and 9 of 12 separate prompts. The three clarifications were “I want to apologize to my friend”, “मेरा ध्यान बार बार भटकता है” and “Dost ko sorry kaise bolu?”.
+
+All 18 everyday lesson pairs, 24 short-answer checks and six retry sequences passed. The retry sequences use the Nalanda question. The small sample measures these examples only. See the [English regression results](results/v12-regression.json) and [India lesson checks](results/v12-india.json) for the earlier suites.
+
+## Reproduce v12
+
+Start with the v8 base checkpoint and the v4 comparison checkpoint. Use fresh output directories in the project environment.
+
+```powershell
+python -m training.indic_train --everyday --out runs/v12-core
+python -m training.indic_export --base runs/medium-v8-final --core runs/v12-core --everyday --out runs/medium-v12-final
+python -m training.indic_v12_eval runs/medium-v12-final --out docs/results/v12-dialogues.json
+python -m training.india_eval runs/medium-v12-final --out docs/results/v12-india.json
+python -m training.medium_generation_eval runs/medium-v12-final --parent runs/medium-v4 --out docs/results/v12-regression.json
+```
+
 # Medium v11 recall practice
 
 The local candidate adds a question and a worked answer after the first two replies. Try `अशोक`, `और बताओ`, `सवाल पूछो`, `in Hinglish`, then `show answer` in one session. You can also request a question directly with `quiz me` after opening a supported Hindi or Hinglish lesson. Use the answer to check your own recall. The model does not grade free-text answers.

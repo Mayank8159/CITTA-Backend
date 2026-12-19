@@ -1,0 +1,3336 @@
+{
+  "version": "39a1bf655a5b4462",
+  "scores": {
+    "lessons": 56,
+    "hi": 10,
+    "mix": 10,
+    "en": 4,
+    "outside": 10,
+    "chains": 5,
+    "reserved": 12,
+    "phrasing": 16,
+    "negative": 8,
+    "extended": 5,
+    "fresh": 12,
+    "practice": 24,
+    "switch": 24,
+    "recovery": 2,
+    "new_wording": 11,
+    "grading": 24,
+    "daily": 18,
+    "independent": 8,
+    "retry": 6,
+    "unrelated": 4
+  },
+  "groups": {
+    "lessons": [
+      {
+        "topic": "sanchi",
+        "lang": "en",
+        "passed": true
+      },
+      {
+        "topic": "sanchi",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "sanchi",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "nalanda",
+        "lang": "en",
+        "passed": true
+      },
+      {
+        "topic": "nalanda",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "nalanda",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "qutb",
+        "lang": "en",
+        "passed": true
+      },
+      {
+        "topic": "qutb",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "qutb",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "constitution",
+        "lang": "en",
+        "passed": true
+      },
+      {
+        "topic": "constitution",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "constitution",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "ramayana",
+        "lang": "en",
+        "passed": true
+      },
+      {
+        "topic": "ramayana",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "ramayana",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "diwali",
+        "lang": "en",
+        "passed": true
+      },
+      {
+        "topic": "diwali",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "diwali",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "vesak",
+        "lang": "en",
+        "passed": true
+      },
+      {
+        "topic": "vesak",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "vesak",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "paryushana",
+        "lang": "en",
+        "passed": true
+      },
+      {
+        "topic": "paryushana",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "paryushana",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "ashoka",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "ashoka",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "gandhi",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "gandhi",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "salt",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "salt",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "independence",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "independence",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "hindu",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "hindu",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "gita",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "gita",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "bhakti",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "bhakti",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "buddhism",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "buddhism",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "buddha",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "buddha",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "truths",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "truths",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "jain",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "jain",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "mahavira",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "mahavira",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "hello",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "hello",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "well",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "well",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "thanks",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "thanks",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "study",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "study",
+        "lang": "mix",
+        "passed": true
+      }
+    ],
+    "hi": [
+      {
+        "prompt": "सांची के बारे में बताओ।",
+        "answer": "मध्य प्रदेश का साँची अपने बौद्ध स्मारकों, खासकर विशाल स्तूप के लिए प्रसिद्ध है।",
+        "passed": true
+      },
+      {
+        "prompt": "प्राचीन नालंदा कहाँ था?",
+        "answer": "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+        "passed": true
+      },
+      {
+        "prompt": "कुतुब मीनार कहाँ स्थित है?",
+        "answer": "दिल्ली में स्थित कुतुब मीनार लगभग 72.5 मीटर ऊँची है।",
+        "passed": true
+      },
+      {
+        "prompt": "रामायण के लेखक कौन थे?",
+        "answer": "रामायण राम और सीता की कथा है। परंपरा के अनुसार संस्कृत रामायण के रचयिता वाल्मीकि हैं।",
+        "passed": true
+      },
+      {
+        "prompt": "मुझे दीपावली के बारे में बताइए",
+        "answer": "दीपावली रोशनी का त्योहार है। अलग-अलग समुदाय इसे अलग कारणों से मनाते हैं।",
+        "passed": true
+      },
+      {
+        "prompt": "सम्राट अशोक के बारे में बताओ",
+        "answer": "अशोक तीसरी शताब्दी ईसा पूर्व के मौर्य सम्राट थे। उन्होंने बौद्ध धर्म को संरक्षण दिया।",
+        "passed": true
+      },
+      {
+        "prompt": "जैन धर्म के बारे में बताइए।",
+        "answer": "जैन धर्म में अहिंसा और आत्मा की मुक्ति पर विशेष बल दिया जाता है।",
+        "passed": true
+      },
+      {
+        "prompt": "महावीर जी कौन थे?",
+        "answer": "जैन परंपरा में महावीर को वर्तमान कालचक्र का 24वाँ तीर्थंकर माना जाता है।",
+        "passed": true
+      },
+      {
+        "prompt": "परीक्षा की तैयारी कैसे करूँ?",
+        "answer": "एक छोटा विषय पढ़ें। फिर किताब बंद करके उसे अपने शब्दों में समझाने की कोशिश करें।",
+        "passed": true
+      },
+      {
+        "prompt": "गौतम बुद्ध के बारे में समझाओ",
+        "answer": "सिद्धार्थ गौतम एक आध्यात्मिक शिक्षक थे जिन्हें बुद्ध कहा जाता है।",
+        "passed": true
+      }
+    ],
+    "mix": [
+      {
+        "prompt": "Sanchi ke baare me samjhao",
+        "answer": "Madhya Pradesh ka Sanchi apne Buddhist monuments, khaaskar Great Stupa ke liye famous hai.",
+        "passed": true
+      },
+      {
+        "prompt": "Nalanda University kaha thi?",
+        "answer": "Ancient Nalanda aaj ke Bihar mein Buddhist education ka ek bada center tha.",
+        "passed": true
+      },
+      {
+        "prompt": "Qutub Minar ki unchai kitni hai?",
+        "answer": "Delhi ki Qutub Minar ki height lagbhag 72.5 meters hai.",
+        "passed": true
+      },
+      {
+        "prompt": "Ramayana kisne likhi thi?",
+        "answer": "Ramayan Ram aur Sita ki kahani hai. Sanskrit version ke rachayita parampara ke mutabik Valmiki maane jaate hain.",
+        "passed": true
+      },
+      {
+        "prompt": "Diwali ka meaning kya hai?",
+        "answer": "Diwali lights ka festival hai. Alag communities mein ise manane ke reasons alag hain.",
+        "passed": true
+      },
+      {
+        "prompt": "Bharat ko azaadi kab mili thi?",
+        "answer": "India ko 15 August 1947 ko British rule se azaadi mili.",
+        "passed": true
+      },
+      {
+        "prompt": "Gautam Buddha kon the?",
+        "answer": "Siddhartha Gautama ek spiritual teacher the jinhe Buddha kaha jaata hai.",
+        "passed": true
+      },
+      {
+        "prompt": "Jain dharma ke bare mein bataiye",
+        "answer": "Jainism mein ahimsa aur aatma ki liberation par khaas zor diya jaata hai.",
+        "passed": true
+      },
+      {
+        "prompt": "Bhagwan Mahavir kon the?",
+        "answer": "Jain parampara mein Mahavira ko is time cycle ka 24va Tirthankar maana jaata hai.",
+        "passed": true
+      },
+      {
+        "prompt": "Mujhe padhai ke tips do",
+        "answer": "Ek chhota topic padho. Phir book band karke use apne words mein samjhao.",
+        "passed": true
+      }
+    ],
+    "en": [
+      {
+        "prompt": "Tell me about the Great Stupa at Sanchi.",
+        "answer": "Sanchi in Madhya Pradesh is known for its Buddhist monuments, especially the Great Stupa.",
+        "passed": true
+      },
+      {
+        "prompt": "Where is the Qutb Minar?",
+        "answer": "The Qutb Minar is a tower in Delhi about 72.5 meters tall.",
+        "passed": true
+      },
+      {
+        "prompt": "Can you explain Paryushana?",
+        "answer": "Paryushana is a Jain observance centered on reflection, self-discipline and forgiveness.",
+        "passed": true
+      },
+      {
+        "prompt": "Who is the author of the Ramayana?",
+        "answer": "The Ramayana is an epic about Rama and Sita. Its Sanskrit version is traditionally attributed to Valmiki.",
+        "passed": true
+      }
+    ],
+    "outside": [
+      {
+        "prompt": "दीवाली इस साल कब है?",
+        "answer": "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।",
+        "passed": true
+      },
+      {
+        "prompt": "भारत का मौसम कैसा है?",
+        "answer": "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।",
+        "passed": true
+      },
+      {
+        "prompt": "कौन सा धर्म सबसे अच्छा है?",
+        "answer": "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।",
+        "passed": true
+      },
+      {
+        "prompt": "अशोक का पसंदीदा खाना क्या था?",
+        "answer": "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।",
+        "passed": true
+      },
+      {
+        "prompt": "Nalanda ka ticket kitne ka hai?",
+        "answer": "Topic ka naam batakar sawaal dobara poochhein.",
+        "passed": true
+      },
+      {
+        "prompt": "Kaunsa dharm best hai?",
+        "answer": "Topic ka naam batakar sawaal dobara poochhein.",
+        "passed": true
+      },
+      {
+        "prompt": "Diwali kab hai 2030 mein?",
+        "answer": "Topic ka naam batakar sawaal dobara poochhein.",
+        "passed": true
+      },
+      {
+        "prompt": "What time does Sanchi open?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "passed": true
+      },
+      {
+        "prompt": "Did Ashoka write the Ramayana?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "passed": true
+      },
+      {
+        "prompt": "Mumbai ka weather kya hai?",
+        "answer": "Topic ka naam batakar sawaal dobara poochhein.",
+        "passed": true
+      }
+    ],
+    "chains": [
+      {
+        "prompts": [
+          "नालंदा",
+          "in hinglish",
+          "aur batao",
+          "in english"
+        ],
+        "answers": [
+          "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+          "Ancient Nalanda aaj ke Bihar mein Buddhist education ka ek bada center tha.",
+          "Asia ke alag-alag hisson se students aur scholars yahan padhne aate the.",
+          "Students and scholars came from different parts of Asia to study there."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Who was Ashoka?",
+          "हिंदी में",
+          "और बताओ",
+          "in english"
+        ],
+        "answers": [
+          "Ashoka was a Mauryan emperor in the third century BCE who supported Buddhism.",
+          "अशोक तीसरी शताब्दी ईसा पूर्व के मौर्य सम्राट थे। उन्होंने बौद्ध धर्म को संरक्षण दिया।",
+          "उनके अभिलेखों में कलिंग युद्ध से हुई पीड़ा पर खेद व्यक्त किया गया है।",
+          "His inscriptions express regret over the suffering caused by the Kalinga war."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Mahavir kaun the?",
+          "in hindi",
+          "Tell me more",
+          "in hinglish"
+        ],
+        "answers": [
+          "Jain parampara mein Mahavira ko is time cycle ka 24va Tirthankar maana jaata hai.",
+          "जैन परंपरा में महावीर को वर्तमान कालचक्र का 24वाँ तीर्थंकर माना जाता है।",
+          "उन्होंने संयम और जीवों के प्रति अहिंसा की शिक्षा दी।",
+          "Unhone sanyam aur sabhi jeevon ke prati ahimsa ki shiksha di."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "गांधी",
+          "aur batao",
+          "3 + 4",
+          "और बताओ"
+        ],
+        "answers": [
+          "महात्मा गांधी भारत के स्वतंत्रता आंदोलन के प्रमुख नेताओं में से एक थे।",
+          "Topic ka naam batakar sawaal dobara poochhein.",
+          "Calculator · 7",
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Dandi march kab hua?",
+          "aur batao",
+          "जैन धर्म",
+          "और बताओ"
+        ],
+        "answers": [
+          "Gandhi ji ne 1930 mein British salt law ko challenge karne ke liye Dandi March lead kiya.",
+          "Unhone samundar ke kinare namak uthakar kanoon toda.",
+          "जैन धर्म में अहिंसा और आत्मा की मुक्ति पर विशेष बल दिया जाता है।",
+          "जैन परंपरा में किसी एक संस्थापक की जगह तीर्थंकरों की परंपरा मानी जाती है।"
+        ],
+        "passed": true
+      }
+    ],
+    "reserved": [
+      {
+        "prompt": "कृपया नालन्दा के बारे में समझाइए",
+        "answer": "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+        "passed": true
+      },
+      {
+        "prompt": "मुझे जैन धर्म समझाओ",
+        "answer": "जैन धर्म में अहिंसा और आत्मा की मुक्ति पर विशेष बल दिया जाता है।",
+        "passed": true
+      },
+      {
+        "prompt": "कौन थे महावीर?",
+        "answer": "जैन परंपरा में महावीर को वर्तमान कालचक्र का 24वाँ तीर्थंकर माना जाता है।",
+        "passed": true
+      },
+      {
+        "prompt": "साँची का स्तूप क्या है?",
+        "answer": "मध्य प्रदेश का साँची अपने बौद्ध स्मारकों, खासकर विशाल स्तूप के लिए प्रसिद्ध है।",
+        "passed": true
+      },
+      {
+        "prompt": "दीपावली क्यों मनाई जाती है?",
+        "answer": "दीपावली रोशनी का त्योहार है। अलग-अलग समुदाय इसे अलग कारणों से मनाते हैं।",
+        "passed": true
+      },
+      {
+        "prompt": "Please bhakti ka matlab samjhao",
+        "answer": "Hindu traditions mein bhakti ka matlab Ishwar ke prati prem aur dedication hai.",
+        "passed": true
+      },
+      {
+        "prompt": "Mujhe Gautam Buddh ke bare mein batao",
+        "answer": "Siddhartha Gautama ek spiritual teacher the jinhe Buddha kaha jaata hai.",
+        "passed": true
+      },
+      {
+        "prompt": "Bharat kab azaad hua tha?",
+        "answer": "India ko 15 August 1947 ko British rule se azaadi mili.",
+        "passed": true
+      },
+      {
+        "prompt": "Geeta kya hai ji?",
+        "answer": "Bhagavad Gita Mahabharat mein Krishna aur Arjun ke beech ka dialogue hai.",
+        "passed": true
+      },
+      {
+        "prompt": "Vesak ke baare me bataiye",
+        "answer": "Vesak par kai Buddhist communities Buddha ka janm, enlightenment aur mahaparinirvan yaad karti hain.",
+        "passed": true
+      },
+      {
+        "prompt": "Could you describe Nalanda University?",
+        "answer": "Nalanda was a major Buddhist center of learning in present-day Bihar.",
+        "passed": true
+      },
+      {
+        "prompt": "Please tell me about Deepavali",
+        "answer": "Diwali is a festival of lights. Its meaning varies by community and region.",
+        "passed": true
+      }
+    ],
+    "phrasing": [
+      {
+        "prompts": [
+          "कहाँ है साँची?"
+        ],
+        "expected": [
+          "sanchi/hi/0"
+        ],
+        "answers": [
+          "मध्य प्रदेश का साँची अपने बौद्ध स्मारकों, खासकर विशाल स्तूप के लिए प्रसिद्ध है।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "किसने लिखी रामायण?"
+        ],
+        "expected": [
+          "ramayana/hi/0"
+        ],
+        "answers": [
+          "रामायण राम और सीता की कथा है। परंपरा के अनुसार संस्कृत रामायण के रचयिता वाल्मीकि हैं।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "कौन थे सम्राट अशोक?"
+        ],
+        "expected": [
+          "ashoka/hi/0"
+        ],
+        "answers": [
+          "अशोक तीसरी शताब्दी ईसा पूर्व के मौर्य सम्राट थे। उन्होंने बौद्ध धर्म को संरक्षण दिया।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "कब लागू हुआ संविधान?"
+        ],
+        "expected": [
+          "constitution/hi/0"
+        ],
+        "answers": [
+          "भारत की संविधान सभा ने 26 नवंबर 1949 को संविधान अपनाया। इसके अधिकांश प्रावधान 26 जनवरी 1950 को लागू हुए।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे दीवाली के बारे में बताइये"
+        ],
+        "expected": [
+          "diwali/hi/0"
+        ],
+        "answers": [
+          "दीपावली रोशनी का त्योहार है। अलग-अलग समुदाय इसे अलग कारणों से मनाते हैं।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "बुद्ध पूर्णिमा क्यों मनाई जाती है?"
+        ],
+        "expected": [
+          "vesak/hi/0"
+        ],
+        "answers": [
+          "कई बौद्ध समुदाय वेसाक पर बुद्ध के जन्म, ज्ञान प्राप्ति और महापरिनिर्वाण को याद करते हैं।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "कहाँ स्थित है क़ुतुब मीनार?"
+        ],
+        "expected": [
+          "qutb/hi/0"
+        ],
+        "answers": [
+          "दिल्ली में स्थित कुतुब मीनार लगभग 72.5 मीटर ऊँची है।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "भक्ति का मतलब क्या है?"
+        ],
+        "expected": [
+          "bhakti/hi/0"
+        ],
+        "answers": [
+          "हिंदू परंपराओं में भक्ति का अर्थ ईश्वर के प्रति प्रेम और समर्पण है।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Kaun the Mahatma Gandhi?"
+        ],
+        "expected": [
+          "gandhi/mix/0"
+        ],
+        "answers": [
+          "Mahatma Gandhi India ke freedom movement ke pramukh leaders mein se ek the."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Kaha hai Nalanda university?"
+        ],
+        "expected": [
+          "nalanda/mix/0"
+        ],
+        "answers": [
+          "Ancient Nalanda aaj ke Bihar mein Buddhist education ka ek bada center tha."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Kisne likhi thi Ramayan?"
+        ],
+        "expected": [
+          "ramayana/mix/0"
+        ],
+        "answers": [
+          "Ramayan Ram aur Sita ki kahani hai. Sanskrit version ke rachayita parampara ke mutabik Valmiki maane jaate hain."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Kab hua Dandi march?"
+        ],
+        "expected": [
+          "salt/mix/0"
+        ],
+        "answers": [
+          "Gandhi ji ne 1930 mein British salt law ko challenge karne ke liye Dandi March lead kiya."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Buddh ke baare mein samjhaiye"
+        ],
+        "expected": [
+          "buddha/mix/0"
+        ],
+        "answers": [
+          "Siddhartha Gautama ek spiritual teacher the jinhe Buddha kaha jaata hai."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Mahaveer ji ke baare me btao"
+        ],
+        "expected": [
+          "mahavira/mix/0"
+        ],
+        "answers": [
+          "Jain parampara mein Mahavira ko is time cycle ka 24va Tirthankar maana jaata hai."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Gita kya hoti hai?"
+        ],
+        "expected": [
+          "gita/mix/0"
+        ],
+        "answers": [
+          "Bhagavad Gita Mahabharat mein Krishna aur Arjun ke beech ka dialogue hai."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Paryushan ka arth kya hai?"
+        ],
+        "expected": [
+          "paryushana/mix/0"
+        ],
+        "answers": [
+          "Paryushan Jain parampara mein self-reflection, sanyam aur forgiveness ka parv hai."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      }
+    ],
+    "negative": [
+      {
+        "prompts": [
+          "कब पैदा हुए महावीर?"
+        ],
+        "expected": [
+          null
+        ],
+        "answers": [
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "अशोक और गांधी कौन थे?"
+        ],
+        "expected": [
+          null
+        ],
+        "answers": [
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "दीवाली कितने दिन चलती है?"
+        ],
+        "expected": [
+          null
+        ],
+        "answers": [
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "किसने लिखी गीता?"
+        ],
+        "expected": [
+          null
+        ],
+        "answers": [
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Ashoka ki wife kaun thi?"
+        ],
+        "expected": [
+          null
+        ],
+        "answers": [
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Buddha kab paida hue?"
+        ],
+        "expected": [
+          null
+        ],
+        "answers": [
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Nalanda ka address kya hai?"
+        ],
+        "expected": [
+          null
+        ],
+        "answers": [
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Kya Gandhi ne Ramayan likhi?"
+        ],
+        "expected": [
+          null
+        ],
+        "answers": [
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      }
+    ],
+    "extended": [
+      {
+        "prompts": [
+          "बुद्ध",
+          "उन्हें ज्ञान कहाँ मिला?",
+          "in hinglish",
+          "aur mahavir?",
+          "Unhone kya sikhaya?"
+        ],
+        "expected": [
+          "buddha/hi/0",
+          "buddha/hi/1",
+          "buddha/mix/1",
+          "mahavira/mix/0",
+          "mahavira/mix/1"
+        ],
+        "answers": [
+          "सिद्धार्थ गौतम एक आध्यात्मिक शिक्षक थे जिन्हें बुद्ध कहा जाता है।",
+          "बौद्ध परंपरा के अनुसार उन्हें बोधगया में ज्ञान प्राप्त हुआ।",
+          "Buddhist tradition ke mutabik unhe Bodh Gaya mein enlightenment mila.",
+          "Jain parampara mein Mahavira ko is time cycle ka 24va Tirthankar maana jaata hai.",
+          "Unhone sanyam aur sabhi jeevon ke prati ahimsa ki shiksha di."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "भक्ति",
+          "उदाहरण दो",
+          "और गीता?",
+          "इसमें क्या बताया गया है?"
+        ],
+        "expected": [
+          "bhakti/hi/0",
+          "bhakti/hi/1",
+          "gita/hi/0",
+          "gita/hi/1"
+        ],
+        "answers": [
+          "हिंदू परंपराओं में भक्ति का अर्थ ईश्वर के प्रति प्रेम और समर्पण है।",
+          "भजन गाना भक्ति का एक उदाहरण है।",
+          "भगवद्गीता महाभारत में कृष्ण और अर्जुन के बीच का संवाद है।",
+          "इसमें कर्तव्य, कर्म, ज्ञान और भक्ति पर चर्चा होती है।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Gautam Buddha kaun the?",
+          "Unhe gyaan kaha mila?",
+          "in hindi",
+          "और अशोक?",
+          "कलिंग युद्ध के बाद क्या हुआ?"
+        ],
+        "expected": [
+          "buddha/mix/0",
+          "buddha/mix/1",
+          "buddha/hi/1",
+          "ashoka/hi/0",
+          "ashoka/hi/1"
+        ],
+        "answers": [
+          "Siddhartha Gautama ek spiritual teacher the jinhe Buddha kaha jaata hai.",
+          "Buddhist tradition ke mutabik unhe Bodh Gaya mein enlightenment mila.",
+          "बौद्ध परंपरा के अनुसार उन्हें बोधगया में ज्ञान प्राप्त हुआ।",
+          "अशोक तीसरी शताब्दी ईसा पूर्व के मौर्य सम्राट थे। उन्होंने बौद्ध धर्म को संरक्षण दिया।",
+          "उनके अभिलेखों में कलिंग युद्ध से हुई पीड़ा पर खेद व्यक्त किया गया है।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "नालंदा",
+          "उन्हें ज्ञान कहाँ मिला?"
+        ],
+        "expected": [
+          "nalanda/hi/0",
+          null
+        ],
+        "answers": [
+          "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "भक्ति",
+          "उदाहरण दो",
+          "उदाहरण दो"
+        ],
+        "expected": [
+          "bhakti/hi/0",
+          "bhakti/hi/1",
+          null
+        ],
+        "answers": [
+          "हिंदू परंपराओं में भक्ति का अर्थ ईश्वर के प्रति प्रेम और समर्पण है।",
+          "भजन गाना भक्ति का एक उदाहरण है।",
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      }
+    ],
+    "fresh": [
+      {
+        "prompts": [
+          "कब मिली भारत को आज़ादी?"
+        ],
+        "expected": [
+          "independence/hi/0"
+        ],
+        "answers": [
+          "भारत 15 अगस्त 1947 को ब्रिटिश शासन से स्वतंत्र हुआ।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "किसने शुरू किया बौद्ध धर्म?"
+        ],
+        "expected": [
+          "buddhism/hi/0"
+        ],
+        "answers": [
+          "बौद्ध धर्म की शुरुआत प्राचीन दक्षिण एशिया में बुद्ध की शिक्षाओं से हुई।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "गांधी जी के विषय में बताइए"
+        ],
+        "expected": [
+          "gandhi/hi/0"
+        ],
+        "answers": [
+          "महात्मा गांधी भारत के स्वतंत्रता आंदोलन के प्रमुख नेताओं में से एक थे।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे चार आर्य सत्य समझाइए"
+        ],
+        "expected": [
+          "truths/hi/0"
+        ],
+        "answers": [
+          "चार आर्य सत्य दुःख, उसके कारण, उसके अंत और अंत के मार्ग से जुड़े हैं।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "कितनी ऊँची है कुतुब मीनार?"
+        ],
+        "expected": [
+          "qutb/hi/0"
+        ],
+        "answers": [
+          "दिल्ली में स्थित कुतुब मीनार लगभग 72.5 मीटर ऊँची है।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "कब हुई दांडी यात्रा?"
+        ],
+        "expected": [
+          "salt/hi/0"
+        ],
+        "answers": [
+          "गांधी ने 1930 में ब्रिटिश नमक कानून को चुनौती देने के लिए दांडी यात्रा का नेतृत्व किया।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Kab lagu hua Indian constitution?"
+        ],
+        "expected": [
+          "constitution/mix/0"
+        ],
+        "answers": [
+          "Constituent Assembly ne 26 November 1949 ko Constitution adopt kiya. Zyadaatar provisions 26 January 1950 ko lagu hue."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Kaun tha samrat Ashoka?"
+        ],
+        "expected": [
+          "ashoka/mix/0"
+        ],
+        "answers": [
+          "Ashoka teesri sadi BCE ke Mauryan emperor the. Unhone Bauddh dharm ko support kiya."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Mujhe Jain dharm samjhaiye please"
+        ],
+        "expected": [
+          "jain/mix/0"
+        ],
+        "answers": [
+          "Jainism mein ahimsa aur aatma ki liberation par khaas zor diya jaata hai."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Bhakti kise kehte hain?"
+        ],
+        "expected": [
+          "bhakti/mix/0"
+        ],
+        "answers": [
+          "Hindu traditions mein bhakti ka matlab Ishwar ke prati prem aur dedication hai."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Kyun manate hain Buddha Purnima?"
+        ],
+        "expected": [
+          "vesak/mix/0"
+        ],
+        "answers": [
+          "Vesak par kai Buddhist communities Buddha ka janm, enlightenment aur mahaparinirvan yaad karti hain."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Kaise karu padhai?"
+        ],
+        "expected": [
+          "study/mix/0"
+        ],
+        "answers": [
+          "Ek chhota topic padho. Phir book band karke use apne words mein samjhao."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      }
+    ],
+    "practice": [
+      {
+        "prompts": [
+          "नालंदा",
+          "और बताओ",
+          "और बताओ",
+          "जवाब बताओ",
+          "और बताओ"
+        ],
+        "answers": [
+          "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+          "एशिया के अलग-अलग हिस्सों से विद्यार्थी और विद्वान यहाँ पढ़ने आते थे।",
+          "प्राचीन नालंदा आज के किस राज्य में था?",
+          "नालंदा बिहार में था। वहाँ पढ़ने के लिए एशिया के कई क्षेत्रों से लोग आते थे।",
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "nalanda kya tha",
+          "aur batao",
+          "aur batao",
+          "jawab batao",
+          "aur batao"
+        ],
+        "answers": [
+          "Ancient Nalanda aaj ke Bihar mein Buddhist education ka ek bada center tha.",
+          "Asia ke alag-alag hisson se students aur scholars yahan padhne aate the.",
+          "Ancient Nalanda aaj ke kis state mein tha?",
+          "Nalanda Bihar mein tha. Asia ke kai regions se log wahan padhne aate the.",
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "कुतुब मीनार",
+          "और बताओ",
+          "और बताओ",
+          "जवाब बताओ",
+          "और बताओ"
+        ],
+        "answers": [
+          "दिल्ली में स्थित कुतुब मीनार लगभग 72.5 मीटर ऊँची है।",
+          "इसके परिसर में लौह स्तंभ भी है।",
+          "कुतुब मीनार और लौह स्तंभ का परिसर किस शहर में है?",
+          "दोनों दिल्ली में हैं। लगभग 72.5 मीटर की ऊँचाई मीनार की है।",
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "qutub minar kahan hai",
+          "aur batao",
+          "aur batao",
+          "jawab batao",
+          "aur batao"
+        ],
+        "answers": [
+          "Delhi ki Qutub Minar ki height lagbhag 72.5 meters hai.",
+          "Isi complex mein Iron Pillar bhi hai.",
+          "Qutub Minar aur Iron Pillar ka complex kis shehar mein hai?",
+          "Dono Delhi mein hain. Lagbhag 72.5 meters ki height minar ki hai.",
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "दिवाली",
+          "और बताओ",
+          "और बताओ",
+          "जवाब बताओ",
+          "और बताओ"
+        ],
+        "answers": [
+          "दीपावली रोशनी का त्योहार है। अलग-अलग समुदाय इसे अलग कारणों से मनाते हैं।",
+          "कई हिंदू लक्ष्मी पूजा करते हैं। जैन परंपरा में यह महावीर के निर्वाण की याद से जुड़ी है।",
+          "जैन परंपरा में दीपावली किसकी स्मृति से जुड़ी है?",
+          "महावीर के निर्वाण की स्मृति से। अलग-अलग समुदायों में इस पर्व के अर्थ अलग हो सकते हैं।",
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "diwali ka matlab",
+          "aur batao",
+          "aur batao",
+          "jawab batao",
+          "aur batao"
+        ],
+        "answers": [
+          "Diwali lights ka festival hai. Alag communities mein ise manane ke reasons alag hain.",
+          "Kai Hindu Lakshmi puja karte hain. Jain parampara mein ye Mahavira ke nirvan se judi hai.",
+          "Jain parampara mein Diwali kiski yaad se judi hai?",
+          "Mahavira ke nirvan ki yaad se. Alag communities mein is festival ke meanings alag ho sakte hain.",
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "अशोक",
+          "और बताओ",
+          "और बताओ",
+          "जवाब बताओ",
+          "और बताओ"
+        ],
+        "answers": [
+          "अशोक तीसरी शताब्दी ईसा पूर्व के मौर्य सम्राट थे। उन्होंने बौद्ध धर्म को संरक्षण दिया।",
+          "उनके अभिलेखों में कलिंग युद्ध से हुई पीड़ा पर खेद व्यक्त किया गया है।",
+          "अशोक किस वंश के सम्राट थे?",
+          "अशोक मौर्य वंश के सम्राट थे। उनके अभिलेखों में कलिंग युद्ध का उल्लेख है।",
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "ashoka kaun tha",
+          "aur batao",
+          "aur batao",
+          "jawab batao",
+          "aur batao"
+        ],
+        "answers": [
+          "Ashoka teesri sadi BCE ke Mauryan emperor the. Unhone Bauddh dharm ko support kiya.",
+          "Unke inscriptions mein Kalinga war se hui takleef par afsos dikhai deta hai.",
+          "Ashoka kis dynasty ke emperor the?",
+          "Ashoka Maurya dynasty ke emperor the. Unke inscriptions mein Kalinga war ka zikr hai.",
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "गांधी",
+          "और बताओ",
+          "और बताओ",
+          "जवाब बताओ",
+          "और बताओ"
+        ],
+        "answers": [
+          "महात्मा गांधी भारत के स्वतंत्रता आंदोलन के प्रमुख नेताओं में से एक थे।",
+          "उन्होंने ब्रिटिश शासन के विरोध में अहिंसक प्रतिरोध पर ज़ोर दिया।",
+          "गांधी ने ब्रिटिश शासन के विरोध में किस तरीके पर ज़ोर दिया?",
+          "उन्होंने अहिंसक प्रतिरोध पर ज़ोर दिया। इसका मतलब है हिंसा किए बिना अन्याय का विरोध करना।",
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "gandhi ji kaun the",
+          "aur batao",
+          "aur batao",
+          "jawab batao",
+          "aur batao"
+        ],
+        "answers": [
+          "Mahatma Gandhi India ke freedom movement ke pramukh leaders mein se ek the.",
+          "Unhone British rule ke khilaf nonviolent resistance par zor diya.",
+          "Gandhi ne British rule ka virodh karne ke liye kis tareeke par zor diya?",
+          "Unhone nonviolent resistance par zor diya, yaani hinsa ke bina anyaay ka virodh karna.",
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "गीता",
+          "और बताओ",
+          "और बताओ",
+          "जवाब बताओ",
+          "और बताओ"
+        ],
+        "answers": [
+          "भगवद्गीता महाभारत में कृष्ण और अर्जुन के बीच का संवाद है।",
+          "इसमें कर्तव्य, कर्म, ज्ञान और भक्ति पर चर्चा होती है।",
+          "भगवद्गीता में किन दो पात्रों के बीच संवाद है?",
+          "कृष्ण और अर्जुन के बीच। उनके संवाद का एक प्रमुख विषय कर्तव्य है।",
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "gita kya hai",
+          "aur batao",
+          "aur batao",
+          "jawab batao",
+          "aur batao"
+        ],
+        "answers": [
+          "Bhagavad Gita Mahabharat mein Krishna aur Arjun ke beech ka dialogue hai.",
+          "Ismein duty, karma, gyaan aur bhakti par charcha hoti hai.",
+          "Bhagavad Gita mein kin do logon ke beech baat hoti hai?",
+          "Krishna aur Arjun ke beech. Unki baat ka ek main topic kartavya hai.",
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "भक्ति",
+          "और बताओ",
+          "और बताओ",
+          "जवाब बताओ",
+          "और बताओ"
+        ],
+        "answers": [
+          "हिंदू परंपराओं में भक्ति का अर्थ ईश्वर के प्रति प्रेम और समर्पण है।",
+          "भजन गाना भक्ति का एक उदाहरण है।",
+          "भक्ति व्यक्त करने का एक तरीका याद है?",
+          "भजन गाना एक तरीका है। भक्ति का मूल भाव ईश्वर के प्रति प्रेम और समर्पण है।",
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "bhakti kya hai",
+          "aur batao",
+          "aur batao",
+          "jawab batao",
+          "aur batao"
+        ],
+        "answers": [
+          "Hindu traditions mein bhakti ka matlab Ishwar ke prati prem aur dedication hai.",
+          "Bhajan gaana bhakti ka ek example hai.",
+          "Bhakti dikhane ka ek tareeka yaad hai?",
+          "Bhajan gaana ek tareeka hai. Bhakti mein Ishwar ke liye prem aur samarpan ka bhaav hai.",
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "बौद्ध धर्म",
+          "और बताओ",
+          "और बताओ",
+          "जवाब बताओ",
+          "और बताओ"
+        ],
+        "answers": [
+          "बौद्ध धर्म की शुरुआत प्राचीन दक्षिण एशिया में बुद्ध की शिक्षाओं से हुई।",
+          "इन शिक्षाओं में दुःख को समझने और उससे मुक्ति पाने के मार्ग बताए गए हैं।",
+          "बौद्ध धर्म की शुरुआत किस शिक्षक की शिक्षाओं से जुड़ी है?",
+          "बुद्ध की शिक्षाओं से। इनमें दुःख और उससे मुक्ति के मार्ग पर चर्चा होती है।",
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "buddhism kya hai",
+          "aur batao",
+          "aur batao",
+          "jawab batao",
+          "aur batao"
+        ],
+        "answers": [
+          "Buddhism ki shuruaat pracheen South Asia mein Buddha ki teachings se hui.",
+          "In teachings mein dukh ko samajhne aur usse mukti paane ke raaste hain.",
+          "Buddhism ki shuruaat kis teacher ki teachings se judi hai?",
+          "Buddha ki teachings se. Inmein dukh aur usse mukti ke raaste ki baat hoti hai.",
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "बुद्ध",
+          "और बताओ",
+          "और बताओ",
+          "जवाब बताओ",
+          "और बताओ"
+        ],
+        "answers": [
+          "सिद्धार्थ गौतम एक आध्यात्मिक शिक्षक थे जिन्हें बुद्ध कहा जाता है।",
+          "बौद्ध परंपरा के अनुसार उन्हें बोधगया में ज्ञान प्राप्त हुआ।",
+          "बौद्ध परंपरा के अनुसार बुद्ध को ज्ञान कहाँ मिला?",
+          "बोधगया में। सिद्धार्थ गौतम को ही बुद्ध कहा जाता है।",
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "buddha kaun the",
+          "aur batao",
+          "aur batao",
+          "jawab batao",
+          "aur batao"
+        ],
+        "answers": [
+          "Siddhartha Gautama ek spiritual teacher the jinhe Buddha kaha jaata hai.",
+          "Buddhist tradition ke mutabik unhe Bodh Gaya mein enlightenment mila.",
+          "Buddhist tradition ke mutabik Buddha ko gyaan kahan mila?",
+          "Bodh Gaya mein. Siddhartha Gautama ko hi Buddha kehte hain.",
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "जैन धर्म",
+          "और बताओ",
+          "और बताओ",
+          "जवाब बताओ",
+          "और बताओ"
+        ],
+        "answers": [
+          "जैन धर्म में अहिंसा और आत्मा की मुक्ति पर विशेष बल दिया जाता है।",
+          "जैन परंपरा में किसी एक संस्थापक की जगह तीर्थंकरों की परंपरा मानी जाती है।",
+          "जीवों को हानि न पहुँचाने के सिद्धांत को क्या कहते हैं?",
+          "अहिंसा। जैन धर्म में इस सिद्धांत का विशेष महत्व है।",
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "jain dharm kya hai",
+          "aur batao",
+          "aur batao",
+          "jawab batao",
+          "aur batao"
+        ],
+        "answers": [
+          "Jainism mein ahimsa aur aatma ki liberation par khaas zor diya jaata hai.",
+          "Jain tradition mein ek founder ki jagah Tirthankaron ki parampara maani jaati hai.",
+          "Jeevon ko nuksan na pahunchane ke principle ko kya kehte hain?",
+          "Ahimsa. Jain dharm mein is principle ki khaas ahmiyat hai.",
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "महावीर",
+          "और बताओ",
+          "और बताओ",
+          "जवाब बताओ",
+          "और बताओ"
+        ],
+        "answers": [
+          "जैन परंपरा में महावीर को वर्तमान कालचक्र का 24वाँ तीर्थंकर माना जाता है।",
+          "उन्होंने संयम और जीवों के प्रति अहिंसा की शिक्षा दी।",
+          "जैन परंपरा में वर्तमान कालचक्र के 24वें तीर्थंकर कौन हैं?",
+          "महावीर। उनकी शिक्षाओं में संयम और अहिंसा पर ज़ोर है।",
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "mahavir kaun the",
+          "aur batao",
+          "aur batao",
+          "jawab batao",
+          "aur batao"
+        ],
+        "answers": [
+          "Jain parampara mein Mahavira ko is time cycle ka 24va Tirthankar maana jaata hai.",
+          "Unhone sanyam aur sabhi jeevon ke prati ahimsa ki shiksha di.",
+          "Jain tradition mein is time cycle ke 24ve Tirthankar kaun hain?",
+          "Mahavira. Unki shiksha mein sanyam aur ahimsa par zor hai.",
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "पढ़ाई कैसे करें",
+          "और बताओ",
+          "और बताओ",
+          "जवाब बताओ",
+          "और बताओ"
+        ],
+        "answers": [
+          "एक छोटा विषय पढ़ें। फिर किताब बंद करके उसे अपने शब्दों में समझाने की कोशिश करें।",
+          "जो बातें याद नहीं आईं, उनके सवाल बनाकर अगले दिन फिर से अभ्यास करें।",
+          "किताब बंद करने के बाद आप क्या कर सकते हैं?",
+          "विषय को अपने शब्दों में समझाएँ। जो भूल गए उस पर सवाल बनाकर कल फिर कोशिश करें।",
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "padhai kaise karu",
+          "aur batao",
+          "aur batao",
+          "jawab batao",
+          "aur batao"
+        ],
+        "answers": [
+          "Ek chhota topic padho. Phir book band karke use apne words mein samjhao.",
+          "Jo points yaad nahi aaye, unke questions banao aur kal phir practice karo.",
+          "Book band karne ke baad kya kar sakte ho?",
+          "Topic apne words mein samjhao. Jo bhool gaye us par questions bana kar kal phir try karo.",
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      }
+    ],
+    "switch": [
+      {
+        "prompts": [
+          "नालंदा",
+          "quiz me",
+          "in hinglish",
+          "show answer"
+        ],
+        "answers": [
+          "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+          "प्राचीन नालंदा आज के किस राज्य में था?",
+          "Ancient Nalanda aaj ke kis state mein tha?",
+          "Nalanda Bihar mein tha. Asia ke kai regions se log wahan padhne aate the."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "nalanda kya tha",
+          "quiz me",
+          "in hindi",
+          "show answer"
+        ],
+        "answers": [
+          "Ancient Nalanda aaj ke Bihar mein Buddhist education ka ek bada center tha.",
+          "Ancient Nalanda aaj ke kis state mein tha?",
+          "प्राचीन नालंदा आज के किस राज्य में था?",
+          "नालंदा बिहार में था। वहाँ पढ़ने के लिए एशिया के कई क्षेत्रों से लोग आते थे।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "कुतुब मीनार",
+          "quiz me",
+          "in hinglish",
+          "show answer"
+        ],
+        "answers": [
+          "दिल्ली में स्थित कुतुब मीनार लगभग 72.5 मीटर ऊँची है।",
+          "कुतुब मीनार और लौह स्तंभ का परिसर किस शहर में है?",
+          "Qutub Minar aur Iron Pillar ka complex kis shehar mein hai?",
+          "Dono Delhi mein hain. Lagbhag 72.5 meters ki height minar ki hai."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "qutub minar kahan hai",
+          "quiz me",
+          "in hindi",
+          "show answer"
+        ],
+        "answers": [
+          "Delhi ki Qutub Minar ki height lagbhag 72.5 meters hai.",
+          "Qutub Minar aur Iron Pillar ka complex kis shehar mein hai?",
+          "कुतुब मीनार और लौह स्तंभ का परिसर किस शहर में है?",
+          "दोनों दिल्ली में हैं। लगभग 72.5 मीटर की ऊँचाई मीनार की है।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "दिवाली",
+          "quiz me",
+          "in hinglish",
+          "show answer"
+        ],
+        "answers": [
+          "दीपावली रोशनी का त्योहार है। अलग-अलग समुदाय इसे अलग कारणों से मनाते हैं।",
+          "जैन परंपरा में दीपावली किसकी स्मृति से जुड़ी है?",
+          "Jain parampara mein Diwali kiski yaad se judi hai?",
+          "Mahavira ke nirvan ki yaad se. Alag communities mein is festival ke meanings alag ho sakte hain."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "diwali ka matlab",
+          "quiz me",
+          "in hindi",
+          "show answer"
+        ],
+        "answers": [
+          "Diwali lights ka festival hai. Alag communities mein ise manane ke reasons alag hain.",
+          "Jain parampara mein Diwali kiski yaad se judi hai?",
+          "जैन परंपरा में दीपावली किसकी स्मृति से जुड़ी है?",
+          "महावीर के निर्वाण की स्मृति से। अलग-अलग समुदायों में इस पर्व के अर्थ अलग हो सकते हैं।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "अशोक",
+          "quiz me",
+          "in hinglish",
+          "show answer"
+        ],
+        "answers": [
+          "अशोक तीसरी शताब्दी ईसा पूर्व के मौर्य सम्राट थे। उन्होंने बौद्ध धर्म को संरक्षण दिया।",
+          "अशोक किस वंश के सम्राट थे?",
+          "Ashoka kis dynasty ke emperor the?",
+          "Ashoka Maurya dynasty ke emperor the. Unke inscriptions mein Kalinga war ka zikr hai."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "ashoka kaun tha",
+          "quiz me",
+          "in hindi",
+          "show answer"
+        ],
+        "answers": [
+          "Ashoka teesri sadi BCE ke Mauryan emperor the. Unhone Bauddh dharm ko support kiya.",
+          "Ashoka kis dynasty ke emperor the?",
+          "अशोक किस वंश के सम्राट थे?",
+          "अशोक मौर्य वंश के सम्राट थे। उनके अभिलेखों में कलिंग युद्ध का उल्लेख है।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "गांधी",
+          "quiz me",
+          "in hinglish",
+          "show answer"
+        ],
+        "answers": [
+          "महात्मा गांधी भारत के स्वतंत्रता आंदोलन के प्रमुख नेताओं में से एक थे।",
+          "गांधी ने ब्रिटिश शासन के विरोध में किस तरीके पर ज़ोर दिया?",
+          "Gandhi ne British rule ka virodh karne ke liye kis tareeke par zor diya?",
+          "Unhone nonviolent resistance par zor diya, yaani hinsa ke bina anyaay ka virodh karna."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "gandhi ji kaun the",
+          "quiz me",
+          "in hindi",
+          "show answer"
+        ],
+        "answers": [
+          "Mahatma Gandhi India ke freedom movement ke pramukh leaders mein se ek the.",
+          "Gandhi ne British rule ka virodh karne ke liye kis tareeke par zor diya?",
+          "गांधी ने ब्रिटिश शासन के विरोध में किस तरीके पर ज़ोर दिया?",
+          "उन्होंने अहिंसक प्रतिरोध पर ज़ोर दिया। इसका मतलब है हिंसा किए बिना अन्याय का विरोध करना।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "गीता",
+          "quiz me",
+          "in hinglish",
+          "show answer"
+        ],
+        "answers": [
+          "भगवद्गीता महाभारत में कृष्ण और अर्जुन के बीच का संवाद है।",
+          "भगवद्गीता में किन दो पात्रों के बीच संवाद है?",
+          "Bhagavad Gita mein kin do logon ke beech baat hoti hai?",
+          "Krishna aur Arjun ke beech. Unki baat ka ek main topic kartavya hai."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "gita kya hai",
+          "quiz me",
+          "in hindi",
+          "show answer"
+        ],
+        "answers": [
+          "Bhagavad Gita Mahabharat mein Krishna aur Arjun ke beech ka dialogue hai.",
+          "Bhagavad Gita mein kin do logon ke beech baat hoti hai?",
+          "भगवद्गीता में किन दो पात्रों के बीच संवाद है?",
+          "कृष्ण और अर्जुन के बीच। उनके संवाद का एक प्रमुख विषय कर्तव्य है।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "भक्ति",
+          "quiz me",
+          "in hinglish",
+          "show answer"
+        ],
+        "answers": [
+          "हिंदू परंपराओं में भक्ति का अर्थ ईश्वर के प्रति प्रेम और समर्पण है।",
+          "भक्ति व्यक्त करने का एक तरीका याद है?",
+          "Bhakti dikhane ka ek tareeka yaad hai?",
+          "Bhajan gaana ek tareeka hai. Bhakti mein Ishwar ke liye prem aur samarpan ka bhaav hai."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "bhakti kya hai",
+          "quiz me",
+          "in hindi",
+          "show answer"
+        ],
+        "answers": [
+          "Hindu traditions mein bhakti ka matlab Ishwar ke prati prem aur dedication hai.",
+          "Bhakti dikhane ka ek tareeka yaad hai?",
+          "भक्ति व्यक्त करने का एक तरीका याद है?",
+          "भजन गाना एक तरीका है। भक्ति का मूल भाव ईश्वर के प्रति प्रेम और समर्पण है।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "बौद्ध धर्म",
+          "quiz me",
+          "in hinglish",
+          "show answer"
+        ],
+        "answers": [
+          "बौद्ध धर्म की शुरुआत प्राचीन दक्षिण एशिया में बुद्ध की शिक्षाओं से हुई।",
+          "बौद्ध धर्म की शुरुआत किस शिक्षक की शिक्षाओं से जुड़ी है?",
+          "Buddhism ki shuruaat kis teacher ki teachings se judi hai?",
+          "Buddha ki teachings se. Inmein dukh aur usse mukti ke raaste ki baat hoti hai."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "buddhism kya hai",
+          "quiz me",
+          "in hindi",
+          "show answer"
+        ],
+        "answers": [
+          "Buddhism ki shuruaat pracheen South Asia mein Buddha ki teachings se hui.",
+          "Buddhism ki shuruaat kis teacher ki teachings se judi hai?",
+          "बौद्ध धर्म की शुरुआत किस शिक्षक की शिक्षाओं से जुड़ी है?",
+          "बुद्ध की शिक्षाओं से। इनमें दुःख और उससे मुक्ति के मार्ग पर चर्चा होती है।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "बुद्ध",
+          "quiz me",
+          "in hinglish",
+          "show answer"
+        ],
+        "answers": [
+          "सिद्धार्थ गौतम एक आध्यात्मिक शिक्षक थे जिन्हें बुद्ध कहा जाता है।",
+          "बौद्ध परंपरा के अनुसार बुद्ध को ज्ञान कहाँ मिला?",
+          "Buddhist tradition ke mutabik Buddha ko gyaan kahan mila?",
+          "Bodh Gaya mein. Siddhartha Gautama ko hi Buddha kehte hain."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "buddha kaun the",
+          "quiz me",
+          "in hindi",
+          "show answer"
+        ],
+        "answers": [
+          "Siddhartha Gautama ek spiritual teacher the jinhe Buddha kaha jaata hai.",
+          "Buddhist tradition ke mutabik Buddha ko gyaan kahan mila?",
+          "बौद्ध परंपरा के अनुसार बुद्ध को ज्ञान कहाँ मिला?",
+          "बोधगया में। सिद्धार्थ गौतम को ही बुद्ध कहा जाता है।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "जैन धर्म",
+          "quiz me",
+          "in hinglish",
+          "show answer"
+        ],
+        "answers": [
+          "जैन धर्म में अहिंसा और आत्मा की मुक्ति पर विशेष बल दिया जाता है।",
+          "जीवों को हानि न पहुँचाने के सिद्धांत को क्या कहते हैं?",
+          "Jeevon ko nuksan na pahunchane ke principle ko kya kehte hain?",
+          "Ahimsa. Jain dharm mein is principle ki khaas ahmiyat hai."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "jain dharm kya hai",
+          "quiz me",
+          "in hindi",
+          "show answer"
+        ],
+        "answers": [
+          "Jainism mein ahimsa aur aatma ki liberation par khaas zor diya jaata hai.",
+          "Jeevon ko nuksan na pahunchane ke principle ko kya kehte hain?",
+          "जीवों को हानि न पहुँचाने के सिद्धांत को क्या कहते हैं?",
+          "अहिंसा। जैन धर्म में इस सिद्धांत का विशेष महत्व है।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "महावीर",
+          "quiz me",
+          "in hinglish",
+          "show answer"
+        ],
+        "answers": [
+          "जैन परंपरा में महावीर को वर्तमान कालचक्र का 24वाँ तीर्थंकर माना जाता है।",
+          "जैन परंपरा में वर्तमान कालचक्र के 24वें तीर्थंकर कौन हैं?",
+          "Jain tradition mein is time cycle ke 24ve Tirthankar kaun hain?",
+          "Mahavira. Unki shiksha mein sanyam aur ahimsa par zor hai."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "mahavir kaun the",
+          "quiz me",
+          "in hindi",
+          "show answer"
+        ],
+        "answers": [
+          "Jain parampara mein Mahavira ko is time cycle ka 24va Tirthankar maana jaata hai.",
+          "Jain tradition mein is time cycle ke 24ve Tirthankar kaun hain?",
+          "जैन परंपरा में वर्तमान कालचक्र के 24वें तीर्थंकर कौन हैं?",
+          "महावीर। उनकी शिक्षाओं में संयम और अहिंसा पर ज़ोर है।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "पढ़ाई कैसे करें",
+          "quiz me",
+          "in hinglish",
+          "show answer"
+        ],
+        "answers": [
+          "एक छोटा विषय पढ़ें। फिर किताब बंद करके उसे अपने शब्दों में समझाने की कोशिश करें।",
+          "किताब बंद करने के बाद आप क्या कर सकते हैं?",
+          "Book band karne ke baad kya kar sakte ho?",
+          "Topic apne words mein samjhao. Jo bhool gaye us par questions bana kar kal phir try karo."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "padhai kaise karu",
+          "quiz me",
+          "in hindi",
+          "show answer"
+        ],
+        "answers": [
+          "Ek chhota topic padho. Phir book band karke use apne words mein samjhao.",
+          "Book band karne ke baad kya kar sakte ho?",
+          "किताब बंद करने के बाद आप क्या कर सकते हैं?",
+          "विषय को अपने शब्दों में समझाएँ। जो भूल गए उस पर सवाल बनाकर कल फिर कोशिश करें।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      }
+    ],
+    "recovery": [
+      {
+        "prompts": [
+          "बुद्ध",
+          "सवाल पूछो",
+          "in english",
+          "in hinglish",
+          "show answer"
+        ],
+        "answers": [
+          "सिद्धार्थ गौतम एक आध्यात्मिक शिक्षक थे जिन्हें बुद्ध कहा जाता है।",
+          "बौद्ध परंपरा के अनुसार बुद्ध को ज्ञान कहाँ मिला?",
+          "Practice is available in Hindi and Hinglish. Say 'in Hindi' or 'in Hinglish' to continue.",
+          "Buddhist tradition ke mutabik Buddha ko gyaan kahan mila?",
+          "Bodh Gaya mein. Siddhartha Gautama ko hi Buddha kehte hain."
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "बुद्ध",
+          "सवाल पूछो",
+          "गांधी",
+          "जवाब बताओ"
+        ],
+        "answers": [
+          "सिद्धार्थ गौतम एक आध्यात्मिक शिक्षक थे जिन्हें बुद्ध कहा जाता है।",
+          "बौद्ध परंपरा के अनुसार बुद्ध को ज्ञान कहाँ मिला?",
+          "महात्मा गांधी भारत के स्वतंत्रता आंदोलन के प्रमुख नेताओं में से एक थे।",
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      }
+    ],
+    "new_wording": [
+      {
+        "prompts": [
+          "गौतम बुद्ध के संबंध में बताइए"
+        ],
+        "answers": [
+          "सिद्धार्थ गौतम एक आध्यात्मिक शिक्षक थे जिन्हें बुद्ध कहा जाता है।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "भक्ति किसे कहते हैं?"
+        ],
+        "answers": [
+          "हिंदू परंपराओं में भक्ति का अर्थ ईश्वर के प्रति प्रेम और समर्पण है।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "कुतुब मीनार कितनी ऊंची है?"
+        ],
+        "answers": [
+          "दिल्ली में स्थित कुतुब मीनार लगभग 72.5 मीटर ऊँची है।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "भगवान महावीर का परिचय दीजिए"
+        ],
+        "answers": [
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "turns": [
+          false
+        ],
+        "passed": false
+      },
+      {
+        "prompts": [
+          "कब भारत को आजादी मिली थी?"
+        ],
+        "answers": [
+          "भारत 15 अगस्त 1947 को ब्रिटिश शासन से स्वतंत्र हुआ।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "सम्राट अशोक के विषय में समझाइए"
+        ],
+        "answers": [
+          "अशोक तीसरी शताब्दी ईसा पूर्व के मौर्य सम्राट थे। उन्होंने बौद्ध धर्म को संरक्षण दिया।"
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Bhakti ka kya matlab hai ji?"
+        ],
+        "answers": [
+          "Hindu traditions mein bhakti ka matlab Ishwar ke prati prem aur dedication hai."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Jain dharm kise kahte hain?"
+        ],
+        "answers": [
+          "Jainism mein ahimsa aur aatma ki liberation par khaas zor diya jaata hai."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Mujhe Mahatma Gandhi ke vishay mein batao"
+        ],
+        "answers": [
+          "Mahatma Gandhi India ke freedom movement ke pramukh leaders mein se ek the."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Nalanda kis jagah par tha?"
+        ],
+        "answers": [
+          "Ancient Nalanda aaj ke Bihar mein Buddhist education ka ek bada center tha."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Qutub Minar kitni oonchi hai?"
+        ],
+        "answers": [
+          "Delhi ki Qutub Minar ki height lagbhag 72.5 meters hai."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Mujhe exam preparation tips do"
+        ],
+        "answers": [
+          "Ek chhota topic padho. Phir book band karke use apne words mein samjhao."
+        ],
+        "turns": [
+          true
+        ],
+        "passed": true
+      }
+    ],
+    "grading": [
+      {
+        "prompts": [
+          "नालंदा",
+          "quiz me",
+          "बिहार में"
+        ],
+        "answers": [
+          "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+          "प्राचीन नालंदा आज के किस राज्य में था?",
+          "सही जवाब! नालंदा बिहार में था। वहाँ पढ़ने के लिए एशिया के कई क्षेत्रों से लोग आते थे।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "nalanda kya tha",
+          "quiz me",
+          "I think Bihar"
+        ],
+        "answers": [
+          "Ancient Nalanda aaj ke Bihar mein Buddhist education ka ek bada center tha.",
+          "Ancient Nalanda aaj ke kis state mein tha?",
+          "Sahi jawab! Nalanda Bihar mein tha. Asia ke kai regions se log wahan padhne aate the."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "कुतुब मीनार",
+          "quiz me",
+          "दिल्ली"
+        ],
+        "answers": [
+          "दिल्ली में स्थित कुतुब मीनार लगभग 72.5 मीटर ऊँची है।",
+          "कुतुब मीनार और लौह स्तंभ का परिसर किस शहर में है?",
+          "सही जवाब! दोनों दिल्ली में हैं। लगभग 72.5 मीटर की ऊँचाई मीनार की है।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "qutub minar kahan hai",
+          "quiz me",
+          "New Delhi"
+        ],
+        "answers": [
+          "Delhi ki Qutub Minar ki height lagbhag 72.5 meters hai.",
+          "Qutub Minar aur Iron Pillar ka complex kis shehar mein hai?",
+          "Sahi jawab! Dono Delhi mein hain. Lagbhag 72.5 meters ki height minar ki hai."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "दिवाली",
+          "quiz me",
+          "महावीर का निर्वाण"
+        ],
+        "answers": [
+          "दीपावली रोशनी का त्योहार है। अलग-अलग समुदाय इसे अलग कारणों से मनाते हैं।",
+          "जैन परंपरा में दीपावली किसकी स्मृति से जुड़ी है?",
+          "सही जवाब! महावीर के निर्वाण की स्मृति से। अलग-अलग समुदायों में इस पर्व के अर्थ अलग हो सकते हैं।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "diwali ka matlab",
+          "quiz me",
+          "Mahavira"
+        ],
+        "answers": [
+          "Diwali lights ka festival hai. Alag communities mein ise manane ke reasons alag hain.",
+          "Jain parampara mein Diwali kiski yaad se judi hai?",
+          "Sahi jawab! Mahavira ke nirvan ki yaad se. Alag communities mein is festival ke meanings alag ho sakte hain."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "अशोक",
+          "quiz me",
+          "मौर्य वंश"
+        ],
+        "answers": [
+          "अशोक तीसरी शताब्दी ईसा पूर्व के मौर्य सम्राट थे। उन्होंने बौद्ध धर्म को संरक्षण दिया।",
+          "अशोक किस वंश के सम्राट थे?",
+          "सही जवाब! अशोक मौर्य वंश के सम्राट थे। उनके अभिलेखों में कलिंग युद्ध का उल्लेख है।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "ashoka kaun tha",
+          "quiz me",
+          "Mauryan dynasty"
+        ],
+        "answers": [
+          "Ashoka teesri sadi BCE ke Mauryan emperor the. Unhone Bauddh dharm ko support kiya.",
+          "Ashoka kis dynasty ke emperor the?",
+          "Sahi jawab! Ashoka Maurya dynasty ke emperor the. Unke inscriptions mein Kalinga war ka zikr hai."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "गांधी",
+          "quiz me",
+          "अहिंसा"
+        ],
+        "answers": [
+          "महात्मा गांधी भारत के स्वतंत्रता आंदोलन के प्रमुख नेताओं में से एक थे।",
+          "गांधी ने ब्रिटिश शासन के विरोध में किस तरीके पर ज़ोर दिया?",
+          "सही जवाब! उन्होंने अहिंसक प्रतिरोध पर ज़ोर दिया। इसका मतलब है हिंसा किए बिना अन्याय का विरोध करना।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "gandhi ji kaun the",
+          "quiz me",
+          "non-violence"
+        ],
+        "answers": [
+          "Mahatma Gandhi India ke freedom movement ke pramukh leaders mein se ek the.",
+          "Gandhi ne British rule ka virodh karne ke liye kis tareeke par zor diya?",
+          "Sahi jawab! Unhone nonviolent resistance par zor diya, yaani hinsa ke bina anyaay ka virodh karna."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "गीता",
+          "quiz me",
+          "कृष्ण और अर्जुन"
+        ],
+        "answers": [
+          "भगवद्गीता महाभारत में कृष्ण और अर्जुन के बीच का संवाद है।",
+          "भगवद्गीता में किन दो पात्रों के बीच संवाद है?",
+          "सही जवाब! कृष्ण और अर्जुन के बीच। उनके संवाद का एक प्रमुख विषय कर्तव्य है।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "gita kya hai",
+          "quiz me",
+          "Arjun aur Krishna"
+        ],
+        "answers": [
+          "Bhagavad Gita Mahabharat mein Krishna aur Arjun ke beech ka dialogue hai.",
+          "Bhagavad Gita mein kin do logon ke beech baat hoti hai?",
+          "Sahi jawab! Krishna aur Arjun ke beech. Unki baat ka ek main topic kartavya hai."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "भक्ति",
+          "quiz me",
+          "भजन गाना"
+        ],
+        "answers": [
+          "हिंदू परंपराओं में भक्ति का अर्थ ईश्वर के प्रति प्रेम और समर्पण है।",
+          "भक्ति व्यक्त करने का एक तरीका याद है?",
+          "सही जवाब! भजन गाना एक तरीका है। भक्ति का मूल भाव ईश्वर के प्रति प्रेम और समर्पण है।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "bhakti kya hai",
+          "quiz me",
+          "singing bhajans"
+        ],
+        "answers": [
+          "Hindu traditions mein bhakti ka matlab Ishwar ke prati prem aur dedication hai.",
+          "Bhakti dikhane ka ek tareeka yaad hai?",
+          "Sahi jawab! Bhajan gaana ek tareeka hai. Bhakti mein Ishwar ke liye prem aur samarpan ka bhaav hai."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "बौद्ध धर्म",
+          "quiz me",
+          "गौतम बुद्ध"
+        ],
+        "answers": [
+          "बौद्ध धर्म की शुरुआत प्राचीन दक्षिण एशिया में बुद्ध की शिक्षाओं से हुई।",
+          "बौद्ध धर्म की शुरुआत किस शिक्षक की शिक्षाओं से जुड़ी है?",
+          "सही जवाब! बुद्ध की शिक्षाओं से। इनमें दुःख और उससे मुक्ति के मार्ग पर चर्चा होती है।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "buddhism kya hai",
+          "quiz me",
+          "Gautama Buddha"
+        ],
+        "answers": [
+          "Buddhism ki shuruaat pracheen South Asia mein Buddha ki teachings se hui.",
+          "Buddhism ki shuruaat kis teacher ki teachings se judi hai?",
+          "Sahi jawab! Buddha ki teachings se. Inmein dukh aur usse mukti ke raaste ki baat hoti hai."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "बुद्ध",
+          "quiz me",
+          "बोधगया"
+        ],
+        "answers": [
+          "सिद्धार्थ गौतम एक आध्यात्मिक शिक्षक थे जिन्हें बुद्ध कहा जाता है।",
+          "बौद्ध परंपरा के अनुसार बुद्ध को ज्ञान कहाँ मिला?",
+          "सही जवाब! बोधगया में। सिद्धार्थ गौतम को ही बुद्ध कहा जाता है।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "buddha kaun the",
+          "quiz me",
+          "Bodh Gaya"
+        ],
+        "answers": [
+          "Siddhartha Gautama ek spiritual teacher the jinhe Buddha kaha jaata hai.",
+          "Buddhist tradition ke mutabik Buddha ko gyaan kahan mila?",
+          "Sahi jawab! Bodh Gaya mein. Siddhartha Gautama ko hi Buddha kehte hain."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "जैन धर्म",
+          "quiz me",
+          "अहिंसा"
+        ],
+        "answers": [
+          "जैन धर्म में अहिंसा और आत्मा की मुक्ति पर विशेष बल दिया जाता है।",
+          "जीवों को हानि न पहुँचाने के सिद्धांत को क्या कहते हैं?",
+          "सही जवाब! अहिंसा। जैन धर्म में इस सिद्धांत का विशेष महत्व है।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "jain dharm kya hai",
+          "quiz me",
+          "Ahimsa"
+        ],
+        "answers": [
+          "Jainism mein ahimsa aur aatma ki liberation par khaas zor diya jaata hai.",
+          "Jeevon ko nuksan na pahunchane ke principle ko kya kehte hain?",
+          "Sahi jawab! Ahimsa. Jain dharm mein is principle ki khaas ahmiyat hai."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "महावीर",
+          "quiz me",
+          "महावीर"
+        ],
+        "answers": [
+          "जैन परंपरा में महावीर को वर्तमान कालचक्र का 24वाँ तीर्थंकर माना जाता है।",
+          "जैन परंपरा में वर्तमान कालचक्र के 24वें तीर्थंकर कौन हैं?",
+          "सही जवाब! महावीर। उनकी शिक्षाओं में संयम और अहिंसा पर ज़ोर है।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "mahavir kaun the",
+          "quiz me",
+          "Mahavira"
+        ],
+        "answers": [
+          "Jain parampara mein Mahavira ko is time cycle ka 24va Tirthankar maana jaata hai.",
+          "Jain tradition mein is time cycle ke 24ve Tirthankar kaun hain?",
+          "Sahi jawab! Mahavira. Unki shiksha mein sanyam aur ahimsa par zor hai."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "पढ़ाई कैसे करें",
+          "quiz me",
+          "अपने शब्दों में समझाना"
+        ],
+        "answers": [
+          "एक छोटा विषय पढ़ें। फिर किताब बंद करके उसे अपने शब्दों में समझाने की कोशिश करें।",
+          "किताब बंद करने के बाद आप क्या कर सकते हैं?",
+          "सही जवाब! विषय को अपने शब्दों में समझाएँ। जो भूल गए उस पर सवाल बनाकर कल फिर कोशिश करें।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "padhai kaise karu",
+          "quiz me",
+          "Active recall"
+        ],
+        "answers": [
+          "Ek chhota topic padho. Phir book band karke use apne words mein samjhao.",
+          "Book band karne ke baad kya kar sakte ho?",
+          "Sahi jawab! Topic apne words mein samjhao. Jo bhool gaye us par questions bana kar kal phir try karo."
+        ],
+        "passed": true
+      }
+    ],
+    "daily": [
+      {
+        "prompts": [
+          "help me plan my day",
+          "tell me more"
+        ],
+        "answers": [
+          "Pick one thing you want finished by tonight. Give it a time slot before filling in smaller tasks.",
+          "For example, reserve the first half hour for your main task and leave ten minutes between appointments."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "दिन की योजना कैसे बनाऊँ",
+          "tell me more"
+        ],
+        "answers": [
+          "पहले एक काम चुनें जिसे आज पूरा करना है। बाकी काम लिखने से पहले उसके लिए समय तय करें।",
+          "मिसाल के लिए, सुबह आधा घंटा उस काम के लिए रखें और दो कामों के बीच थोड़ा खाली समय छोड़ें।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "din ka plan kaise banau",
+          "tell me more"
+        ],
+        "answers": [
+          "Pehle ek kaam chuno jo aaj khatam karna hai. Baaki tasks se pehle uske liye time rakho.",
+          "Jaise subah aadha ghanta main task ke liye rakho aur do kaamon ke beech thoda gap chhodo."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "how can i focus",
+          "tell me more"
+        ],
+        "answers": [
+          "Choose a tiny first step and set a ten-minute timer. Put your phone out of reach until it rings.",
+          "If another task comes to mind, write it down and return to the one in front of you."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "ध्यान कैसे लगाऊँ",
+          "tell me more"
+        ],
+        "answers": [
+          "एक छोटा काम चुनें और दस मिनट का टाइमर लगाएँ। तब तक फोन दूर रखें।",
+          "बीच में कोई दूसरा काम याद आए तो उसे लिख लें और पहले काम पर लौट आएँ।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "focus kaise karu",
+          "tell me more"
+        ],
+        "answers": [
+          "Ek chhota kaam chuno aur das minute ka timer lagao. Tab tak phone door rakho.",
+          "Doosra kaam yaad aaye toh use likh lo aur pehle kaam par laut aao."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "i am bored",
+          "tell me more"
+        ],
+        "answers": [
+          "Try a five-minute challenge. Pick three objects near you and invent a story that connects them.",
+          "For example, a key opens a notebook that tells a cup where to find its missing handle."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मैं बोर हो रहा हूँ",
+          "tell me more"
+        ],
+        "answers": [
+          "आसपास की तीन चीज़ें चुनें और पाँच मिनट में उन्हें जोड़कर एक कहानी बनाएँ।",
+          "जैसे एक चाबी से एक डायरी खुली। उसमें लिखा था कि कप का खोया हुआ हैंडल कहाँ है।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "main bore ho raha hu",
+          "tell me more"
+        ],
+        "answers": [
+          "Aas paas ki teen cheezein chuno aur paanch minute mein unhe jod kar ek kahani banao.",
+          "Jaise ek chaabi se diary khuli. Usmein likha tha ki cup ka khoya hua handle kahan hai."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "how do i apologize",
+          "tell me more"
+        ],
+        "answers": [
+          "Name what you did, acknowledge its effect and say what you will change.",
+          "For example, “I'm sorry I interrupted you. You lost your chance to finish. I'll wait until you're done next time.”"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "माफी कैसे मांगूँ",
+          "tell me more"
+        ],
+        "answers": [
+          "बताएँ कि आपसे क्या गलती हुई और उसका क्या असर पड़ा। फिर बताएँ कि आप क्या बदलेंगे।",
+          "जैसे, मुझे अफ़सोस है कि मैंने तुम्हारी बात काटी। अगली बार मैं पहले तुम्हारी पूरी बात सुनूँगा।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "sorry kaise bolu",
+          "tell me more"
+        ],
+        "answers": [
+          "Apni galti aur uska asar batao. Phir kaho ki agli baar kya badloge.",
+          "Jaise, sorry maine tumhari baat kaati. Agli baar pehle tumhari poori baat sununga."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "help me make a shopping list",
+          "tell me more"
+        ],
+        "answers": [
+          "Choose two meals and list their ingredients. Cross off what you already have before shopping.",
+          "For dal and rice, check your lentils, rice, spices and cooking oil. Add only what is missing."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "खरीदारी की सूची कैसे बनाऊँ",
+          "tell me more"
+        ],
+        "answers": [
+          "दो समय का खाना तय करें। सामग्री की सूची बनाकर जो घर में है उसे काट दें।",
+          "दाल चावल के लिए दाल, चावल, मसाले और तेल जाँचें। जो कम है वही खरीदें।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "grocery list kaise banau",
+          "tell me more"
+        ],
+        "answers": [
+          "Do meals decide karo aur ingredients likho. Jo ghar par hai use list se hata do.",
+          "Dal chawal ke liye dal, chawal, masale aur tel check karo. Sirf jo kam hai woh kharido."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "what should i pack for a trip",
+          "tell me more"
+        ],
+        "answers": [
+          "Start with your ID, tickets, phone charger and clothes for the weather. Add toiletries and anything you use every day.",
+          "Pack by activity. For a rainy walking trip, include a raincoat, spare socks and a bag for wet clothes."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "सफर में क्या ले जाऊँ",
+          "tell me more"
+        ],
+        "answers": [
+          "पहचान पत्र, टिकट, चार्जर और मौसम के हिसाब से कपड़े रखें। रोज़ इस्तेमाल की चीज़ें भी जोड़ें।",
+          "बारिश में पैदल घूमना हो तो रेनकोट, अतिरिक्त मोज़े और गीले कपड़ों के लिए थैला रखें।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "trip par kya le jau",
+          "tell me more"
+        ],
+        "answers": [
+          "ID, ticket, charger aur mausam ke hisaab se kapde rakho. Roz ki zaroori cheezein bhi jodo.",
+          "Baarish mein walk karni ho toh raincoat, extra socks aur geele kapdon ke liye bag rakho."
+        ],
+        "passed": true
+      }
+    ],
+    "independent": [
+      {
+        "prompts": [
+          "Could you help me organize my day?"
+        ],
+        "answers": [
+          "Pick one thing you want finished by tonight. Give it a time slot before filling in smaller tasks."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "How can I stay focused?"
+        ],
+        "answers": [
+          "Choose a tiny first step and set a ten-minute timer. Put your phone out of reach until it rings."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "I'm bored, what now?"
+        ],
+        "answers": [
+          "Want a little challenge? Find three things nearby and invent a story connecting them."
+        ],
+        "passed": false
+      },
+      {
+        "prompts": [
+          "Please help me say sorry"
+        ],
+        "answers": [
+          "Name what you did, acknowledge its effect and say what you will change."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Make a grocery shopping list please"
+        ],
+        "answers": [
+          "Choose two meals and list their ingredients. Cross off what you already have before shopping."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Can you make a travel checklist?"
+        ],
+        "answers": [
+          "Start with your ID, tickets, phone charger and clothes for the weather. Add toiletries and anything you use every day."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे आज का प्लान बताओ"
+        ],
+        "answers": [
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "passed": false
+      },
+      {
+        "prompts": [
+          "पढ़ाई में ध्यान कैसे लगाऊँ?"
+        ],
+        "answers": [
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "passed": false
+      },
+      {
+        "prompts": [
+          "मुझे कुछ मज़ेदार बताओ"
+        ],
+        "answers": [
+          "आसपास की तीन चीज़ें चुनें और पाँच मिनट में उन्हें जोड़कर एक कहानी बनाएँ।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "मुझे बताओ सॉरी कैसे बोलूँ"
+        ],
+        "answers": [
+          "बताएँ कि आपसे क्या गलती हुई और उसका क्या असर पड़ा। फिर बताएँ कि आप क्या बदलेंगे।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Rashan ki list banao please"
+        ],
+        "answers": [
+          "Do meals decide karo aur ingredients likho. Jo ghar par hai use list se hata do."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Trip ki packing kaise karoon?"
+        ],
+        "answers": [
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "passed": false
+      }
+    ],
+    "retry": [
+      {
+        "prompts": [
+          "नालंदा",
+          "quiz me",
+          "Delhi",
+          "Bihar"
+        ],
+        "answers": [
+          "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+          "प्राचीन नालंदा आज के किस राज्य में था?",
+          "यह सही नहीं है। फिर कोशिश करें या 'जवाब बताओ' लिखें।",
+          "सही जवाब! नालंदा बिहार में था। वहाँ पढ़ने के लिए एशिया के कई क्षेत्रों से लोग आते थे।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "नालंदा",
+          "quiz me",
+          "Bihar or Delhi",
+          "Bihar"
+        ],
+        "answers": [
+          "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+          "प्राचीन नालंदा आज के किस राज्य में था?",
+          "मैं यह जवाब जाँच नहीं पाया। छोटा जवाब दें या 'जवाब बताओ' लिखें।",
+          "सही जवाब! नालंदा बिहार में था। वहाँ पढ़ने के लिए एशिया के कई क्षेत्रों से लोग आते थे।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "नालंदा",
+          "quiz me",
+          "not Bihar",
+          "Bihar"
+        ],
+        "answers": [
+          "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+          "प्राचीन नालंदा आज के किस राज्य में था?",
+          "मैं यह जवाब जाँच नहीं पाया। छोटा जवाब दें या 'जवाब बताओ' लिखें।",
+          "सही जवाब! नालंदा बिहार में था। वहाँ पढ़ने के लिए एशिया के कई क्षेत्रों से लोग आते थे।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "नालंदा",
+          "quiz me",
+          "बिहार नहीं",
+          "Bihar"
+        ],
+        "answers": [
+          "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+          "प्राचीन नालंदा आज के किस राज्य में था?",
+          "मैं यह जवाब जाँच नहीं पाया। छोटा जवाब दें या 'जवाब बताओ' लिखें।",
+          "सही जवाब! नालंदा बिहार में था। वहाँ पढ़ने के लिए एशिया के कई क्षेत्रों से लोग आते थे।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "नालंदा",
+          "quiz me",
+          "Bihar and Punjab",
+          "Bihar"
+        ],
+        "answers": [
+          "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+          "प्राचीन नालंदा आज के किस राज्य में था?",
+          "मैं यह जवाब जाँच नहीं पाया। छोटा जवाब दें या 'जवाब बताओ' लिखें।",
+          "सही जवाब! नालंदा बिहार में था। वहाँ पढ़ने के लिए एशिया के कई क्षेत्रों से लोग आते थे।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "नालंदा",
+          "quiz me",
+          "Bihar 2020",
+          "Bihar"
+        ],
+        "answers": [
+          "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+          "प्राचीन नालंदा आज के किस राज्य में था?",
+          "मैं यह जवाब जाँच नहीं पाया। छोटा जवाब दें या 'जवाब बताओ' लिखें।",
+          "सही जवाब! नालंदा बिहार में था। वहाँ पढ़ने के लिए एशिया के कई क्षेत्रों से लोग आते थे।"
+        ],
+        "passed": true
+      }
+    ],
+    "unrelated": [
+      {
+        "prompts": [
+          "How much do groceries cost today?"
+        ],
+        "answers": [
+          "I'm not sure I understand. Could you name the topic or rephrase your question?"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Plan my trip to Japan"
+        ],
+        "answers": [
+          "I'm not sure I understand. Could you name the topic or rephrase your question?"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "दाल का दाम क्या है?"
+        ],
+        "answers": [
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Mera flight ticket kab hai?"
+        ],
+        "answers": [
+          "Topic ka naam batakar sawaal dobara poochhein."
+        ],
+        "passed": true
+      }
+    ]
+  }
+}

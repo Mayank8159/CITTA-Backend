@@ -4,7 +4,7 @@ from training.indic_data import lessons
 
 DAILY = """
 @plan
-en|help me plan my day;how should i plan my day;make a daily plan|Pick one thing you want finished by tonight. Give it a time slot before filling in smaller tasks.|For example, reserve the first half hour for your main task and leave ten minutes between appointments.
+en|help me plan my day;help me schedule my day;make a daily plan|Pick one thing you want finished by tonight. Give it a time slot before filling in smaller tasks.|For example, reserve the first half hour for your main task and leave ten minutes between appointments.
 hi|दिन की योजना कैसे बनाऊँ;मेरा दिन प्लान करो;आज का प्लान बनाओ|पहले एक काम चुनें जिसे आज पूरा करना है। बाकी काम लिखने से पहले उसके लिए समय तय करें।|मिसाल के लिए, सुबह आधा घंटा उस काम के लिए रखें और दो कामों के बीच थोड़ा खाली समय छोड़ें।
 mix|din ka plan kaise banau;aaj ka plan batao;mera din plan karo|Pehle ek kaam chuno jo aaj khatam karna hai. Baaki tasks se pehle uske liye time rakho.|Jaise subah aadha ghanta main task ke liye rakho aur do kaamon ke beech thoda gap chhodo.
 @focus

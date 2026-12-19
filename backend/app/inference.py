@@ -223,6 +223,7 @@ def respond(message, previous, hidden, records, alpha, variant):
     subject = None
     reading = None
     indic_code = None
+    feedback = ""
     if not tool and model.indic is not None:
         indic_route = model.indic.route(
             message, records, previous["step"], meta["version"]
@@ -270,12 +271,32 @@ def respond(message, previous, hidden, records, alpha, variant):
                 )
             else:
                 idx, detail = model.indic.position(indic_code)
+                subject = f"indic/{meta['version']}/{idx}/{detail}"
+                if domain in {"correct", "retry", "ungraded"}:
+                    hi = language == "hi"
+                    if domain == "correct":
+                        feedback = "सही जवाब! " if hi else "Sahi jawab! "
+                    else:
+                        if domain == "retry":
+                            hint = (
+                                "यह सही नहीं है। फिर कोशिश करें या 'जवाब बताओ' लिखें।"
+                                if hi
+                                else "Yeh sahi nahi hai. Phir try karo ya 'jawab batao' likho."
+                            )
+                        else:
+                            hint = (
+                                "मैं यह जवाब जाँच नहीं पाया। छोटा जवाब दें या 'जवाब बताओ' लिखें।"
+                                if hi
+                                else "Main yeh jawab check nahi kar paya. Short answer do ya 'jawab batao' likho."
+                            )
+                        tool = Answer(hint, "clarification", subject=subject)
+                        indic_code = None
+                    domain = model.indic.topics[idx][1]
                 routing = dict(
                     intent=domain,
                     decision="context" if detail else "matched",
                     language=language,
                 )
-                subject = f"indic/{meta['version']}/{idx}/{detail}"
     if (
         not tool
         and code is None
@@ -433,7 +454,7 @@ def respond(message, previous, hidden, records, alpha, variant):
     if tool:
         reply = tool.text
     elif indic_code is not None:
-        reply = model.indic.reply(indic_code)
+        reply = feedback + model.indic.reply(indic_code)
     elif code is not None:
         # Each selected variant decodes deterministically.
         condition = model.router["codes"][code].unsqueeze(0)

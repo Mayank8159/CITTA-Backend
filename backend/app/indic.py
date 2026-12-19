@@ -6,6 +6,8 @@ import unicodedata
 import torch
 from torch import nn
 
+from .indic_answers import grade, paraphrase
+
 
 class IndicDecoder(nn.Module):
     def __init__(self, topics, vocab):
@@ -259,6 +261,7 @@ class Indic:
         self.routes = bundle["routes"]
         self.flexible = flexible_routes(self.routes) if bundle.get("flexible") else {}
         self.practice = bundle.get("practice", [])
+        self.everyday = bundle.get("everyday", False)
         self.decoder = IndicDecoder(
             (len(self.topics) + len(self.practice)) * 2, len(self.vocab)
         )
@@ -280,9 +283,18 @@ class Indic:
     def route(self, message, records, step, version):
         ws = tokens(message)
         text = " ".join(ws)
+        if self.everyday:
+            ws = paraphrase(ws)
         if self.practice:
             ws = practice_words(ws)
         lang = language(ws)
+        if (
+            self.everyday
+            and lang == "en"
+            and set(ws) & {"mera", "aaj", "main", "kuch", "karo", "banao", "hu"}
+            and signature(ws) in self.routes["mix"]
+        ):
+            lang = "mix"
         row = self.routes.get(lang, {}).get(signature(ws))
         if self.flexible and row is None and lang != "en" and text not in SWITCH:
             row = self.flexible.get((lang, flexible_signature(ws)))
@@ -298,6 +310,36 @@ class Indic:
             depth = int(prev[2])
             if depth >= 2 and last not in self.practice:
                 return None, "unknown", None, prior_lang
+            if (
+                self.everyday
+                and depth == 2
+                and text not in SWITCH
+                and text not in QUIZ
+                and text not in REVEAL
+                and text not in FOLLOWUPS[prior_lang]
+                and text not in FOLLOWUPS["en"]
+                and not (ws and ws[0] in {"और", "aur"})
+                and text
+                not in {
+                    "stop",
+                    "cancel",
+                    "quit",
+                    "bye",
+                    "exit",
+                    "stop quiz",
+                    "बस",
+                    "रुको",
+                    "bas",
+                }
+            ):
+                verdict = grade(key, message)
+                if verdict or (
+                    row is None and len(ws) <= 6 and not message.strip().endswith("?")
+                ):
+                    code = 2 * (len(self.topics) + self.practice.index(last)) + int(
+                        verdict == "correct"
+                    )
+                    return code, verdict or "ungraded", self.topics[last][2], prior_lang
             if last in self.practice and text in QUIZ:
                 row, detail = last, 2
             elif last in self.practice and depth == 2 and text in REVEAL:

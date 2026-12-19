@@ -8,7 +8,7 @@ CITTA is an experimental conversational AI backend built with FastAPI and PyTorc
 
 ## Project status
 
-[Medium v11](docs/MEDIUM.md) adds Hindi and Hinglish practice questions to 12 of the [24 course topics](docs/MULTILINGUAL.md). Try `बुद्ध`, then `सवाल पूछो`, then `in Hinglish` and `show answer` in one local session. Small remains in production.
+[Medium v12](docs/MEDIUM.md) adds six everyday topics in English, Hindi and Hinglish, plus short-answer grading for 12 Hindi and Hinglish quizzes. Try `नालंदा`, `quiz me`, `Delhi`, then `Bihar` in one local session. Small remains in production.
 
 CITTA Small is live on Lambda in Sydney. The [release checks](docs/SMALL_RELEASE.md) cover both repaired conversations, 12/12 completed dialogues and authenticated API verification. [Check readiness](https://rkhz7cngr0.execute-api.ap-southeast-2.amazonaws.com/ready).
 
