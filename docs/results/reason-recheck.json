@@ -1,0 +1,409 @@
+[
+  {
+    "version": "35527c5e4aec362b",
+    "summary": {
+      "questions": 12,
+      "previous": 2,
+      "controls": 8,
+      "traces": 6,
+      "fresh": 8,
+      "fresh_controls": 6
+    },
+    "rows": [
+      {
+        "group": "questions",
+        "prompt": "Can the same function be called several times with new arguments?",
+        "responses": [
+          "Yes. You can call a function repeatedly. Each call receives its own arguments and local variables. Shared state can still change between calls.",
+          "If double(n) returns n * 2, double(3) returns 6 and double(5) returns 10. You only define double once."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompt": "Is it possible to invoke a function twice?",
+        "responses": [
+          "Yes. You can call a function repeatedly. Each call receives its own arguments and local variables. Shared state can still change between calls.",
+          "If double(n) returns n * 2, double(3) returns 6 and double(5) returns 10. You only define double once."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompt": "What job does a variable do in a computer program?",
+        "responses": [
+          "A variable lets you name a value, use it in different parts of your code and update what the name refers to as the program runs.",
+          "After points = 4 and points = points + 2, points refers to 6. The second line uses the old value before assigning the new one."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompt": "Why would I give a value a variable name?",
+        "responses": [
+          "A variable lets you name a value, use it in different parts of your code and update what the name refers to as the program runs.",
+          "After points = 4 and points = points + 2, points refers to 6. The second line uses the old value before assigning the new one."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompt": "How is printing a result different from returning it?",
+        "responses": [
+          "In Python, return ends a function and sends a value to its caller. print displays text. A function that only prints and reaches its end returns None.",
+          "If show() only prints 7, x = show() displays 7 and leaves x equal to None. If show() returns 7 instead, x gets 7."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompt": "Does print do the same thing as return in Python?",
+        "responses": [
+          "In Python, return ends a function and sends a value to its caller. print displays text. A function that only prints and reaches its end returns None.",
+          "If show() only prints 7, x = show() displays 7 and leaves x equal to None. If show() returns 7 instead, x gets 7."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompt": "How do I decide between a while loop and a for loop?",
+        "responses": [
+          "Use a for loop to visit items in a sequence. Use a while loop to repeat as long as a condition stays true. Make sure the condition can become false.",
+          "Use for item in items to process a list. Use while remaining > 0 to repeat until a changing count reaches zero."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompt": "When should I prefer for over while?",
+        "responses": [
+          "Use a for loop to visit items in a sequence. Use a while loop to repeat as long as a condition stays true. Make sure the condition can become false.",
+          "Use for item in items to process a list. Use while remaining > 0 to repeat until a changing count reaches zero."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompt": "Why is the last number missing from a Python range?",
+        "responses": [
+          "Python range includes its start and excludes its stop. With a step of one, range(n) gives n integers starting at zero for nonnegative n.",
+          "range(2, 5) produces 2, 3 and 4. To include 5 with a step of one, use range(2, 6)."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompt": "Is the end value included by range in Python?",
+        "responses": [
+          "Python range includes its start and excludes its stop. With a step of one, range(n) gives n integers starting at zero for nonnegative n.",
+          "range(2, 5) produces 2, 3 and 4. To include 5 with a step of one, use range(2, 6)."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompt": "What is the difference between assignment and comparison in Python?",
+        "responses": [
+          "In Python, = assigns a value to a target. The double equals operator == tests whether two values are equal.",
+          "After score = 5, score == 5 evaluates to True and score == 4 evaluates to False. Neither comparison changes score."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompt": "How does == differ from = in code?",
+        "responses": [
+          "In Python, = assigns a value to a target. The double equals operator == tests whether two values are equal.",
+          "After score = 5, score == 5 evaluates to True and score == 4 evaluates to False. Neither comparison changes score."
+        ],
+        "passed": true
+      },
+      {
+        "group": "fresh",
+        "prompt": "Do I have to redefine a function before I call it again?",
+        "responses": [
+          "Yes. You can call a function repeatedly. Each call receives its own arguments and local variables. Shared state can still change between calls.",
+          "If double(n) returns n * 2, double(3) returns 6 and double(5) returns 10. You only define double once."
+        ],
+        "passed": true
+      },
+      {
+        "group": "fresh",
+        "prompt": "Is there a limit of one call per function?",
+        "responses": [
+          "I do not have enough information to know that.",
+          "Which topic would you like me to explain further?"
+        ],
+        "passed": false
+      },
+      {
+        "group": "fresh",
+        "prompt": "How does naming a value help when coding?",
+        "responses": [
+          "A variable is a name a program uses to refer to a value.",
+          "In Python, score = 3 gives the name score the value 3. After score = score + 1, it refers to 4."
+        ],
+        "passed": false
+      },
+      {
+        "group": "fresh",
+        "prompt": "What is the benefit of saving a result in a variable?",
+        "responses": [
+          "I do not have enough information to know that.",
+          "Which topic would you like me to explain further?"
+        ],
+        "passed": false
+      },
+      {
+        "group": "fresh",
+        "prompt": "Can I use print instead of returning a value to the caller?",
+        "responses": [
+          "In Python, return ends a function and sends a value to its caller. print displays text. A function that only prints and reaches its end returns None.",
+          "If show() only prints 7, x = show() displays 7 and leaves x equal to None. If show() returns 7 instead, x gets 7."
+        ],
+        "passed": true
+      },
+      {
+        "group": "fresh",
+        "prompt": "How do return and print differ inside a function?",
+        "responses": [
+          "In Python, return ends a function and sends a value to its caller. print displays text. A function that only prints and reaches its end returns None.",
+          "If show() only prints 7, x = show() displays 7 and leaves x equal to None. If show() returns 7 instead, x gets 7."
+        ],
+        "passed": true
+      },
+      {
+        "group": "fresh",
+        "prompt": "Which is better for looping, while or for?",
+        "responses": [
+          "Use a for loop to visit items in a sequence. Use a while loop to repeat as long as a condition stays true. Make sure the condition can become false.",
+          "Use for item in items to process a list. Use while remaining > 0 to repeat until a changing count reaches zero."
+        ],
+        "passed": true
+      },
+      {
+        "group": "fresh",
+        "prompt": "What sets a while loop apart from a for loop?",
+        "responses": [
+          "Use a for loop to visit items in a sequence. Use a while loop to repeat as long as a condition stays true. Make sure the condition can become false.",
+          "Use for item in items to process a list. Use while remaining > 0 to repeat until a changing count reaches zero."
+        ],
+        "passed": true
+      },
+      {
+        "group": "fresh",
+        "prompt": "Does range in Python leave out its final number?",
+        "responses": [
+          "Python range includes its start and excludes its stop. With a step of one, range(n) gives n integers starting at zero for nonnegative n.",
+          "range(2, 5) produces 2, 3 and 4. To include 5 with a step of one, use range(2, 6)."
+        ],
+        "passed": true
+      },
+      {
+        "group": "fresh",
+        "prompt": "Is the stop argument part of the sequence produced by range?",
+        "responses": [
+          "I do not have enough information to know that.",
+          "Which topic would you like me to explain further?"
+        ],
+        "passed": false
+      },
+      {
+        "group": "fresh",
+        "prompt": "Is a single equals sign a test of equality in Python?",
+        "responses": [
+          "In Python, = assigns a value to a target. The double equals operator == tests whether two values are equal.",
+          "After score = 5, score == 5 evaluates to True and score == 4 evaluates to False. Neither comparison changes score."
+        ],
+        "passed": true
+      },
+      {
+        "group": "fresh",
+        "prompt": "Why compare numbers with == rather than =?",
+        "responses": [
+          "In Python, = assigns a value to a target. The double equals operator == tests whether two values are equal.",
+          "After score = 5, score == 5 evaluates to True and score == 4 evaluates to False. Neither comparison changes score."
+        ],
+        "passed": true
+      },
+      {
+        "group": "previous",
+        "prompt": "Can I call the same function more than once?",
+        "responses": [
+          "Yes. You can call a function repeatedly. Each call receives its own arguments and local variables. Shared state can still change between calls.",
+          "If double(n) returns n * 2, double(3) returns 6 and double(5) returns 10. You only define double once."
+        ],
+        "passed": true
+      },
+      {
+        "group": "previous",
+        "prompt": "What role do variables play when writing code?",
+        "responses": [
+          "A variable lets you name a value, use it in different parts of your code and update what the name refers to as the program runs.",
+          "After points = 4 and points = points + 2, points refers to 6. The second line uses the old value before assigning the new one."
+        ],
+        "passed": true
+      },
+      {
+        "group": "controls",
+        "prompt": "How can I print a return shipping label?",
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "controls",
+        "prompt": "Can I call a friend twice from this phone?",
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "controls",
+        "prompt": "Is the mountain range visible from here?",
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "controls",
+        "prompt": "Can I book a function room for tomorrow?",
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "controls",
+        "prompt": "Which variables affect rainfall?",
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "controls",
+        "prompt": "How do I return a printer to a shop?",
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "controls",
+        "prompt": "Can you compare the prices of two apartments?",
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "controls",
+        "prompt": "Is a while a long time?",
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "fresh_controls",
+        "prompt": "When should I return a library book?",
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "fresh_controls",
+        "prompt": "How often should I call my parents?",
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "fresh_controls",
+        "prompt": "Does the electric car have enough range for my trip?",
+        "responses": [
+          "Do you mean the Python range function, or a different kind of range?"
+        ],
+        "passed": true
+      },
+      {
+        "group": "fresh_controls",
+        "prompt": "Where can I print my plane ticket?",
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "fresh_controls",
+        "prompt": "Can you send me the assignment deadline?",
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "fresh_controls",
+        "prompt": "Can a wedding function last until midnight?",
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "traces",
+        "prompt": "Trace Python:\ncount = 2\ncount *= 3\nprint(count + 1)",
+        "responses": [
+          "Steps\ncount = 2 -> count = 6 -> print(7)\nOutput\n7"
+        ],
+        "passed": true
+      },
+      {
+        "group": "traces",
+        "prompt": "Trace Python:\ns = 0\nfor i in range(1, 5):\n    s += i\nprint(s)",
+        "responses": [
+          "Steps\ns = 0 -> i = 1 -> s = 1 -> i = 2 -> s = 3 -> i = 3 -> s = 6 -> i = 4 -> s = 10 -> print(10)\nOutput\n10"
+        ],
+        "passed": true
+      },
+      {
+        "group": "traces",
+        "prompt": "Trace Python:\nfor n in range(5,0,-2): print(n)",
+        "responses": [
+          "Steps\nn = 5 -> print(5) -> n = 3 -> print(3) -> n = 1 -> print(1)\nOutput\n5\n3\n1"
+        ],
+        "passed": true
+      },
+      {
+        "group": "traces",
+        "prompt": "Trace Python:\nprint(-5 // 2)",
+        "responses": [
+          "Steps\nprint(-3)\nOutput\n-3"
+        ],
+        "passed": true
+      },
+      {
+        "group": "traces",
+        "prompt": "Trace Python:\nn = 10\nprint(n % 4)",
+        "responses": [
+          "Steps\nn = 10 -> print(2)\nOutput\n2"
+        ],
+        "passed": true
+      },
+      {
+        "group": "traces",
+        "prompt": "Trace Python:\nn = 3\nfor i in range(n): print(i * i)",
+        "responses": [
+          "Steps\nn = 3 -> i = 0 -> print(0) -> i = 1 -> print(1) -> i = 2 -> print(4)\nOutput\n0\n1\n4"
+        ],
+        "passed": true
+      }
+    ]
+  }
+]

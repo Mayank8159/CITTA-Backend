@@ -1,0 +1,12 @@
+{
+  "version": "a0813e6b4614677c",
+  "threads": 2,
+  "pairs": 48,
+  "mismatches": 0,
+  "full_ms": 93.1,
+  "cached_ms": 81.68,
+  "tokens_per_second": [
+    82.85,
+    103.71
+  ]
+}

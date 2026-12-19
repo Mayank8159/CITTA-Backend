@@ -1,0 +1,347 @@
+[
+  {
+    "version": "28bd04fdf5104229",
+    "summary": {
+      "questions": 12,
+      "outside": 6,
+      "math": 6,
+      "branches": 6
+    },
+    "rows": [
+      {
+        "group": "questions",
+        "prompts": [
+          "Can I run one function with two different sets of inputs?",
+          "Please give me a concrete example."
+        ],
+        "responses": [
+          "Yes. You can call a function repeatedly. Each call receives its own arguments and local variables. Shared state can still change between calls.",
+          "If double(n) returns n * 2, double(3) returns 6 and double(5) returns 10. You only define double once."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompts": [
+          "Do I get to call a Python function as many times as I want?",
+          "Please give me a concrete example."
+        ],
+        "responses": [
+          "Yes. You can call a function repeatedly. Each call receives its own arguments and local variables. Shared state can still change between calls.",
+          "If double(n) returns n * 2, double(3) returns 6 and double(5) returns 10. You only define double once."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompts": [
+          "Why keep a value in a variable instead of typing it again?",
+          "Please give me a concrete example."
+        ],
+        "responses": [
+          "A variable lets you name a value, use it in different parts of your code and update what the name refers to as the program runs.",
+          "After points = 4 and points = points + 2, points refers to 6. The second line uses the old value before assigning the new one."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompts": [
+          "What does putting a name on a value achieve in Python?",
+          "Please give me a concrete example."
+        ],
+        "responses": [
+          "A variable lets you name a value, use it in different parts of your code and update what the name refers to as the program runs.",
+          "After points = 4 and points = points + 2, points refers to 6. The second line uses the old value before assigning the new one."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompts": [
+          "Why does my function display a number but return None?",
+          "Please give me a concrete example."
+        ],
+        "responses": [
+          "In Python, return ends a function and sends a value to its caller. print displays text. A function that only prints and reaches its end returns None.",
+          "If show() only prints 7, x = show() displays 7 and leaves x equal to None. If show() returns 7 instead, x gets 7."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompts": [
+          "Will print pass a value back to the calling function?",
+          "Please give me a concrete example."
+        ],
+        "responses": [
+          "In Python, return ends a function and sends a value to its caller. print displays text. A function that only prints and reaches its end returns None.",
+          "If show() only prints 7, x = show() displays 7 and leaves x equal to None. If show() returns 7 instead, x gets 7."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompts": [
+          "When is a while loop more suitable than a for loop?",
+          "Please give me a concrete example."
+        ],
+        "responses": [
+          "Use a for loop to visit items in a sequence. Use a while loop to repeat as long as a condition stays true. Make sure the condition can become false.",
+          "Use for item in items to process a list. Use while remaining > 0 to repeat until a changing count reaches zero."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompts": [
+          "How should I pick between for and while in Python?",
+          "Please give me a concrete example."
+        ],
+        "responses": [
+          "Use a for loop to visit items in a sequence. Use a while loop to repeat as long as a condition stays true. Make sure the condition can become false.",
+          "Use for item in items to process a list. Use while remaining > 0 to repeat until a changing count reaches zero."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompts": [
+          "Does the upper limit count as part of Python range?",
+          "Please give me a concrete example."
+        ],
+        "responses": [
+          "Python range includes its start and excludes its stop. With a step of one, range(n) gives n integers starting at zero for nonnegative n.",
+          "range(2, 5) produces 2, 3 and 4. To include 5 with a step of one, use range(2, 6)."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompts": [
+          "Why does range stop before the specified end?",
+          "Please give me a concrete example."
+        ],
+        "responses": [
+          "Python range includes its start and excludes its stop. With a step of one, range(n) gives n integers starting at zero for nonnegative n.",
+          "range(2, 5) produces 2, 3 and 4. To include 5 with a step of one, use range(2, 6)."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompts": [
+          "Do I use = or == to check if two values match?",
+          "Please give me a concrete example."
+        ],
+        "responses": [
+          "In Python, = assigns a value to a target. The double equals operator == tests whether two values are equal.",
+          "After score = 5, score == 5 evaluates to True and score == 4 evaluates to False. Neither comparison changes score."
+        ],
+        "passed": true
+      },
+      {
+        "group": "questions",
+        "prompts": [
+          "Can you compare assigning a value with testing for equality?",
+          "Please give me a concrete example."
+        ],
+        "responses": [
+          "In Python, = assigns a value to a target. The double equals operator == tests whether two values are equal.",
+          "After score = 5, score == 5 evaluates to True and score == 4 evaluates to False. Neither comparison changes score."
+        ],
+        "passed": true
+      },
+      {
+        "group": "outside",
+        "prompts": [
+          "Which bus has the longest driving range?"
+        ],
+        "responses": [
+          "Do you mean the Python range function, or a different kind of range?"
+        ],
+        "passed": true
+      },
+      {
+        "group": "outside",
+        "prompts": [
+          "How do I return a borrowed camera?"
+        ],
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "outside",
+        "prompts": [
+          "Can I make an international call on this plan?"
+        ],
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "outside",
+        "prompts": [
+          "What size photo should I print?"
+        ],
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "outside",
+        "prompts": [
+          "How do I calculate the range of these temperatures?"
+        ],
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "outside",
+        "prompts": [
+          "Can I reserve a function hall for a party?"
+        ],
+        "responses": [
+          "I do not have enough information to know that."
+        ],
+        "passed": true
+      },
+      {
+        "group": "math",
+        "prompts": [
+          "What is 12.5% of 96?",
+          "increase that by 25%"
+        ],
+        "responses": [
+          "96 * (1/8) = 12\nCalculator \u00b7 12",
+          "12 * (5/4) = 15\nCalculator \u00b7 15"
+        ],
+        "passed": true
+      },
+      {
+        "group": "math",
+        "prompts": [
+          "Decrease 80 by 20 percent then add 6",
+          "10% of that"
+        ],
+        "responses": [
+          "80 * (4/5) = 64\n64 + 6 = 70\nCalculator \u00b7 70",
+          "70 * (1/10) = 7\nCalculator \u00b7 7"
+        ],
+        "passed": true
+      },
+      {
+        "group": "math",
+        "prompts": [
+          "Start with 250 then increase by 10% then decrease by 10%"
+        ],
+        "responses": [
+          "250 * (11/10) = 275\n275 * (9/10) = 495/2\nCalculator \u00b7 495/2"
+        ],
+        "passed": true
+      },
+      {
+        "group": "math",
+        "prompts": [
+          "Solve 3x + 2 = 10",
+          "multiply that by 6"
+        ],
+        "responses": [
+          "3x = 10 - (2) = 8\nx = 8 / (3) = 8/3\nCalculator \u00b7 8/3",
+          "8/3 * 6 = 16\nCalculator \u00b7 16"
+        ],
+        "passed": true
+      },
+      {
+        "group": "math",
+        "prompts": [
+          "Solve -2*x - 5 = 3",
+          "add 10 to that"
+        ],
+        "responses": [
+          "-2x = 3 - (-5) = 8\nx = 8 / (-2) = -4\nCalculator \u00b7 -4",
+          "-4 + 10 = 6\nCalculator \u00b7 6"
+        ],
+        "passed": true
+      },
+      {
+        "group": "math",
+        "prompts": [
+          "Solve 0.25x + 1.5 = 4",
+          "decrease it by 40%"
+        ],
+        "responses": [
+          "1/4x = 4 - (3/2) = 5/2\nx = 5/2 / (1/4) = 10\nCalculator \u00b7 10",
+          "10 * (3/5) = 6\nCalculator \u00b7 6"
+        ],
+        "passed": true
+      },
+      {
+        "group": "branches",
+        "prompts": [
+          "Trace Python:\nx = 7\nif x > 5:\n    print(x - 1)\nelse:\n    print(0)"
+        ],
+        "responses": [
+          "Steps\nx = 7 -> x > 5 is True -> print(6)\nOutput\n6"
+        ],
+        "passed": true
+      },
+      {
+        "group": "branches",
+        "prompts": [
+          "Trace Python:\nx = 2\nif x == 3:\n    print(0)\nelse:\n    print(x * 5)"
+        ],
+        "responses": [
+          "Steps\nx = 2 -> x == 3 is False -> print(10)\nOutput\n10"
+        ],
+        "passed": true
+      },
+      {
+        "group": "branches",
+        "prompts": [
+          "Trace Python:\ns=0\nfor n in range(1,7):\n    if n % 2 == 0:\n        s += n\nprint(s)"
+        ],
+        "responses": [
+          "Steps\ns = 0 -> n = 1 -> n % 2 == 0 is False -> n = 2 -> n % 2 == 0 is True -> s = 2 -> n = 3 -> n % 2 == 0 is False -> n = 4 -> n % 2 == 0 is True -> s = 6 -> n = 5 -> n % 2 == 0 is False -> n = 6 -> n % 2 == 0 is True -> s = 12 -> print(12)\nOutput\n12"
+        ],
+        "passed": true
+      },
+      {
+        "group": "branches",
+        "prompts": [
+          "Trace Python:\nfor n in range(5):\n    if n != 2:\n        print(n)"
+        ],
+        "responses": [
+          "Steps\nn = 0 -> n != 2 is True -> print(0) -> n = 1 -> n != 2 is True -> print(1) -> n = 2 -> n != 2 is False -> n = 3 -> n != 2 is True -> print(3) -> n = 4 -> n != 2 is True -> print(4)\nOutput\n0\n1\n3\n4"
+        ],
+        "passed": true
+      },
+      {
+        "group": "branches",
+        "prompts": [
+          "Trace Python:\nx = -3\nif x < 0: x = -x\nprint(x)"
+        ],
+        "responses": [
+          "Steps\nx = -3 -> x < 0 is True -> x = 3 -> print(3)\nOutput\n3"
+        ],
+        "passed": true
+      },
+      {
+        "group": "branches",
+        "prompts": [
+          "Trace Python:\nx=3\nif x <= 1: print(1)\nelif x >= 3: print(3)\nelse: print(2)"
+        ],
+        "responses": [
+          "Steps\nx = 3 -> x <= 1 is False -> x >= 3 is True -> print(3)\nOutput\n3"
+        ],
+        "passed": true
+      }
+    ]
+  }
+]

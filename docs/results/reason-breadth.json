@@ -1,0 +1,687 @@
+[
+  {
+    "version": "35527c5e4aec362b",
+    "summary": {
+      "openings": {
+        "first": 8,
+        "complete": 8,
+        "turns": 16,
+        "total": 16
+      },
+      "new": {
+        "first": 8,
+        "complete": 8,
+        "turns": 16,
+        "total": 16
+      },
+      "transfer": {
+        "first": 6,
+        "complete": 6,
+        "turns": 12,
+        "total": 16
+      },
+      "pairs": {
+        "first": 8,
+        "complete": 8,
+        "turns": 40,
+        "total": 40
+      },
+      "outside": {
+        "first": 8,
+        "complete": 8,
+        "turns": 8,
+        "total": 8
+      }
+    },
+    "rows": [
+      {
+        "group": "openings",
+        "prompts": [
+          "How can the assistant remember the start of our exchange?",
+          "Can you give an example?"
+        ],
+        "replies": [
+          "Memory keeps information available for later use.",
+          "For example, a previous message can help explain a follow-up."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "openings",
+        "prompts": [
+          "What makes a language model assign more importance to particular words?",
+          "Can you give an example?"
+        ],
+        "replies": [
+          "Attention gives more weight to relevant parts of a message.",
+          "For example, a pronoun can draw attention to an earlier noun."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "openings",
+        "prompts": [
+          "Why does a chatbot have an internal mood state?",
+          "Can you give an example?"
+        ],
+        "replies": [
+          "Affect is a changing pattern of emotional signals.",
+          "For example, a calmness score can rise after reassurance."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "openings",
+        "prompts": [
+          "How can I organize my work on a complicated assignment?",
+          "Can you give an example?"
+        ],
+        "replies": [
+          "Choose one priority and break it into small steps.",
+          "For example, start a project by listing the materials you need."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "openings",
+        "prompts": [
+          "Are the things we discuss in this session kept private?",
+          "Can you give an example?"
+        ],
+        "replies": [
+          "This service stores chat history. Avoid sharing private details.",
+          "Deleting a session removes its turns and associated ratings."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "openings",
+        "prompts": [
+          "How do training errors help an AI improve its predictions?",
+          "Can you give an example?"
+        ],
+        "replies": [
+          "Learning adjusts a model using examples and feedback.",
+          "For example, a prediction error can guide a weight update."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "openings",
+        "prompts": [
+          "How can I avoid losing focus during an assignment?",
+          "Can you give an example?"
+        ],
+        "replies": [
+          "Try one task for ten minutes with distractions out of reach.",
+          "For example, put your phone away while you read one page."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "openings",
+        "prompts": [
+          "What happens if I give one of your replies a poor rating?",
+          "Can you give an example?"
+        ],
+        "replies": [
+          "A rating records feedback for later review.",
+          "A rating does not immediately change my model weights."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "new",
+        "prompts": [
+          "What does a programmer mean by an algorithm?",
+          "Can you give an example?"
+        ],
+        "replies": [
+          "An algorithm is a sequence of steps for solving a problem.",
+          "To find the largest value, keep the first value, then replace it whenever you see a larger one."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "new",
+        "prompts": [
+          "How would you describe an algorithm to someone new to coding?",
+          "Can you give an example?"
+        ],
+        "replies": [
+          "An algorithm is a sequence of steps for solving a problem.",
+          "To find the largest value, keep the first value, then replace it whenever you see a larger one."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "new",
+        "prompts": [
+          "Why would I use variables in my script?",
+          "Can you give an example?"
+        ],
+        "replies": [
+          "A variable is a name a program uses to refer to a value.",
+          "In Python, score = 3 gives the name score the value 3. After score = score + 1, it refers to 4."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "new",
+        "prompts": [
+          "How can a program keep a value under a name?",
+          "Can you give an example?"
+        ],
+        "replies": [
+          "A variable is a name a program uses to refer to a value.",
+          "In Python, score = 3 gives the name score the value 3. After score = score + 1, it refers to 4."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "new",
+        "prompts": [
+          "How can my program repeat the same instruction multiple times?",
+          "Can you give an example?"
+        ],
+        "replies": [
+          "A loop repeats a block of instructions for each item or while a condition holds.",
+          "In Python, for n in range(3): print(n) displays 0, 1 and 2 on separate lines."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "new",
+        "prompts": [
+          "What are loops useful for when coding?",
+          "Can you give an example?"
+        ],
+        "replies": [
+          "A loop repeats a block of instructions for each item or while a condition holds.",
+          "In Python, for n in range(3): print(n) displays 0, 1 and 2 on separate lines."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "new",
+        "prompts": [
+          "How do functions let programmers reuse their code?",
+          "Can you give an example?"
+        ],
+        "replies": [
+          "A function groups instructions into a reusable operation. It can accept inputs and return a result.",
+          "In Python, def double(n): return n * 2 defines a function. Calling double(4) returns 8."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "new",
+        "prompts": [
+          "What is the point of defining a function in a script?",
+          "Can you give an example?"
+        ],
+        "replies": [
+          "A function groups instructions into a reusable operation. It can accept inputs and return a result.",
+          "In Python, def double(n): return n * 2 defines a function. Calling double(4) returns 8."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "transfer",
+        "prompts": [
+          "What purpose does a variable serve in Python?",
+          "Please show a practical example."
+        ],
+        "replies": [
+          "A variable is a name a program uses to refer to a value.",
+          "In Python, score = 3 gives the name score the value 3. After score = score + 1, it refers to 4."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "transfer",
+        "prompts": [
+          "How do I run a chunk of code over and over again?",
+          "Please show a practical example."
+        ],
+        "replies": [
+          "A loop repeats a block of instructions for each item or while a condition holds.",
+          "In Python, for n in range(3): print(n) displays 0, 1 and 2 on separate lines."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "transfer",
+        "prompts": [
+          "Why do software engineers need algorithms?",
+          "Please show a practical example."
+        ],
+        "replies": [
+          "An algorithm is a sequence of steps for solving a problem.",
+          "To find the largest value, keep the first value, then replace it whenever you see a larger one."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "transfer",
+        "prompts": [
+          "Can I call the same function more than once?",
+          "Please show a practical example."
+        ],
+        "replies": [
+          "Yes. You can call a function repeatedly. Each call receives its own arguments and local variables. Shared state can still change between calls.",
+          "If double(n) returns n * 2, double(3) returns 6 and double(5) returns 10. You only define double once."
+        ],
+        "passed": [
+          false,
+          false
+        ]
+      },
+      {
+        "group": "transfer",
+        "prompts": [
+          "What does a loop do in a computer program?",
+          "Please show a practical example."
+        ],
+        "replies": [
+          "A loop repeats a block of instructions for each item or while a condition holds.",
+          "In Python, for n in range(3): print(n) displays 0, 1 and 2 on separate lines."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "transfer",
+        "prompts": [
+          "What is an algorithm supposed to accomplish?",
+          "Please show a practical example."
+        ],
+        "replies": [
+          "An algorithm is a sequence of steps for solving a problem.",
+          "To find the largest value, keep the first value, then replace it whenever you see a larger one."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "transfer",
+        "prompts": [
+          "What role do variables play when writing code?",
+          "Please show a practical example."
+        ],
+        "replies": [
+          "A variable lets you name a value, use it in different parts of your code and update what the name refers to as the program runs.",
+          "After points = 4 and points = points + 2, points refers to 6. The second line uses the old value before assigning the new one."
+        ],
+        "passed": [
+          false,
+          false
+        ]
+      },
+      {
+        "group": "transfer",
+        "prompts": [
+          "Why put reusable instructions into a function?",
+          "Please show a practical example."
+        ],
+        "replies": [
+          "A function groups instructions into a reusable operation. It can accept inputs and return a result.",
+          "In Python, def double(n): return n * 2 defines a function. Calling double(4) returns 8."
+        ],
+        "passed": [
+          true,
+          true
+        ]
+      },
+      {
+        "group": "pairs",
+        "prompts": [
+          "Explain variables and loops.",
+          "The second one",
+          "Give me an example.",
+          "What about the other one?",
+          "An example of the first please"
+        ],
+        "replies": [
+          "Variables \u2014 A variable is a name a program uses to refer to a value.\nLoops \u2014 A loop repeats a block of instructions for each item or while a condition holds.",
+          "A loop repeats a block of instructions for each item or while a condition holds.",
+          "In Python, for n in range(3): print(n) displays 0, 1 and 2 on separate lines.",
+          "A variable is a name a program uses to refer to a value.",
+          "In Python, score = 3 gives the name score the value 3. After score = score + 1, it refers to 4."
+        ],
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "group": "pairs",
+        "prompts": [
+          "Could you describe functions and algorithms?",
+          "The second one",
+          "Give me an example.",
+          "What about the other one?",
+          "An example of the first please"
+        ],
+        "replies": [
+          "Functions \u2014 A function groups instructions into a reusable operation. It can accept inputs and return a result.\nAlgorithms \u2014 An algorithm is a sequence of steps for solving a problem.",
+          "An algorithm is a sequence of steps for solving a problem.",
+          "To find the largest value, keep the first value, then replace it whenever you see a larger one.",
+          "A function groups instructions into a reusable operation. It can accept inputs and return a result.",
+          "In Python, def double(n): return n * 2 defines a function. Calling double(4) returns 8."
+        ],
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "group": "pairs",
+        "prompts": [
+          "Tell me about attention and memory.",
+          "The second one",
+          "Give me an example.",
+          "What about the other one?",
+          "An example of the first please"
+        ],
+        "replies": [
+          "Attention \u2014 Attention gives more weight to relevant parts of a message.\nMemory \u2014 Memory keeps information available for later use.",
+          "Memory keeps information available for later use.",
+          "For example, a previous message can help explain a follow-up.",
+          "Attention gives more weight to relevant parts of a message.",
+          "For example, a pronoun can draw attention to an earlier noun."
+        ],
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "group": "pairs",
+        "prompts": [
+          "Explain focus and planning together.",
+          "The second one",
+          "Give me an example.",
+          "What about the other one?",
+          "An example of the first please"
+        ],
+        "replies": [
+          "Focus \u2014 Try one task for ten minutes with distractions out of reach.\nPlanning \u2014 Choose one priority and break it into small steps.",
+          "Choose one priority and break it into small steps.",
+          "For example, start a project by listing the materials you need.",
+          "Try one task for ten minutes with distractions out of reach.",
+          "For example, put your phone away while you read one page."
+        ],
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "group": "pairs",
+        "prompts": [
+          "What are tokens and variables?",
+          "The second one",
+          "Give me an example.",
+          "What about the other one?",
+          "An example of the first please"
+        ],
+        "replies": [
+          "Tokens \u2014 A token is a piece of text processed by a model.\nVariables \u2014 A variable is a name a program uses to refer to a value.",
+          "A variable is a name a program uses to refer to a value.",
+          "In Python, score = 3 gives the name score the value 3. After score = score + 1, it refers to 4.",
+          "A token is a piece of text processed by a model.",
+          "For example, a long word may split into several tokens."
+        ],
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "group": "pairs",
+        "prompts": [
+          "Tell me about debugging and functions.",
+          "The second one",
+          "Give me an example.",
+          "What about the other one?",
+          "An example of the first please"
+        ],
+        "replies": [
+          "Debugging \u2014 Start with the error message and a small example of the code.\nFunctions \u2014 A function groups instructions into a reusable operation. It can accept inputs and return a result.",
+          "A function groups instructions into a reusable operation. It can accept inputs and return a result.",
+          "In Python, def double(n): return n * 2 defines a function. Calling double(4) returns 8.",
+          "Start with the error message and a small example of the code.",
+          "Try to isolate the first line where the result differs from what you expect."
+        ],
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "group": "pairs",
+        "prompts": [
+          "Describe loops and attention.",
+          "The second one",
+          "Give me an example.",
+          "What about the other one?",
+          "An example of the first please"
+        ],
+        "replies": [
+          "Loops \u2014 A loop repeats a block of instructions for each item or while a condition holds.\nAttention \u2014 Attention gives more weight to relevant parts of a message.",
+          "Attention gives more weight to relevant parts of a message.",
+          "For example, a pronoun can draw attention to an earlier noun.",
+          "A loop repeats a block of instructions for each item or while a condition holds.",
+          "In Python, for n in range(3): print(n) displays 0, 1 and 2 on separate lines."
+        ],
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "group": "pairs",
+        "prompts": [
+          "Explain privacy and feedback.",
+          "The second one",
+          "Give me an example.",
+          "What about the other one?",
+          "An example of the first please"
+        ],
+        "replies": [
+          "Privacy \u2014 This service stores chat history. Avoid sharing private details.\nFeedback \u2014 A rating records feedback for later review.",
+          "A rating records feedback for later review.",
+          "A rating does not immediately change my model weights.",
+          "This service stores chat history. Avoid sharing private details.",
+          "Deleting a session removes its turns and associated ratings."
+        ],
+        "passed": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "group": "outside",
+        "prompts": [
+          "Why is a belt loop coming loose on my jeans?"
+        ],
+        "replies": [
+          "I do not have enough information to know that."
+        ],
+        "passed": [
+          true
+        ]
+      },
+      {
+        "group": "outside",
+        "prompts": [
+          "Is the function room free on Friday?"
+        ],
+        "replies": [
+          "I do not have enough information to know that."
+        ],
+        "passed": [
+          true
+        ]
+      },
+      {
+        "group": "outside",
+        "prompts": [
+          "What is a variable rate on a mortgage?"
+        ],
+        "replies": [
+          "Could you tell me what you mean?"
+        ],
+        "passed": [
+          true
+        ]
+      },
+      {
+        "group": "outside",
+        "prompts": [
+          "What is the function of the liver?"
+        ],
+        "replies": [
+          "I do not have enough information to know that."
+        ],
+        "passed": [
+          true
+        ]
+      },
+      {
+        "group": "outside",
+        "prompts": [
+          "Can you reserve a seat on the city loop bus?"
+        ],
+        "replies": [
+          "I do not have enough information to know that."
+        ],
+        "passed": [
+          true
+        ]
+      },
+      {
+        "group": "outside",
+        "prompts": [
+          "Are there tickets for the school function?"
+        ],
+        "replies": [
+          "I do not have enough information to know that."
+        ],
+        "passed": [
+          true
+        ]
+      },
+      {
+        "group": "outside",
+        "prompts": [
+          "What are the opening hours of the outdoor pool?"
+        ],
+        "replies": [
+          "I do not have enough information to know that."
+        ],
+        "passed": [
+          true
+        ]
+      },
+      {
+        "group": "outside",
+        "prompts": [
+          "Can you track a missing delivery?"
+        ],
+        "replies": [
+          "I do not have enough information to know that."
+        ],
+        "passed": [
+          true
+        ]
+      }
+    ]
+  }
+]

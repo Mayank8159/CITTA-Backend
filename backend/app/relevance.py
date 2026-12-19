@@ -132,6 +132,19 @@ def route(router, text, records=()):
         topic = "clarify"
     elif tokens.intersection(_OTHER_SENSES.get(topic, ())):
         topic = "unknown"
+    elif (
+        router.get("advanced")
+        and topic == "planning"
+        and tokens.intersection({"plan", "plans"})
+        and (
+            tokens.intersection({"roaming", "cellular", "prepaid", "sim"})
+            or re.search(
+                r"\b(?:phone|mobile|data|calling) plans?\b|\binternational calls?\b",
+                text,
+            )
+        )
+    ):
+        topic = "unknown"
     elif natural and tokens.intersection(_OUTSIDE_DOMAINS.get(topic, ())):
         topic = "unknown"
     elif content and (not known or len(known) / len(content) < 0.5):

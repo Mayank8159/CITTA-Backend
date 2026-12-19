@@ -20,14 +20,19 @@ from training.natural_data import natural_examples
 from training.relevance_data import FACTS, examples, expanded_examples
 
 
-def fit(rows):
+def fit(rows, *, balanced=False):
     texts, labels = zip(*rows)
     vectorizer = TfidfVectorizer(analyzer=features, binary=True, lowercase=False)
     X = vectorizer.fit_transform(texts)
     strength = (
         {"alpha": 0.05} if "alpha" in LogisticRegression().get_params() else {"C": 20}
     )
-    clf = LogisticRegression(**strength, max_iter=500, random_state=17).fit(X, labels)
+    clf = LogisticRegression(
+        **strength,
+        class_weight="balanced" if balanced else None,
+        max_iter=500,
+        random_state=17,
+    ).fit(X, labels)
     return dict(
         vocab={k: int(i) for k, i in vectorizer.vocabulary_.items()},
         idf=torch.tensor(vectorizer.idf_, dtype=torch.float32),

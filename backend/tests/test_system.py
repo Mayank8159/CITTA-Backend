@@ -158,3 +158,38 @@ def test_lambda():
         == 200
     )
     assert root.exists()
+
+
+def test_single_initialization_and_version_boundary(client, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    from unittest.mock import patch
+
+    from backend.app import inference, main
+
+    inference.load.cache_clear()
+    barrier = Barrier(4, timeout=30)
+
+    def get_model(_):
+        barrier.wait()
+        return inference.load()[0]
+
+    with (
+        patch.object(inference.torch, "load", wraps=torch.load) as loader,
+        ThreadPoolExecutor(4) as pool,
+    ):
+        models = list(pool.map(get_model, range(4)))
+        assert loader.call_count == 1
+        assert all(m is models[0] for m in models)
+    sid = client.post("/sessions").json()["id"]
+    req = dict(session_id=sid, message="2 + 3", previous_state={"step": 0})
+    old = client.post("/chat", json=req).raise_for_status().json()
+    monkeypatch.setitem(inference.load()[2], "version", "other-export")
+    assert client.post("/chat/regenerate", json=dict(req, variant=1)).status_code == 409
+    assert client.post("/chat", json=req).status_code == 409
+    req["previous_state"]["step"] = 1
+    with patch.object(main, "respond", wraps=inference.respond) as spy:
+        reply = client.post("/chat", json=req).raise_for_status().json()
+        assert not spy.call_args.args[2]
+        assert reply["transition_id"] == 2
+    assert client.get("/sessions/" + sid).json()["turns"][0]["reply"] == old

@@ -114,11 +114,17 @@ def ready():
 
 @app.get("/capabilities")
 def capabilities():
+    tools = ["calculator", "solar_system", "semantic_recall"]
+    model, _, meta = load()
+    if meta.get("programming"):
+        tools.append("trace")
+    if model.router and model.router.get("advanced"):
+        tools.extend(["percentages", "linear_equations", "conditional_trace"])
     return dict(
         chat="synthetic",
         simulation=True,
         online_training=False,
-        tools=["calculator", "solar_system", "semantic_recall"],
+        tools=tools,
     )
 
 
@@ -222,6 +228,11 @@ def chat(b: Chat, d: DB, request: Request):
     s = find(d.data["sessions"], b.session_id)
     turns = s["turns"]
     retry = request.url.path.endswith("regenerate")
+    changed_model = bool(
+        turns and turns[-1]["reply"].get("model_version") != load()[2]["version"]
+    )
+    if changed_model and retry:
+        raise HTTPException(409, "Model changed. Send a new message instead.")
     if retry:
         if (
             not turns
@@ -238,9 +249,11 @@ def chat(b: Chat, d: DB, request: Request):
     if prev["step"] != b.previous_state.step:
         raise HTTPException(409, "Refresh session")
     records = [m for m in d.data["memory"] if m.get("session_id", s["id"]) == s["id"]]
-    reply, h = respond(b.message, prev, s["hidden"], records, b.persistence, b.variant)
+    # Hidden activations belong to a specific checkpoint, even when widths match.
+    hidden = [] if changed_model else s["hidden"]
+    reply, h = respond(b.message, prev, hidden, records, b.persistence, b.variant)
     reply["response_id"] = uid()
-    s["prior"], s["hidden"] = s["hidden"], h
+    s["prior"], s["hidden"] = hidden, h
     if not turns and not retry:
         s["title"] = b.message[:42]
     tid = uid()
@@ -261,6 +274,7 @@ def chat(b: Chat, d: DB, request: Request):
             step=reply["transition_id"],
             choices=routing.get("choices"),
             lesson_index=routing.get("lesson_index"),
+            question_key=routing.get("question_key"),
             pending_example=routing.get("pending_example", False),
             offered_topic=routing.get("intent") if reply["source"] == "recap" else None,
             intent=routing.get("intent")

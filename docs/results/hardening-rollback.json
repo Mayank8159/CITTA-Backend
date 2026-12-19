@@ -1,0 +1,10 @@
+{
+  "versions": [
+    "8476fd2108e61616",
+    "28bd04fdf5104229",
+    "8476fd2108e61616"
+  ],
+  "retained_turns": 6,
+  "rejected_cross_version_replays": 2,
+  "hidden_resets": 2
+}

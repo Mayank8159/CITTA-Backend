@@ -4,7 +4,13 @@ import torch
 from backend.app.followups import detail_request
 from backend.app.model import MindMomentEngine, profiles
 from backend.app.relevance import words
-from training import blind_cases, natural_cases, paraphrase_cases, reserved_cases
+from training import (
+    blind_cases,
+    natural_cases,
+    paraphrase_cases,
+    release_cases,
+    reserved_cases,
+)
 from training.breadth_data import breadth_examples
 from training.dialogues import dialogues
 from training.diversity import sequences
@@ -56,10 +62,17 @@ def test_projection_and_decoding(profile):
         (blind_cases.DIALOGUES, blind_cases.OUTSIDE),
         (reserved_cases.DIALOGUES, reserved_cases.OUTSIDE),
         (paraphrase_cases.DIALOGUES, paraphrase_cases.OUTSIDE),
+        (release_cases.DIALOGUES, release_cases.OUTSIDE),
     ],
 )
 def test_readiness_prompts_are_separate(dialogues_to_test, outside):
     seen = {q for q, _ in breadth_examples()}
+    if dialogues_to_test is release_cases.DIALOGUES:
+        from training.programming import examples
+        from training.scale_data import additions
+
+        seen.update(q for q, _ in examples())
+        seen.update(q for q, _ in additions())
     seen.update(r["q"] for r in dialogues() if r["split"] == "train")
     for source in (episodes("train"), extra_training(), sequences("train")):
         seen.update(t["q"] for item in source for t in item["turns"])
@@ -69,6 +82,7 @@ def test_readiness_prompts_are_separate(dialogues_to_test, outside):
         (blind_cases.DIALOGUES, blind_cases.OUTSIDE),
         (reserved_cases.DIALOGUES, reserved_cases.OUTSIDE),
         (paraphrase_cases.DIALOGUES, paraphrase_cases.OUTSIDE),
+        (release_cases.DIALOGUES, release_cases.OUTSIDE),
     ]:
         if previous is dialogues_to_test:
             break

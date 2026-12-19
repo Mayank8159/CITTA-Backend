@@ -1,0 +1,43 @@
+{
+  "version": "a0813e6b4614677c",
+  "start_to_ready_seconds": 20.791,
+  "concurrent_write": [
+    200,
+    409
+  ],
+  "runs": [
+    {
+      "clients": 1,
+      "chats": 144,
+      "sessions": 12,
+      "chats_per_second": 9.36,
+      "peak_sampled_rss_mib": 245.8,
+      "p50_ms": 110.85,
+      "p95_ms": 188.44,
+      "p99_ms": 276.58,
+      "p100_ms": 355.42
+    },
+    {
+      "clients": 2,
+      "chats": 144,
+      "sessions": 12,
+      "chats_per_second": 13.1,
+      "peak_sampled_rss_mib": 248.9,
+      "p50_ms": 145.11,
+      "p95_ms": 311.71,
+      "p99_ms": 425.78,
+      "p100_ms": 506.52
+    },
+    {
+      "clients": 4,
+      "chats": 144,
+      "sessions": 12,
+      "chats_per_second": 15.34,
+      "peak_sampled_rss_mib": 252.3,
+      "p50_ms": 154.79,
+      "p95_ms": 583.43,
+      "p99_ms": 994.55,
+      "p100_ms": 1099.39
+    }
+  ]
+}

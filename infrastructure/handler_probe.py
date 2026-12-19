@@ -78,6 +78,20 @@ def run(handler):
     for session in (sid, other):
         call("DELETE", "/sessions/" + session)
     assert not call("GET", "/sessions")
+    advanced = "conditional_trace" in call("GET", "/capabilities")["tools"]
+    if advanced:
+        probe = call("POST", "/sessions", {})["id"]
+        assert chat(0, "Solve 3x + 2 = 10", probe)["response"].endswith(" 8/3")
+        assert chat(1, "multiply that by 6", probe)["response"].endswith(" 16")
+        code = "Trace Python:\nx=4\nif x > 2: print(x * 2)"
+        assert chat(2, code, probe)["response"].endswith("Output\n8")
+        assert chat(3, "Explain variables and loops", probe)["routing"]["choices"] == [
+            "variable",
+            "loop",
+        ]
+        assert chat(4, "The second one", probe)["subject"] == "loop"
+        call("DELETE", "/sessions/" + probe)
+        assert not call("GET", "/sessions")
     print(
         json.dumps(
             dict(
@@ -86,6 +100,7 @@ def run(handler):
                 startup_to_ready_s=round(startup, 3),
                 peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                 turns=63,
+                advanced_checks=5 if advanced else 0,
                 expired=True,
                 isolated=True,
                 cleared=True,

@@ -1,3 +1,11 @@
+# Reasoning and concurrency
+
+The [Small scaling review](SCALING.md) covers calculator and tracer changes, programming accuracy and local concurrency.
+
+# Programming questions and performance
+
+The [latest Small evaluation](PROGRAMMING.md) reports paired decoder timings, HTTP throughput, programming lessons and integer trace checks.
+
 # Multi-topic conversations
 
 The [sixth Small classifier review](BREADTH.md) covers new programming subjects, topic selection, regression checks and HTTP performance.

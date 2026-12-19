@@ -19,6 +19,33 @@ _SELECT = re.compile(
 )
 
 
+def range_context(text):
+    """Range also describes distance, prices and other non-programming topics."""
+    terms = set(words(text))
+    return "range" in terms and bool(
+        terms
+        & {
+            "python",
+            "argument",
+            "stop",
+            "start",
+            "endpoint",
+            "inclusive",
+            "exclusive",
+            "include",
+            "includes",
+            "exclude",
+            "excludes",
+            "included",
+            "excluded",
+            "loop",
+            "iteration",
+            "step",
+        }
+        or re.search(r"\brange\s*\(", text.casefold())
+    )
+
+
 def lesson_turn(router, message, records, step):
     lessons = router["lessons"]
     anchors = router["anchors"]
@@ -31,17 +58,49 @@ def lesson_turn(router, message, records, step):
             Answer(question, "clarification"),
         )
 
-    def teach(topic, index, choices=None):
-        if index >= len(lessons[topic]):
+    def teach(topic, index, choices=None, key=None):
+        material = router["cards"][key][1:] if key else lessons[topic]
+        if index >= len(material):
             return ask("That was my last example. What would you like to explore next?")
         meta = dict(intent=topic, decision="context", lesson_index=index)
+        if key:
+            meta["question_key"] = key
         if choices:
             meta["choices"] = choices
         return (
             anchors[topic],
             meta,
-            Answer(lessons[topic][index], "lesson", subject=topic),
+            Answer(material[index], "lesson", subject=topic),
         )
+
+    if "questions" in router:
+        query = message.replace("==", " double equals ").replace("=", " equals ")
+        key, match = route(router["questions"], query)
+        # Repetition without a call can refer to a loop, not a function.
+        if (
+            router.get("advanced")
+            and key == "repeat_call"
+            and not set(text.split()).intersection(
+                {
+                    "function",
+                    "functions",
+                    "invoke",
+                    "invocations",
+                    "invocation",
+                    "called",
+                    "call",
+                    "calls",
+                    "calling",
+                }
+            )
+        ):
+            key = None
+        if key in router["cards"] and match["decision"] == "matched":
+            if key == "range_stop" and not range_context(message):
+                return ask(
+                    "Do you mean the Python range function, or a different kind of range?"
+                )
+            return teach(router["cards"][key][0], 0, key=key)
 
     pair = _PAIR.fullmatch(text)
     if pair:
@@ -106,5 +165,8 @@ def lesson_turn(router, message, records, step):
                 pending_example=True,
             )
         if topic in lessons and recent.get("lesson_index") is not None:
-            return teach(topic, recent["lesson_index"] + 1, options)
+            key = recent.get("question_key")
+            if key and key not in router.get("cards", {}):
+                return ask("Which programming question should we revisit?")
+            return teach(topic, recent["lesson_index"] + 1, options, key=key)
     return None

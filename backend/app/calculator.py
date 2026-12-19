@@ -88,8 +88,36 @@ def stored_result(reply):
     return None
 
 
-def _chain(expr, records, step):
+_PERCENT = r"([0-9]{1,6}(?:\.[0-9]{1,6})?)\s*(?:%|percent)"
+_LINEAR = re.compile(
+    rf"({_LITERAL}\s*\*?|[+-]?)\s*x(?:\s*([+-])\s*([0-9]{{1,9}}(?:\.[0-9]{{1,6}})?))?\s*=\s*({_LITERAL})"
+)
+
+
+def _linear(match):
+    coefficient = match[1].strip().rstrip("*").strip()
+    if coefficient in ("", "+", "-"):
+        coefficient += "1"
+    a = Fraction(coefficient)
+    b = Fraction((match[2] or "") + (match[3] or "0"))
+    c = Fraction(match[4])
+    if not a:
+        return "Every value of x works." if b == c else "No value of x works."
+    rhs = c - b
+    return f"{a}x = {c} - ({b}) = {rhs}\nx = {rhs} / ({a}) = {rhs / a}\nCalculator \u00b7 {rhs / a}"
+
+
+def _chain(expr, records, step, advanced=False):
     parts = re.split(r"\s*,\s*(?:then )?|\s+then\s+", expr)
+    if advanced:
+        percent = re.fullmatch(rf"{_PERCENT} of ({_LITERAL}|{_REFERENCE})", parts[0])
+        if percent:
+            parts[0] = f"multiply {percent[2]} by {percent[1]}%"
+        change = re.fullmatch(
+            rf"(increase|decrease|multiply) ({_LITERAL}) by {_PERCENT}", parts[0]
+        )
+        if change:
+            parts[:1] = [f"start with {change[2]}", f"{change[1]} by {change[3]}%"]
     start = re.fullmatch(rf"start with ({_LITERAL})", parts[0])
     if start:
         parts.pop(0)
@@ -97,6 +125,20 @@ def _chain(expr, records, step):
         return None
     operations = []
     for i, part in enumerate(parts):
+        if advanced:
+            target = "" if start or i else rf" {_REFERENCE}"
+            rate = re.fullmatch(
+                rf"(increase|decrease|multiply){target} by {_PERCENT}", part
+            )
+            if rate:
+                fraction = Fraction(rate[2]) / 100
+                factor = {
+                    "increase": 1 + fraction,
+                    "decrease": 1 - fraction,
+                    "multiply": fraction,
+                }[rate[1]]
+                operations.append(("*", factor))
+                continue
         for basic, follow, op in _ACTIONS:
             match = re.fullmatch(basic if start or i else follow, part)
             if match:
@@ -135,7 +177,7 @@ def _chain(expr, records, step):
     return "\n".join(steps + [f"Calculator · {value}"])
 
 
-def calculate(message: str, records=(), step=None) -> str | None:
+def calculate(message: str, records=(), step=None, *, advanced=False) -> str | None:
     if len(message) > 160:
         return None
     expr = re.sub(
@@ -148,9 +190,13 @@ def calculate(message: str, records=(), step=None) -> str | None:
         expr,
     )
     expr = re.sub(r"\b[a-z]+\b", lambda m: NUMBER_WORDS.get(m[0], m[0]), expr)
-    if expr.startswith(("start with ", "add ", "subtract ", "multiply ", "divide ")):
+    if advanced and (equation := _LINEAR.fullmatch(expr)):
+        return _linear(equation)
+    if expr.startswith(
+        ("start with ", "add ", "subtract ", "multiply ", "divide ")
+    ) or (advanced and ("%" in expr or "percent" in expr)):
         try:
-            return _chain(" ".join(expr.split()), records, step)
+            return _chain(" ".join(expr.split()), records, step, advanced)
         except ZeroDivisionError:
             return "Calculator · Division by zero is undefined."
         except ValueError:

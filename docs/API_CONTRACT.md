@@ -61,3 +61,38 @@ The session view shows at most 24 turns. Ordered recall uses the existing limit 
 An explicit request such as "Explain variables and loops" returns both definitions with source `lesson`, intent `pair` and ordered subject IDs in `routing.choices`. The following turns can select "the second one", request an example and return to "the other one". Asking for an example without choosing a subject prompts clarification. A new independent topic, an intervening calculation or a missing latest record ends this selection context.
 
 Lesson responses use authored material in the candidate export. The four programming subjects each have a definition and two examples. The twelve existing subjects each provide a definition and one example when selected through a pair. A selected lesson has a zero-based `routing.lesson_index`, where zero indicates the definition. When no further examples are available, the API asks what to explore next. Cases involving more than two named subjects can require clarification.
+
+## Programming questions and traces
+
+The local programming candidate can select lessons for repeated calls, variable roles, print versus return, loop choice, range endpoints and assignment versus equality. The source remains `lesson`. The optional `routing.question_key` identifies the explanation and its next example.
+
+When `GET /capabilities` lists `trace`, send a message prefixed with `Trace Python:`, `Trace:` or `What does this print?`. For example, the following message returns intermediate values followed by 10.
+
+~~~text
+Trace Python:
+total = 0
+for i in range(1, 5):
+    total += i
+print(total)
+~~~
+
+The interpreter accepts integer assignments, updates, addition, subtraction, multiplication, floor division, remainder, one-argument print expressions and non-nested for loops over nonempty range values. Limits are 600 source characters, 100 syntax nodes, 20 iterations per loop, 40 steps and absolute integer values up to one billion. Variables last for one request. The source is `trace` for results and division by zero, or `clarification` for unsupported syntax and limits. No general Python execution is available.
+
+## Percentage calculations, equations and conditional tracing
+
+Look for `percentages`, `linear_equations` and `conditional_trace` in `GET /capabilities` for the local scaling candidate.
+
+- "Increase 80 by 25% then subtract 10" returns 90. "20% of that" in the next turn returns 18. Successive percentage changes use the result of the previous operation. Percentages can also be written as "percent".
+- "Solve 3x + 2 = 10" returns the exact fraction 8/3. The supported equation form is `ax + b = c` with integer or decimal coefficients, optional multiplication sign and optional constant on the left. A unique solution becomes the latest calculator result. An inconsistent equation or an identity supplies no reusable result.
+- `Trace Python:` accepts an if, elif or else branch comparing two integer expressions. It traces only the chosen path and records the condition outcome. Supported comparisons are `==`, `!=`, `<`, `<=`, `>` and `>=`. The existing step and syntax limits still apply.
+
+~~~text
+Trace Python:
+total = 0
+for i in range(1, 7):
+    if i % 2 == 0:
+        total += i
+print(total)
+~~~
+
+The last output is 12. Each trace starts with empty variables.

@@ -35,14 +35,25 @@ class Block(nn.Module):
             nn.Dropout(0.1),
         )
 
-    def forward(self, x):
+    def forward(self, x, cache=None):
         b, t, d = x.shape
         q, k, v = (
             self.qkv(self.norm(x))
             .view(b, t, 3, self.h, d // self.h)
             .permute(2, 0, 3, 1, 4)
         )
-        a = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        # Only a single new token may attend to an existing prefix. All
+        # positions in that prefix and the current position are visible.
+        incremental = cache is not None and self in cache
+        if incremental:
+            if t != 1:
+                raise ValueError("Expected one continuation token")
+            old_k, old_v = cache[self]
+            k = torch.cat((old_k, k), dim=2)
+            v = torch.cat((old_v, v), dim=2)
+        if cache is not None:
+            cache[self] = k, v
+        a = F.scaled_dot_product_attention(q, k, v, is_causal=not incremental)
         x = x + self.out(a.transpose(1, 2).reshape(b, t, d))
         return x + self.ff(x)
 
@@ -111,17 +122,17 @@ class MindMomentEngine(nn.Module):
             + condition[:, None]
         )
 
-    def last_logits(self, x, condition, vocab):
+    def last_logits(self, x, condition, vocab, cache=None, offset=0):
         """Attend to the full prefix but project only its final position."""
         h = (
             self.emb(x)
-            + self.pos(torch.arange(x.size(1), device=x.device))
+            + self.pos(torch.arange(offset, offset + x.size(1), device=x.device))
             + condition[:, None]
         )
         for layer in self.decoder:
             if isinstance(layer, nn.Linear):
                 return F.linear(h[:, -1], layer.weight[:vocab], layer.bias[:vocab])
-            h = layer(h)
+            h = layer(h, cache) if isinstance(layer, Block) else layer(h)
         raise RuntimeError("Missing vocabulary projection")
 
     @torch.no_grad()
@@ -136,14 +147,22 @@ class MindMomentEngine(nn.Module):
         top_p=0.92,
         length=32,
         penalty=0.25,
+        reuse_prefix=False,
     ):
         rng = torch.Generator(device=c.device).manual_seed(seed)
         result = []
+        fast = self.fast_greedy and not self.training and not temperature
+        # Per-call storage. Rebuild the full window when absolute positions shift.
+        cache = {} if fast and reuse_prefix else None
         for _ in range(length):
-            x = torch.tensor([(prompt + result)[-self.limit :]], device=c.device)
-            fast = self.fast_greedy and not self.training and not temperature
+            size = len(prompt) + len(result)
+            if size > self.limit:
+                cache = None
+            offset = size - 1 if cache else 0
+            ids = [result[-1]] if cache else (prompt + result)[-self.limit :]
+            x = torch.tensor([ids], device=c.device)
             z = (
-                self.last_logits(x, c, vocab)[0]
+                self.last_logits(x, c, vocab, cache, offset)[0]
                 if fast
                 else self(x, c)[0, -1, :vocab].clone()
             )

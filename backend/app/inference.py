@@ -4,11 +4,13 @@ import os
 import re
 from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 
 import torch
 from fastapi import HTTPException
 from tokenizers import Tokenizer
 
+from .batching import PendingDecodes
 from .calculator import calculate
 from .followups import detail_request, example_context, followup_prompt
 from .knowledge import Answer, facts, recall, relevance, terms
@@ -16,6 +18,7 @@ from .lessons import lesson_turn
 from .model import MindMomentEngine, actions, keys, presets
 from .references import resolve
 from .relevance import route
+from .trace import trace
 
 torch.set_num_threads(int(os.getenv("CITTA_THREADS", "2")))
 # A locally selected release lives separately from all training outputs.
@@ -26,11 +29,22 @@ root = Path(
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    with path.open("rb") as source:
+        return hashlib.file_digest(source, "sha256").hexdigest()
+
+
+_load_lock = Lock()
+
+
+def load():
+    # Serialize the cache lookup as well as initialization. lru_cache by itself
+    # allows multiple concurrent misses to build separate models and queues.
+    with _load_lock:
+        return _cached_model()
 
 
 @lru_cache(maxsize=1)
-def load():
+def _cached_model():
     try:
         checksum = digest(root / "model.pt")
         if checksum != (root / "sha256").read_text().strip():
@@ -44,13 +58,31 @@ def load():
         model = MindMomentEngine(**state["config"])
         model.load_state_dict(state.pop("weights"))
         model.router = state.pop("router", None)
+        tok = Tokenizer.from_file(str(root / "tokenizer.json"))
+        model.pending = None
+        if (
+            model.router
+            and model.router.get("advanced")
+            and model.fast_greedy
+            and model.encoded_prompt
+            and os.getenv("CITTA_BATCH", "1") != "0"
+        ):
+            model.pending = PendingDecodes(model, tok.get_vocab_size())
         return (
             model.eval(),
-            Tokenizer.from_file(str(root / "tokenizer.json")),
+            tok,
             dict(version=checksum[:16], **state),
         )
     except (OSError, RuntimeError, ValueError, KeyError):
         raise HTTPException(503, "Model unavailable or invalid")
+
+
+def _clear_model():
+    with _load_lock:
+        _cached_model.cache_clear()
+
+
+load.cache_clear = _clear_model
 
 
 def vector(values):
@@ -146,8 +178,18 @@ def respond(message, previous, hidden, records, alpha, variant):
     question, context = dialogue_input(
         message, records, old, meta.get("focused", False)
     )
-    calculation = calculate(message, records, previous.get("step"))
+    advanced = bool(model.router and model.router.get("advanced"))
     tool = (
+        trace(message, branches=advanced)
+        if model.router and "questions" in model.router
+        else None
+    )
+    calculation = (
+        None
+        if tool
+        else calculate(message, records, previous.get("step"), advanced=advanced)
+    )
+    tool = tool or (
         Answer(calculation, "calculator")
         if calculation
         else recall(message, records) or facts(message, records)
@@ -264,13 +306,17 @@ def respond(message, previous, hidden, records, alpha, variant):
     current = cognitive(e[0].tolist(), previous["step"] + 1, action, stimulus)
     if tool:
         reply = tool.text
+    elif not variant and getattr(model, "pending", None) is not None:
+        reply = tok.decode(model.pending.submit(c)).strip()
     else:
+        reuse = bool(model.router and "questions" in model.router)
         tokens = model.generate(
             [4] if model.encoded_prompt else prompt,
             c,
             tok.get_vocab_size(),
             variant,
             0.85 if variant else 0,
+            reuse_prefix=reuse,
         )
         reply = tok.decode(tokens).strip()
     if not reply or re.search(

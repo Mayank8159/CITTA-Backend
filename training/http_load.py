@@ -45,7 +45,7 @@ def summary(samples):
     }
 
 
-def load(clients, cases, version, process):
+def load(clients, cases, version, process, references):
     barrier = Barrier(len(clients), timeout=30)
 
     def worker(i):
@@ -53,7 +53,8 @@ def load(clients, cases, version, process):
         timings = []
         peak = 0
         barrier.wait()
-        for case in cases[i :: len(clients)]:
+        for case_id in range(i, len(cases), len(clients)):
+            case = cases[case_id]
             sid = client.post("/sessions").raise_for_status().json()["id"]
             for step, (_, message, _) in enumerate(case):
                 start = perf_counter()
@@ -71,6 +72,11 @@ def load(clients, cases, version, process):
                     or not data["response"]
                 ):
                     raise RuntimeError("Invalid chat transition")
+                key = (case_id, step)
+                if len(clients) == 1:
+                    references[key] = data["response"]
+                elif references[key] != data["response"]:
+                    raise RuntimeError(f"Reply drift in case {case_id}, step {step}")
                 peak = max(peak, process.memory_info().rss)
             client.delete("/sessions/" + sid).raise_for_status()
         return timings, peak
@@ -117,7 +123,7 @@ def concurrent_write(client):
     return statuses
 
 
-def benchmark(folder):
+def benchmark(folder, *, soak_seconds=0):
     from training.long_dialogue import scenarios
 
     with TemporaryDirectory() as tmp, ExitStack() as stack:
@@ -145,14 +151,24 @@ def benchmark(folder):
             )
             for i in range(4)
         ]
+        if soak_seconds:
+            from training.soak import exercise
+
+            return exercise(clients, psutil.Process(child.pid), soak_seconds, start)
         version = clients[0].get("/ready").raise_for_status().json()["version"]
         ready = round(perf_counter() - start, 3)
         cases = list(scenarios())
         process = psutil.Process(child.pid)
-        runs = [load(clients[:n], cases, version, process) for n in (1, 2, 4)]
+        references = {}
+        runs = [
+            load(clients[:n], cases, version, process, references) for n in (1, 2, 4)
+        ]
         return dict(
             version=version,
             start_to_ready_seconds=ready,
+            threads=int(os.getenv("CITTA_THREADS", "2")),
+            batch_setting=os.getenv("CITTA_BATCH", "default"),
+            concurrent_matches=len(references) * 2,
             concurrent_write=concurrent_write(clients[0]),
             runs=runs,
         )
@@ -162,7 +178,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--soak-seconds", type=int, default=0)
     args = parser.parse_args()
-    result = benchmark(args.folder.resolve())
+    result = benchmark(args.folder.resolve(), soak_seconds=args.soak_seconds)
     print(result)
     args.out.write_text(json.dumps(result, indent=2))
