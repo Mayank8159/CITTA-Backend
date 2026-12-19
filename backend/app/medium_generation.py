@@ -43,22 +43,46 @@ def topic_id(router, query):
     return topic
 
 
-def select(router, message, records, step, version):
+def select_turn(router, message, records, step, version, variant=0):
     q = normalize(message)
-    if q in FOLLOW:
+    extra = router.get("extra", {})
+    if q in FOLLOW or (
+        extra
+        and q
+        in {
+            "keep going",
+            "what else",
+            "another detail",
+            "one more thing",
+            "anything else",
+            "a bit more",
+            "more please",
+        }
+    ):
         recent = next((r for r in records if r.get("kind") == "episodic"), {})
         match = re.fullmatch(
-            r"gen/" + re.escape(version) + r"/([0-9]{1,5})", recent.get("subject") or ""
+            r"gen/" + re.escape(version) + r"/([0-9]{1,5})(?:/([12]))?",
+            recent.get("subject") or "",
         )
-        if (
-            match
-            and recent.get("step") == step
-            and int(match[1]) < len(router["domains"])
-        ):
-            return int(match[1]) * 2 + 1
+        if not match or recent.get("step") != step:
+            return None
+        topic = int(match[1])
+        if topic >= len(router["domains"]):
+            return None
+        depth = int(match[2] or 0) + 1
+        if depth == 1:
+            return topic * 2 + 1, topic, depth
+        if topic in extra:
+            return extra[topic] + depth - 1, topic, depth
         return None
     for text in dict.fromkeys((q, paraphrase(q), "what is " + q)):
         topic = topic_id(router, text)
         if topic is not None:
-            return topic * 2
+            code = extra[topic] if variant % 2 and topic in extra else topic * 2
+            return code, topic, 0
     return None
+
+
+def select(router, message, records, step, version):
+    turn = select_turn(router, message, records, step, version)
+    return turn[0] if turn else None

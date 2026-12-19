@@ -11,11 +11,12 @@ from torch.nn import functional as F
 
 from backend.app.model import MindMomentEngine
 from training.cli import digest, save
+from training.medium_depth import extensions
 
 PARENT = "a9432c866622124cbb235bd82fe756b0c29f2025ebe2e403458bd43556abcc13"
 
 
-def train(base, out, epochs):
+def train(base, out, epochs, depth=False):
     if digest(base / "model.pt") != PARENT or epochs < 1:
         raise ValueError("Expected Medium v4 and positive epochs")
     torch.manual_seed(37)
@@ -28,6 +29,18 @@ def train(base, out, epochs):
     model.load_state_dict(state["weights"])
     rows = state["router"].pop("medium")
     targets = [tok.encode(text).ids + [2] for row in rows for text in row[2:]]
+    if depth:
+        extra = {}
+        for topic, replies in extensions():
+            if topic in extra or not 0 <= topic < len(rows) or len(replies) != 3:
+                raise ValueError("Invalid additional turns")
+            extra[topic] = len(targets)
+            for text in replies:
+                ids = tok.encode(text).ids + [2]
+                if len(ids) > 32:
+                    raise ValueError(text)
+                targets.append(ids)
+        state["router"]["extra"] = extra
     if max(map(len, targets)) > 32:
         raise ValueError("Target too long")
     # Balanced batches expose every topic and each follow-up once per epoch.
@@ -79,7 +92,7 @@ def train(base, out, epochs):
             state.update(
                 weights=model.state_dict(),
                 parent=PARENT,
-                steps=(epoch + 1) * 17,
+                steps=(epoch + 1) * ((len(targets) + 15) // 16),
                 metrics=dict(epochs=epoch + 1, loss=losses[-1]),
                 episodes=len(rows),
                 generation="topic-v1",
@@ -98,4 +111,5 @@ if __name__ == "__main__":
     p.add_argument("--base", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--epochs", type=int, default=18)
+    p.add_argument("--depth", action="store_true")
     train(**vars(p.parse_args()))

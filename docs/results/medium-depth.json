@@ -1,0 +1,540 @@
+{
+  "version": "b2d70403e332e481",
+  "scores": {
+    "questions": 16,
+    "complete": 24,
+    "alternates": 24
+  },
+  "questions": [
+    {
+      "prompt": "Hey there, I'm feeling worn out.",
+      "fragment": "long day",
+      "answer": "Sounds like a long day. Would you like to unwind or talk about it?",
+      "passed": true
+    },
+    {
+      "prompt": "Can you tell me a little story please?",
+      "fragment": "teacup",
+      "answer": "A girl planted a seed in a cracked teacup. By spring, the handle was a perch for a visiting bird.",
+      "passed": true
+    },
+    {
+      "prompt": "I feel pretty stressed today.",
+      "fragment": "weighing",
+      "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+      "passed": false
+    },
+    {
+      "prompt": "I feel a little down today.",
+      "fragment": "hard",
+      "answer": "That sounds hard. Do you want to talk about what happened?",
+      "passed": true
+    },
+    {
+      "prompt": "I could use a funny joke.",
+      "fragment": "notebook",
+      "answer": "Why did the notebook go on holiday? It needed a break between the lines.",
+      "passed": true
+    },
+    {
+      "prompt": "Could you give me some study tips?",
+      "fragment": "memory",
+      "answer": "Study one topic, close your notes and explain it from memory. Check what you missed.",
+      "passed": true
+    },
+    {
+      "prompt": "How can I improve my concentration while studying?",
+      "fragment": "task",
+      "answer": "Choose one small task, silence notifications and work on it for ten minutes.",
+      "passed": true
+    },
+    {
+      "prompt": "Help me prepare a grocery list.",
+      "fragment": "ingredients",
+      "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+      "passed": false
+    },
+    {
+      "prompt": "Can you tell me what the role of DNA is?",
+      "fragment": "genetic",
+      "answer": "DNA stands for deoxyribonucleic acid. It carries genetic information.",
+      "passed": true
+    },
+    {
+      "prompt": "What do plants use sunlight for?",
+      "fragment": "sugars",
+      "answer": "Plants use light energy to make sugars from carbon dioxide and water through photosynthesis. They release oxygen.",
+      "passed": true
+    },
+    {
+      "prompt": "How do fish take oxygen from water?",
+      "fragment": "gills",
+      "answer": "Most fish use gills to take dissolved oxygen from water.",
+      "passed": true
+    },
+    {
+      "prompt": "What purpose do plant roots serve?",
+      "fragment": "water",
+      "answer": "Roots anchor plants and take up water and minerals.",
+      "passed": true
+    },
+    {
+      "prompt": "Could you explain how a puddle dries up?",
+      "fragment": "gas",
+      "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+      "passed": false
+    },
+    {
+      "prompt": "What makes rain fall from clouds?",
+      "fragment": "drops",
+      "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+      "passed": false
+    },
+    {
+      "prompt": "What is the force of gravity in simple words?",
+      "fragment": "attraction",
+      "answer": "Gravity is the attraction between masses. Earth's gravity pulls objects toward its center.",
+      "passed": true
+    },
+    {
+      "prompt": "Why does our sky look blue?",
+      "fragment": "scatter",
+      "answer": "Air molecules scatter short wavelengths of sunlight more strongly, so blue light reaches us from across the sky.",
+      "passed": true
+    },
+    {
+      "prompt": "Could you name the largest continent please?",
+      "fragment": "Asia",
+      "answer": "Asia is the largest continent by land area.",
+      "passed": true
+    },
+    {
+      "prompt": "What does the equator separate?",
+      "fragment": "halves",
+      "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+      "passed": false
+    },
+    {
+      "prompt": "Can you name the world's largest ocean?",
+      "fragment": "Pacific",
+      "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+      "passed": false
+    },
+    {
+      "prompt": "What's the biggest hot desert on Earth?",
+      "fragment": "Sahara",
+      "answer": "Antarctica is the largest desert. The Sahara is the largest hot desert.",
+      "passed": true
+    },
+    {
+      "prompt": "Who was independent India's first prime minister?",
+      "fragment": "Nehru",
+      "answer": "Jawaharlal Nehru was independent India's first prime minister.",
+      "passed": true
+    },
+    {
+      "prompt": "Who ordered the Taj Mahal to be built?",
+      "fragment": "Shah Jahan",
+      "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+      "passed": false
+    },
+    {
+      "prompt": "When did India get its freedom?",
+      "fragment": "1947",
+      "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+      "passed": false
+    },
+    {
+      "prompt": "Could you tell me when the UN was founded?",
+      "fragment": "1945",
+      "answer": "The United Nations was founded in 1945.",
+      "passed": true
+    }
+  ],
+  "dialogs": [
+    {
+      "topic": 0,
+      "switch": 2,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 2,
+      "switch": 12,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 12,
+      "switch": 28,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 28,
+      "switch": 30,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 30,
+      "switch": 34,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 34,
+      "switch": 35,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 35,
+      "switch": 36,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 36,
+      "switch": 37,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 37,
+      "switch": 38,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 38,
+      "switch": 45,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 45,
+      "switch": 46,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 46,
+      "switch": 47,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 47,
+      "switch": 48,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 48,
+      "switch": 53,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 53,
+      "switch": 54,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 54,
+      "switch": 56,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 56,
+      "switch": 57,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 57,
+      "switch": 58,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 58,
+      "switch": 62,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 62,
+      "switch": 65,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 65,
+      "switch": 66,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 66,
+      "switch": 67,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 67,
+      "switch": 70,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    },
+    {
+      "topic": 70,
+      "switch": 0,
+      "alternate": true,
+      "stop": true,
+      "matched": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "complete": true
+    }
+  ]
+}

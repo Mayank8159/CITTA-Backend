@@ -1,6 +1,36 @@
+# Medium conversation depth
+
+Small is live. The latest local serving bundle is runs/medium-v6, version b2d70403e332e481. The intermediate training directory runs/medium-v6-core is for export only.
+
+## Conversation behavior
+
+The [additional material](../training/medium_depth.py) adds 72 targets and 90 classifier examples. On 24 of 136 topics, a user can regenerate the opening to see another answer and ask three successive follow-up questions. For example, ask about gravity, then say “Go on”, “What else?” and “Keep going”. Ask about photosynthesis to start a new sequence. A further request after the third detail asks for clarification. A session step mismatch, an intervening tool reply or a checkpoint change prevents continuation.
+
+The other 112 topics retain one opening and one follow-up. On extended topics the two opening variants alternate by variant number. Detail turns remain deterministic. Topic and depth select a trained vector, so responses are bounded by the teaching material. This experiment uses 344 learned vectors and 670 classifier examples. It does not add open-ended generation.
+
+## Local evaluation
+
+The [previous export](results/medium-depth-before.json) matched 3/24 expected fragments on a new wording set. The [candidate](results/medium-depth.json) matched 16/24. All eight misses were clarifications, including a grocery list request and a question about the equator. The [test](../training/medium_depth_eval.py) checks for overlaps with original training variants and the new classifier prompts. The questions are synthetic and were written by the developer.
+
+All 24 extended conversations passed. Each tested a regenerated opening, three details, a switch to another extended topic, three more details and a final clarification. The previous export was evaluated only on the wording set.
+
+The [regression report](results/medium-depth-regression.json) records 344/344 trained replies reconstructed, 670/670 training prompts routed, 18/18 prior exact matches, 36/40 earlier comparison questions, 17/18 earlier wording questions, 32/32 unsupported prompts declined and 6/6 earlier conversations. The earlier wording sets informed training and now serve as regression checks. The backend suite passed 122 tests with one existing Mangum deprecation warning.
+
+## Reproduction
+
+Use the pinned v4 checkpoint and fresh output paths. The depth run trained from v4 for 18 epochs with 396 optimizer steps.
+
+~~~powershell
+python -m training.medium_decoder --base runs/medium-v4 --out runs/depth-core --depth --epochs 18
+python -m training.medium_export --base runs/depth-core --parent runs/medium-v4 --out runs/depth-serving
+python -m training.medium_generation_eval runs/depth-serving --parent runs/medium-v4 --out runs/regression.json
+python -m training.medium_depth_eval runs/depth-serving --parent runs/medium-v4 --out runs/dialogues.json
+python -m pytest backend -q
+~~~
+
 # Medium generation experiment
 
-Small remains live. The local serving export is runs/medium-v5-serving, version 7d1b7d5d8a6345f2. The intermediate training directory runs/medium-v5 is not a serving export.
+Small remains live. The previous serving export was runs/medium-v5-serving, version 7d1b7d5d8a6345f2. The intermediate training directory runs/medium-v5 is not a serving export.
 
 ## What changed
 

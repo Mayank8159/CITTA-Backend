@@ -48,3 +48,42 @@ def test_topic_scope():
             is None
         )
     assert select(router, "no thanks", [prior], 1, "v1") == 2
+
+
+def test_extended_generation_boundaries():
+    from backend.app.medium_generation import select_turn
+
+    router = fixture()
+    router["extra"] = {0: 4}
+    assert select_turn(router, "gravity", [], 0, "v", 1) == (4, 0, 0)
+    assert select_turn(router, "gravity", [], 0, "v", 2) == (0, 0, 0)
+    assert select_turn(router, "no thanks", [], 0, "v", 1) == (2, 1, 0)
+    for i, (subject, expected) in enumerate(
+        [("gen/v/0", 1), ("gen/v/0/1", 5), ("gen/v/0/2", 6)], 1
+    ):
+        prior = [dict(kind="episodic", step=i, subject=subject)]
+        assert select_turn(router, "Keep going", prior, i, "v") == (expected, 0, i)
+        assert select_turn(router, "Keep going", prior, i, "other") is None
+        assert select_turn(router, "Keep going", prior, i + 1, "v") is None
+        assert select_turn(router, "No thanks", prior, i, "v") == (2, 1, 0)
+    for subject in (None, "gen/v/0/3", "gen/v/1/1"):
+        assert (
+            select_turn(
+                router,
+                "What else?",
+                [dict(kind="episodic", step=4, subject=subject)],
+                4,
+                "v",
+            )
+            is None
+        )
+
+
+def test_depth_material_is_distinct():
+    from training.medium_depth import extensions, wording
+
+    groups = dict(extensions())
+    assert len(groups) == 24
+    assert len({reply for replies in groups.values() for reply in replies}) == 72
+    examples = [q for _, prompts in wording() for q in prompts]
+    assert len(examples) == len(set(examples))

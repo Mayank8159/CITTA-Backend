@@ -16,7 +16,7 @@ from .followups import example_context, followup_prompt, routed_detail
 from .knowledge import Answer, facts, recall, relevance, terms
 from .lessons import lesson_turn
 from .medium import respond_medium
-from .medium_generation import select as select_generation
+from .medium_generation import select_turn as select_generation
 from .model import MindMomentEngine, actions, keys, presets
 from .references import resolve
 from .relevance import route
@@ -66,7 +66,7 @@ def _cached_model():
                 for domain, prompts, answer, detail in model.router["medium"]
             )
         if state.get("generation") == "topic-v1":
-            if not model.router or set(model.router) != {
+            if not model.router or set(model.router) - {"extra"} != {
                 "matcher",
                 "codes",
                 "allowed",
@@ -215,23 +215,25 @@ def respond(message, previous, hidden, records, alpha, variant):
     code = None
     subject = None
     if not tool and meta.get("generation") == "topic-v1":
-        code = select_generation(
-            model.router, message, records, previous["step"], meta["version"]
+        turn = select_generation(
+            model.router, message, records, previous["step"], meta["version"], variant
         )
-        if code is None:
+        if turn is None:
             tool = Answer(
                 "I'm not sure I understand. Could you name the topic or rephrase your question?",
                 "clarification",
             )
             routing = dict(intent="unknown", decision="unsupported")
         else:
-            topic = code // 2
+            code, topic, depth = turn
             routing = dict(
                 intent=model.router["domains"][topic],
-                decision="context" if code % 2 else "matched",
+                decision="context" if depth else "matched",
             )
-            if not code % 2:
-                subject = f"gen/{meta['version']}/{topic}"
+            if depth == 0 or (topic in model.router.get("extra", {}) and depth < 3):
+                subject = f"gen/{meta['version']}/{topic}" + (
+                    f"/{depth}" if depth else ""
+                )
     if model.router and "medium" in model.router and not tool:
         tool, routing = respond_medium(
             model.router["medium"],
@@ -346,7 +348,7 @@ def respond(message, previous, hidden, records, alpha, variant):
     if tool:
         reply = tool.text
     elif code is not None:
-        # This experiment uses deterministic generation for every variant.
+        # Each selected variant decodes deterministically.
         condition = model.router["codes"][code].unsqueeze(0)
         tokens = model.generate(
             [4], condition, tok.get_vocab_size(), penalty=0, reuse_prefix=True

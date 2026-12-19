@@ -14,6 +14,7 @@ from training.diversity_eval import dialogue
 from training.medium_cases import OUTSIDE
 from training.medium_compare import ADDED, NEGATIVE, PROBES
 from training.medium_continue import openings
+from training.medium_depth import extensions, wording
 from training.medium_eval import CASES, UNKNOWN
 from training.medium_expand import variants
 from training.topic_eval import evaluate
@@ -59,6 +60,17 @@ def measure(client, parent):
         for i, (_, qs, _, _) in enumerate(rows)
         for q in qs
     ]
+    targets = [a for row in rows for a in row[2:]]
+    if m.router.get("extra"):
+        for topic, answers in extensions():
+            assert m.router["extra"][topic] == len(targets)
+            targets.extend(answers)
+        routes.extend(
+            (q, select(m.router, q, [], 0, info["version"]) == 2 * i)
+            for i, qs in wording()
+            for q in qs
+        )
+    assert len(targets) == len(m.router["codes"])
     failures = []
     for i, code in enumerate(m.router["codes"]):
         generated = t.decode(
@@ -66,7 +78,7 @@ def measure(client, parent):
                 [4], code[None], t.get_vocab_size(), penalty=0, reuse_prefix=True
             )
         ).strip()
-        target = rows[i // 2][2 + i % 2]
+        target = targets[i]
         if generated != target:
             failures.append(dict(index=i, expected=target, actual=generated))
     groups = {}
@@ -133,7 +145,7 @@ def measure(client, parent):
     scores.update(
         routes_correct=sum(ok for _, ok in routes),
         prior_exact=sum(r["exact"] for r in groups["prior"]),
-        codes_exact=2 * len(rows) - len(failures),
+        codes_exact=len(targets) - len(failures),
         conversations=sum(all(r["passed"]) for r in conversations),
     )
     print(scores, flush=True)

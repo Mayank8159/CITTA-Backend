@@ -24,7 +24,26 @@ def export(base, parent, out):
         "router"
     ]["medium"]
     router = state["router"]
-    if set(router) != {"codes", "matcher"} or len(rows) * 2 != len(router["codes"]):
+    extra = router.get("extra", {})
+    if extra:
+        from training.medium_depth import wording
+        from training.relevance import fit
+
+        for topic, aliases in wording():
+            rows[topic][1].extend(aliases)
+        samples = [
+            (normalize(q), str(i))
+            for i, (_, prompts, _, _) in enumerate(rows)
+            for q in prompts
+        ]
+        torch.set_num_threads(2)
+        router["matcher"] = fit(samples, balanced=True)
+        router["matcher"].pop("anchors")
+        state["matcher_examples"] = len(samples)
+        state.pop("matcher_parent", None)
+    if set(router) - {"extra"} != {"codes", "matcher"} or len(rows) * 2 + 3 * len(
+        extra
+    ) != len(router["codes"]):
         raise ValueError("Unexpected routing state")
     vocab = router["matcher"]["vocab"]
     router.update(allowed=[], required=[], domains=[])
@@ -40,6 +59,9 @@ def export(base, parent, out):
     save(state, out / "model.pt")
     (out / "sha256").write_text(digest(out / "model.pt"))
     manifest = json.loads((base / "manifest.json").read_text())
+    if extra:
+        manifest.pop("matcher_parent", None)
+        manifest.update(matcher_examples=len(samples), extended_topics=len(extra))
     manifest.update(answer_table=False, decoder_checkpoint=digest(base / "model.pt"))
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2))
     print(digest(out / "model.pt")[:16])
