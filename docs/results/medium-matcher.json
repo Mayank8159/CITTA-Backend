@@ -1,0 +1,473 @@
+{
+  "version": "a9432c866622124c",
+  "summary": {
+    "familiar": {
+      "rules": 2,
+      "combined": 15
+    },
+    "added": {
+      "rules": 8,
+      "combined": 15
+    },
+    "unsupported": {
+      "rules": 16,
+      "combined": 16
+    }
+  },
+  "groups": {
+    "familiar": [
+      {
+        "prompt": "Could you briefly describe gravity?",
+        "expected": "attraction",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "Gravity is the attraction between masses. Earth's gravity pulls objects toward its center.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "I want to know about evaporation.",
+        "expected": "gas",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "Evaporation happens when molecules leave a liquid's surface as gas.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "What exactly is a rainbow?",
+        "expected": "colors",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": false
+      },
+      {
+        "prompt": "Please tell me more about friction.",
+        "expected": "sliding",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "Friction is a force that resists sliding between surfaces in contact.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Explain the role of the heart.",
+        "expected": "pumps",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": false
+      },
+      {
+        "prompt": "I want to know about photosynthesis.",
+        "expected": "carbon dioxide",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "Plants use light energy to make sugars from carbon dioxide and water through photosynthesis. They release oxygen.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Could you briefly explain DNA?",
+        "expected": "genetic",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "DNA stands for deoxyribonucleic acid. It carries genetic information.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Can you describe how digestion works?",
+        "expected": "absorb",
+        "rules": "Digestion breaks food into smaller parts the body can absorb and use.",
+        "rules_pass": true,
+        "combined": "Digestion breaks food into smaller parts the body can absorb and use.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Which city is India's capital?",
+        "expected": "New Delhi",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "New Delhi is the capital of India.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Could you give me the capital of Canada?",
+        "expected": "Ottawa",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "Ottawa is the capital of Canada.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "I would like to know about the equator.",
+        "expected": "latitude",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "The equator is an imaginary line at zero degrees latitude dividing Earth into northern and southern halves.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Can you explain what a desert is?",
+        "expected": "precipitation",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": false
+      },
+      {
+        "prompt": "When exactly did the Berlin Wall fall?",
+        "expected": "1989",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": false
+      },
+      {
+        "prompt": "Who was the first prime minister of independent India?",
+        "expected": "Nehru",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": false
+      },
+      {
+        "prompt": "What year did World War II end?",
+        "expected": "1945",
+        "rules": "World War II is generally dated from 1939 to 1945.",
+        "rules_pass": true,
+        "combined": "World War II is generally dated from 1939 to 1945.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Tell me about the Industrial Revolution briefly.",
+        "expected": "machine",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "The Industrial Revolution was a shift toward machine production that began in Britain in the 18th century.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "I am really stressed today.",
+        "expected": "weighing",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "That sounds like a lot. What's the one thing weighing on you most?",
+        "combined_pass": true
+      },
+      {
+        "prompt": "I'm so happy today!",
+        "expected": "glad",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": false
+      },
+      {
+        "prompt": "Hey there, I feel a bit lonely.",
+        "expected": "lonely",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "Feeling lonely can be hard. Would you like to talk about your day or just have some company?",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Do you have a funny joke?",
+        "expected": "notebook",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": false
+      },
+      {
+        "prompt": "Could you help me plan out my day?",
+        "expected": "priority",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "List your commitments, choose one priority and give it a time slot before scheduling smaller tasks.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Tell me how to organize my files.",
+        "expected": "project",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "Group files by project, give them clear names and keep an archive for finished work.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "I want to learn English.",
+        "expected": "practice",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": false
+      },
+      {
+        "prompt": "Can you help me with my shopping list?",
+        "expected": "ingredients",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": false
+      }
+    ],
+    "added": [
+      {
+        "prompt": "Could you describe inertia?",
+        "expected": "motion",
+        "rules": "Inertia is the tendency of an object to resist changes in its motion.",
+        "rules_pass": true,
+        "combined": "Inertia is the tendency of an object to resist changes in its motion.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "What is density in simple words?",
+        "expected": "mass",
+        "rules": "Density is mass divided by volume.",
+        "rules_pass": true,
+        "combined": "Density is mass divided by volume.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Explain what a mixture is.",
+        "expected": "substances",
+        "rules": "A mixture combines substances without chemically bonding them together.",
+        "rules_pass": true,
+        "combined": "A mixture combines substances without chemically bonding them together.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "What do the roots of plants do?",
+        "expected": "water",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "Roots anchor plants and take up water and minerals.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "What is a seed in simple terms?",
+        "expected": "plant",
+        "rules": "A seed contains a young plant and a protective coat.",
+        "rules_pass": true,
+        "combined": "A seed contains a young plant and a protective coat.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Could you tell me what mammals are?",
+        "expected": "milk",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "Mammals are animals that have hair at some stage and feed their young milk.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Could you define a glacier?",
+        "expected": "ice",
+        "rules": "A glacier is a moving mass of ice formed from compacted snow.",
+        "rules_pass": true,
+        "combined": "A glacier is a moving mass of ice formed from compacted snow.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Please explain what a river delta is.",
+        "expected": "sediment",
+        "rules": "A delta forms when a river drops sediment near its mouth.",
+        "rules_pass": true,
+        "combined": "A delta forms when a river drops sediment near its mouth.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Tell me about latitude please.",
+        "expected": "degrees",
+        "rules": "Latitude measures how far north or south a place is from the equator in degrees.",
+        "rules_pass": true,
+        "combined": "Latitude measures how far north or south a place is from the equator in degrees.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Can you name India's first president?",
+        "expected": "Prasad",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "Rajendra Prasad was the first president of India.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "When did the United Nations begin?",
+        "expected": "1945",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": false
+      },
+      {
+        "prompt": "How should I plan my week?",
+        "expected": "events",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "Mark fixed events first, then block time for priorities and rest.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "How can I take notes?",
+        "expected": "example",
+        "rules": "Write the main idea in your own words and add one example.",
+        "rules_pass": true,
+        "combined": "Write the main idea in your own words and add one example.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "How should I pick a hobby?",
+        "expected": "project",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "Pick something that fits your time and try a small project first.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "I'm really proud of myself.",
+        "expected": "accomplish",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "That sounds worth celebrating. What did you accomplish?",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Hey, I had a very busy day.",
+        "expected": "day",
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": false,
+        "combined": "That sounds like a full day. Want to tell me about it?",
+        "combined_pass": true
+      }
+    ],
+    "unsupported": [
+      {
+        "prompt": "When did the Taj Mahal open?",
+        "expected": null,
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": true,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "What is the density of iron?",
+        "expected": null,
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": true,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "What year did World War III start?",
+        "expected": null,
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": true,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "What is the capital of Atlantis today?",
+        "expected": null,
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": true,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "What is the capital of Canada and Mexico?",
+        "expected": null,
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": true,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "How much does a magnet cost?",
+        "expected": null,
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": true,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "What is the speed of sound?",
+        "expected": null,
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": true,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "When is the next flight to Paris?",
+        "expected": null,
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": true,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "What is the difference between gravity and friction?",
+        "expected": null,
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": true,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "What is the population of Canada?",
+        "expected": null,
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": true,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Does the heart have bones?",
+        "expected": null,
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": true,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Who is the current president of India?",
+        "expected": null,
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": true,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "Who was the first prime minister of Canada?",
+        "expected": null,
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": true,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "What are the roots of a quadratic equation?",
+        "expected": null,
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": true,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "I am not lonely.",
+        "expected": null,
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": true,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": true
+      },
+      {
+        "prompt": "What is the DNA of a plant?",
+        "expected": null,
+        "rules": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "rules_pass": true,
+        "combined": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "combined_pass": true
+      }
+    ]
+  }
+}

@@ -78,3 +78,50 @@ def test_expanded_knowledge_and_context():
         )[0].text
     )
     assert respond_medium(ROWS, "What is friction?", [], 0)[0].source == "clarification"
+
+
+def test_learned_topic_requires_evidence_and_separation():
+    import torch
+
+    samples = (
+        ("science", ("what is gravity", "gravity"), "Attraction", "Orbit"),
+        ("science", ("what is friction", "friction"), "Resistance", "Shoes"),
+    )
+    matcher = dict(
+        vocab={"gravity": 0, "friction": 1},
+        coef=torch.eye(2) * 3,
+        bias=torch.zeros(2),
+        idf=torch.ones(2),
+        labels=["0", "1"],
+        min_gap=0.65,
+    )
+    prompt = "I would like to know about gravity"
+    assert respond_medium(samples, prompt, [], 0)[0].source == "clarification"
+    hit, _ = respond_medium(samples, prompt, [], 0, matcher=matcher)
+    assert hit.text == "Attraction"
+    prior = dict(kind="episodic", subject=hit.subject, step=1)
+    assert (
+        respond_medium(samples, "go on", [prior], 1, matcher=matcher)[0].text == "Orbit"
+    )
+    for q in (
+        "gravity and friction",
+        "gravity on Jupiter",
+        "gravity in 1961",
+        "not gravity",
+        "who discovered gravity",
+        "gravity vs friction",
+        "What is a quasar?",
+    ):
+        assert (
+            respond_medium(samples, q, [], 0, matcher=matcher)[0].source
+            == "clarification"
+        )
+    matcher["min_gap"] = 4
+    assert (
+        respond_medium(samples, prompt, [], 0, matcher=matcher)[0].source
+        == "clarification"
+    )
+    assert (
+        respond_medium(samples, "gravity", [], 0, matcher=matcher)[0].text
+        == "Attraction"
+    )

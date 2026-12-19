@@ -208,6 +208,7 @@ def respond(message, previous, hidden, records, alpha, variant):
             records,
             previous["step"],
             expanded=meta.get("expanded", False),
+            matcher=model.router.get("matcher"),
         )
     if model.router and not tool:
         # Free-standing questions are normalized. Retain memory and the

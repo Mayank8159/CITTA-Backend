@@ -1,0 +1,532 @@
+{
+  "version": "a9432c866622124c",
+  "matched": 18,
+  "decoder_exact": 1,
+  "cases": [
+    {
+      "prompt": "Hey, how are you doing?",
+      "expected": "ready to chat",
+      "answer": "I'm here and ready to chat. How are you doing?",
+      "matched": true,
+      "decoder_exact": true
+    },
+    {
+      "prompt": "Could you tell me a short story please?",
+      "expected": "teacup",
+      "answer": "A girl planted a seed in a cracked teacup. By spring, the handle was a perch for a visiting bird.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "I'm overwhelmed.",
+      "expected": "weighing",
+      "answer": "That sounds like a lot. What's the one thing weighing on you most?",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "What is gravity in simple terms?",
+      "expected": "attraction",
+      "answer": "Gravity is the attraction between masses. Earth's gravity pulls objects toward its center.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "Could you explain why the sky is blue?",
+      "expected": "scatter",
+      "answer": "Air molecules scatter short wavelengths of sunlight more strongly, so blue light reaches us from across the sky.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "Can you explain evaporation for me?",
+      "expected": "gas",
+      "answer": "Evaporation happens when molecules leave a liquid's surface as gas.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "What does photosynthesis mean?",
+      "expected": "carbon dioxide",
+      "answer": "Plants use light energy to make sugars from carbon dioxide and water through photosynthesis. They release oxygen.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "Tell me about DNA please.",
+      "expected": "genetic",
+      "answer": "DNA stands for deoxyribonucleic acid. It carries genetic information.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "Could you explain what the heart does?",
+      "expected": "pumps",
+      "answer": "The heart pumps blood through the lungs and the rest of the body.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "What's Japan's capital?",
+      "expected": "Tokyo",
+      "answer": "Tokyo is the capital of Japan.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "What is the capital city of Australia?",
+      "expected": "Canberra",
+      "answer": "Canberra is the capital of Australia.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "Which is the largest ocean on Earth?",
+      "expected": "Pacific",
+      "answer": "The Pacific Ocean is the largest ocean on Earth.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "Tell me when India became independent.",
+      "expected": "1947",
+      "answer": "India became independent from British rule on 15 August 1947.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "Can you tell me who built the Taj Mahal?",
+      "expected": "Shah Jahan",
+      "answer": "Mughal emperor Shah Jahan commissioned the Taj Mahal in memory of Mumtaz Mahal.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "When was World War Two?",
+      "expected": "1945",
+      "answer": "World War II is generally dated from 1939 to 1945.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "How should I plan my day?",
+      "expected": "priority",
+      "answer": "List your commitments, choose one priority and give it a time slot before scheduling smaller tasks.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "Could you help me plan groceries?",
+      "expected": "ingredients",
+      "answer": "Choose a few meals, check what you already have and list the missing ingredients by category.",
+      "matched": true,
+      "decoder_exact": false
+    },
+    {
+      "prompt": "How can I tidy up my bedroom?",
+      "expected": "laundry",
+      "answer": "Start with rubbish, collect laundry, return misplaced items and then clear one surface at a time.",
+      "matched": true,
+      "decoder_exact": false
+    }
+  ],
+  "extra": {
+    "development": [
+      {
+        "prompt": "I am feeling really lonely today.",
+        "expected": "lonely",
+        "answer": "Feeling lonely can be hard. Would you like to talk about your day or just have some company?",
+        "matched": true
+      },
+      {
+        "prompt": "I've got some great news!",
+        "expected": "happened",
+        "answer": "Tell me! What happened?",
+        "matched": true
+      },
+      {
+        "prompt": "Hey there, can I ask you something?",
+        "expected": "ask",
+        "answer": "Of course. What would you like to ask?",
+        "matched": true
+      },
+      {
+        "prompt": "I could really use a break.",
+        "expected": "pause",
+        "answer": "Of course. We can pause here and come back whenever you're ready.",
+        "matched": true
+      },
+      {
+        "prompt": "Why does wet laundry dry?",
+        "expected": "gas",
+        "answer": "Evaporation happens when molecules leave a liquid's surface as gas.",
+        "matched": true
+      },
+      {
+        "prompt": "Can you explain how a rainbow forms?",
+        "expected": "droplets",
+        "answer": "Water droplets bend, reflect and separate sunlight into colors.",
+        "matched": true
+      },
+      {
+        "prompt": "What does friction mean in simple words?",
+        "expected": "sliding",
+        "answer": "Friction is a force that resists sliding between surfaces in contact.",
+        "matched": true
+      },
+      {
+        "prompt": "How come we have day and night?",
+        "expected": "rotates",
+        "answer": "Earth rotates. The side facing the Sun has daytime while the side facing away has night.",
+        "matched": true
+      },
+      {
+        "prompt": "Could you describe a food chain?",
+        "expected": "energy",
+        "answer": "A food chain shows how energy passes from one organism to another through feeding.",
+        "matched": true
+      },
+      {
+        "prompt": "What purpose do gills serve?",
+        "expected": "oxygen",
+        "answer": "Most fish use gills to take dissolved oxygen from water.",
+        "matched": true
+      },
+      {
+        "prompt": "Can you explain what pollination is?",
+        "expected": "pollen",
+        "answer": "Pollination transfers pollen to the part of a plant where it can help produce seeds.",
+        "matched": true
+      },
+      {
+        "prompt": "What does DNA stand for, please?",
+        "expected": "acid",
+        "answer": "DNA stands for deoxyribonucleic acid. It carries genetic information.",
+        "matched": true
+      },
+      {
+        "prompt": "What country has Nairobi for its capital?",
+        "expected": "Kenya",
+        "answer": "Nairobi is the capital of Kenya.",
+        "matched": true
+      },
+      {
+        "prompt": "Ottawa is the capital of what country?",
+        "expected": "Canada",
+        "answer": "Ottawa is the capital of Canada.",
+        "matched": true
+      },
+      {
+        "prompt": "Could you define a peninsula?",
+        "expected": "water",
+        "answer": "A peninsula is land surrounded by water on most sides but connected to a larger landmass.",
+        "matched": true
+      },
+      {
+        "prompt": "Which city is the capital of Portugal please?",
+        "expected": "Lisbon",
+        "answer": "Lisbon is the capital of Portugal.",
+        "matched": true
+      },
+      {
+        "prompt": "In which year did India gain independence?",
+        "expected": "1947",
+        "answer": "India became independent from British rule on 15 August 1947.",
+        "matched": true
+      },
+      {
+        "prompt": "Can you tell me when the Berlin Wall fell?",
+        "expected": "1989",
+        "answer": "The Berlin Wall opened on 9 November 1989.",
+        "matched": true
+      },
+      {
+        "prompt": "What year did the French Revolution start?",
+        "expected": "1789",
+        "answer": "The French Revolution began in 1789.",
+        "matched": true
+      },
+      {
+        "prompt": "When did India turn into a republic?",
+        "expected": "1950",
+        "answer": "India became a republic on 26 January 1950 when its Constitution came into effect.",
+        "matched": true
+      },
+      {
+        "prompt": "Could you help me organize my folders?",
+        "expected": "files",
+        "answer": "Group files by project, give them clear names and keep an archive for finished work.",
+        "matched": true
+      },
+      {
+        "prompt": "How should I start keeping a diary?",
+        "expected": "day",
+        "answer": "Start with three lines about your day, how you felt and what you want to remember.",
+        "matched": true
+      },
+      {
+        "prompt": "What is the best way to give a talk?",
+        "expected": "audience",
+        "answer": "Decide what the audience should remember. Choose three points and rehearse them aloud.",
+        "matched": true
+      },
+      {
+        "prompt": "I need help planning a presentation.",
+        "expected": "audience",
+        "answer": "Decide what the audience should remember. Choose three points and rehearse them aloud.",
+        "matched": true
+      }
+    ],
+    "unseen": [
+      {
+        "prompt": "Hey CITTA, I'm tired today.",
+        "expected": "day",
+        "answer": "Sounds like a long day. Would you like to unwind or talk about it?",
+        "matched": true
+      },
+      {
+        "prompt": "I'm feeling very lonely.",
+        "expected": "lonely",
+        "answer": "Feeling lonely can be hard. Would you like to talk about your day or just have some company?",
+        "matched": true
+      },
+      {
+        "prompt": "Good evening CITTA!",
+        "expected": "day",
+        "answer": "Hi! How is your day going?",
+        "matched": true
+      },
+      {
+        "prompt": "May I ask a question please?",
+        "expected": "ask",
+        "answer": "Of course. What would you like to ask?",
+        "matched": true
+      },
+      {
+        "prompt": "What's condensation in simple words?",
+        "expected": "liquid",
+        "answer": "Condensation happens when a gas becomes a liquid.",
+        "matched": true
+      },
+      {
+        "prompt": "What causes a rainbow to appear?",
+        "expected": "colors",
+        "answer": "Water droplets bend, reflect and separate sunlight into colors.",
+        "matched": true
+      },
+      {
+        "prompt": "Why do we get night and day?",
+        "expected": "rotates",
+        "answer": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "matched": false
+      },
+      {
+        "prompt": "Can you describe friction briefly?",
+        "expected": "sliding",
+        "answer": "Friction is a force that resists sliding between surfaces in contact.",
+        "matched": true
+      },
+      {
+        "prompt": "What do bones do for us?",
+        "expected": "support",
+        "answer": "Bones support the body, protect organs and help muscles move us.",
+        "matched": true
+      },
+      {
+        "prompt": "What's a habitat in simple terms?",
+        "expected": "organism",
+        "answer": "A habitat is the place where an organism lives and finds what it needs.",
+        "matched": true
+      },
+      {
+        "prompt": "Could you explain how fish breathe?",
+        "expected": "oxygen",
+        "answer": "Most fish use gills to take dissolved oxygen from water.",
+        "matched": true
+      },
+      {
+        "prompt": "Tell me about pollination please.",
+        "expected": "pollen",
+        "answer": "Pollination transfers pollen to the part of a plant where it can help produce seeds.",
+        "matched": true
+      },
+      {
+        "prompt": "What country has Rome as its capital city?",
+        "expected": "Italy",
+        "answer": "Rome is the capital of Italy.",
+        "matched": true
+      },
+      {
+        "prompt": "What is the capital city of Bhutan please?",
+        "expected": "Thimphu",
+        "answer": "Thimphu is the capital of Bhutan.",
+        "matched": true
+      },
+      {
+        "prompt": "Where is Bangkok located?",
+        "expected": "Thailand",
+        "answer": "Bangkok is the capital of Thailand.",
+        "matched": true
+      },
+      {
+        "prompt": "Could you explain what an island is?",
+        "expected": "water",
+        "answer": "An island is an area of land surrounded by water.",
+        "matched": true
+      },
+      {
+        "prompt": "When was the start of the French Revolution?",
+        "expected": "1789",
+        "answer": "The French Revolution began in 1789.",
+        "matched": true
+      },
+      {
+        "prompt": "Do you know when the Berlin Wall fell?",
+        "expected": "1989",
+        "answer": "The Berlin Wall opened on 9 November 1989.",
+        "matched": true
+      },
+      {
+        "prompt": "When is India's Republic Day?",
+        "expected": "1950",
+        "answer": "India became a republic on 26 January 1950 when its Constitution came into effect.",
+        "matched": true
+      },
+      {
+        "prompt": "What year did India become a republic?",
+        "expected": "1950",
+        "answer": "India became a republic on 26 January 1950 when its Constitution came into effect.",
+        "matched": true
+      },
+      {
+        "prompt": "How should I prepare for a presentation?",
+        "expected": "audience",
+        "answer": "Decide what the audience should remember. Choose three points and rehearse them aloud.",
+        "matched": true
+      },
+      {
+        "prompt": "Can you help me sort out my files?",
+        "expected": "project",
+        "answer": "Group files by project, give them clear names and keep an archive for finished work.",
+        "matched": true
+      },
+      {
+        "prompt": "How can I start a journal please?",
+        "expected": "day",
+        "answer": "Start with three lines about your day, how you felt and what you want to remember.",
+        "matched": true
+      },
+      {
+        "prompt": "How can I get better at English?",
+        "expected": "practice",
+        "answer": "I don't have a reliable answer for that yet. Try a basic question about science, history, geography or daily tasks.",
+        "matched": false
+      }
+    ]
+  },
+  "extra_matches": {
+    "development": 24,
+    "unseen": 22
+  },
+  "fresh": [
+    {
+      "prompt": "Hello CITTA, could you tell me a joke?",
+      "expected": "notebook",
+      "answer": "Why did the notebook go on holiday? It needed a break between the lines.",
+      "matched": true
+    },
+    {
+      "prompt": "I'm feeling pretty lonely tonight.",
+      "expected": "lonely",
+      "answer": "Feeling lonely can be hard. Would you like to talk about your day or just have some company?",
+      "matched": true
+    },
+    {
+      "prompt": "I have some exciting news!",
+      "expected": "happened",
+      "answer": "Tell me! What happened?",
+      "matched": true
+    },
+    {
+      "prompt": "Can you describe an atom in simple words?",
+      "expected": "element",
+      "answer": "An atom is the smallest unit of an element that retains its chemical identity.",
+      "matched": true
+    },
+    {
+      "prompt": "How come our clothes dry outside?",
+      "expected": "gas",
+      "answer": "Evaporation happens when molecules leave a liquid's surface as gas.",
+      "matched": true
+    },
+    {
+      "prompt": "Could you tell me what DNA stands for?",
+      "expected": "acid",
+      "answer": "DNA stands for deoxyribonucleic acid. It carries genetic information.",
+      "matched": true
+    },
+    {
+      "prompt": "What is a mitochondrion in simple terms?",
+      "expected": "ATP",
+      "answer": "Mitochondria are cell structures that help turn energy from nutrients into ATP.",
+      "matched": true
+    },
+    {
+      "prompt": "Do you know the capital city of Kenya?",
+      "expected": "Nairobi",
+      "answer": "Nairobi is the capital of Kenya.",
+      "matched": true
+    },
+    {
+      "prompt": "Which country has Tokyo as its capital?",
+      "expected": "Japan",
+      "answer": "Tokyo is the capital of Japan.",
+      "matched": true
+    },
+    {
+      "prompt": "Who was India's first prime minister please?",
+      "expected": "Nehru",
+      "answer": "Jawaharlal Nehru was independent India's first prime minister.",
+      "matched": true
+    },
+    {
+      "prompt": "What year did India gain independence?",
+      "expected": "1947",
+      "answer": "India became independent from British rule on 15 August 1947.",
+      "matched": true
+    },
+    {
+      "prompt": "What is the best way to pack for a trip?",
+      "expected": "clothes",
+      "answer": "Check the weather and trip length. List documents, clothes, toiletries, chargers and any essentials you use daily.",
+      "matched": true
+    }
+  ],
+  "fresh_matches": 12,
+  "outside": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "context": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ]
+}

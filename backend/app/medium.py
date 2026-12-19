@@ -4,6 +4,7 @@ import re
 from functools import lru_cache
 
 from .knowledge import Answer
+from .relevance import FILLER, features, words
 
 
 def normalize(text):
@@ -123,13 +124,57 @@ def paraphrase(q):
     return q
 
 
-def respond_medium(rows, text, records, step, *, expanded=False):
+# Remaining content must be supported by the selected topic. Avoid guessing
+# missing entities and merging two questions that share a few common words.
+FUNCTION = (
+    FILLER
+    | set(
+        "a bit about briefly citta currently describe detail details did give having hey hi more much new out our own simple some something terms there through up very want words explain like know need way yesterday tonight".split()
+    )
+) - {"no", "who", "why", "when", "where", "how", "will"}
+QUESTIONS = {"who", "why", "when", "where", "how"}
+
+
+def learned_match(rows, matcher, q):
+    tokens = set(words(q))
+    content = tokens - FUNCTION - QUESTIONS
+    if (
+        not content
+        or len(content) > 10
+        or tokens & {"no", "not", "never", "without", "except", "versus", "vs"}
+    ):
+        return None
+    vocab = matcher["vocab"]
+    indices = sorted({vocab[f] for f in features(q) if f in vocab})
+    if not indices:
+        return None
+    w = matcher["idf"][indices]
+    scores = matcher["coef"][:, indices] @ (w / w.norm()) + matcher["bias"]
+    best, ids = scores.topk(2)
+    if float(best[0] - best[1]) < matcher["min_gap"]:
+        return None
+    _, prompts, _, _ = rows[int(matcher["labels"][int(ids[0])])]
+    known = set(words(" ".join(prompts)))
+    if not content <= known or not (tokens & QUESTIONS) <= known:
+        return None
+    if not any(
+        (set(words(p)) - FUNCTION - QUESTIONS) <= content
+        and (set(words(p)) - FUNCTION - QUESTIONS)
+        for p in prompts
+    ):
+        return None
+    return normalize(prompts[0])
+
+
+def respond_medium(rows, text, records, step, *, expanded=False, matcher=None):
     questions, details = index(rows)
     q = normalize(text)
     match = questions.get(q) or questions.get("what is " + q)
     if not match and expanded:
         alternate = paraphrase(q)
         match = questions.get(alternate) or questions.get("what is " + alternate)
+    if not match and matcher is not None:
+        match = questions.get(learned_match(rows, matcher, q))
     if match:
         domain, answer, key = match
         if expanded and domain == "chat" and "lonely" in q.split():

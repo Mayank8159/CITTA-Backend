@@ -1,4 +1,74 @@
-﻿# CITTA Medium pilot
+# Medium learned topic matching
+
+Small remains live. The current local Medium checkpoint is runs/medium-v4, version a9432c866622124c.
+
+The [continuation trainer](../training/medium_continue.py) started from 1511adf87910f2a9 and kept its tokenizer. It ran 240 more optimization steps, sampling from 3,480 synthetic two-turn examples. Three batches in four used only the opening. Every fourth batch replayed both turns. The new topics include plant roots, density, glaciers, early Indian presidential history, weekly planning and taking notes.
+
+The [classifier](../training/medium_match.py) uses 580 prompt entries across 136 topics. It learns from words, prefixes and word pairs using TF-IDF and logistic regression. If the previous rules miss, a candidate needs a clear lead over the second choice and vocabulary support for the question. Answers still come from written material. The classifier does not infer new facts.
+
+## Evaluation
+
+The [paired API evaluation](results/medium-matcher.json) uses the same weights and answer set with the classifier disabled and enabled. Each request starts a fresh session. The [evaluation script](../training/medium_compare.py) rejects overlap with continuation openings after word normalization. One overlapping prompt was replaced before the final run. These are authored question variants, not independent human ratings or a test of unseen topics.
+
+| Check | Rules alone | Rules and classifier |
+| --- | ---: | ---: |
+| Previously covered topics | 2/24 | 15/24 |
+| Newly added topics | 8/16 | 15/16 |
+| Unsupported prompts declined | 16/16 | 16/16 |
+
+Success requires an expected phrase in a substantive response. The ten misses returned clarifications. Examples include asking for the role of the heart, help with a shopping list and when the United Nations began.
+
+The earlier 24-question test is now development data. It went from [12/24](results/medium-expanded.json) to [18/24 with the classifier alone on the parent](results/medium-matcher-control.json) and [22/24 with the updated checkpoint](results/medium-continuation.json). The updated checkpoint kept 18/18 original openings, 12/12 prior paraphrases, 24/24 development questions, six context checks and 16 abstentions. The independent decoder still reproduced only 1/18 answers exactly with lookup disabled. Medium remains experimental. The backend suite passed 118 tests.
+
+## Reproduce locally
+
+Use the project environment, the pinned parent and fresh output paths.
+
+~~~powershell
+python -m training.medium_continue --base runs/medium-v3 --out runs/repro-core
+python -m training.medium_match --base runs/repro-core --out runs/repro-medium
+python -m training.medium_compare runs/repro-medium --out runs/paired.json
+python -m training.medium_eval runs/repro-medium --out runs/regression.json
+python -m pytest backend -q
+~~~
+
+# Medium expansion
+
+Small remains live. The earlier candidate was runs/medium-v3, version 1511adf87910f2a9. The [original pilot](#citta-medium-pilot) is the comparison checkpoint.
+
+## What changed
+
+The [expanded teaching set](../training/medium_expand.py) adds 24 topics, including rainbows, food chains, climate, the French Revolution, work presentations and everyday conversation. There are 120 answer pairs. Six wording variants per base prompt produce 2,784 distinct two-turn episodes from 464 base prompts. Many share the same answer. This is synthetic English data.
+
+A new 9,212,439-parameter Medium model trained from scratch on CPU for 420 optimization steps with eight sampled episodes per step. The tokenizer learned 2,832 entries. The API still selects written answers through a bounded lookup. The expanded checkpoint enables additional wording rules for indirect questions, requests for help, emotional language and reverse capital questions. These rules account for some improvements. The comparison measures the whole system and does not isolate training effects.
+
+## Paired local evaluation
+
+| Check | [Pilot](results/medium-before-expansion.json) | [Expanded](results/medium-expanded.json) |
+| --- | ---: | ---: |
+| Original development prompts | 18/18 | 18/18 |
+| Previous unfamiliar prompts, now used for development | 6/12 | 12/12 |
+| Additional development questions | 3/24 | 24/24 |
+| Held-out wording | 2/24 | 12/24 |
+| Unsupported requests correctly declined | 16/16 | 16/16 |
+| Context and arithmetic checks in one conversation | 6/6 | 6/6 |
+| Standalone decoder exact replies on original prompts | 0/18 | 1/18 |
+
+The [new questions](../training/medium_cases.py) include both familiar and newly added topics. The first 24 informed wording rules. The last 24 were scored separately and checked for training-prompt overlap. Expected fragments are a limited proxy for correctness. The decoder check requires the entire served answer to match with retrieval disabled.
+
+All 12 misses on the held-out set returned a clarification, including ordinary requests about tiredness, how fish breathe and organizing files. Broader paraphrase understanding and independent answer generation remain the biggest gaps. The full backend suite passed 117 tests with one existing Mangum warning.
+
+## Reproduce the expansion
+
+Use the project environment from the repository root and a fresh output directory.
+
+~~~powershell
+python -m training.medium --expand --out runs/medium-expanded-repro --steps 420
+python -m training.medium_eval runs/medium-expanded-repro --out runs/medium-expanded-report.json
+python -m pytest backend -q
+~~~
+
+# CITTA Medium pilot
 
 Small remains in production. Medium is an English-language experiment in runs/medium-v2. The model digest starts with 9e18a23dc7244b52.
 

@@ -8,7 +8,7 @@ CITTA is an experimental conversational AI backend built with FastAPI and PyTorc
 
 ## Project status
 
-The [Medium pilot](docs/MEDIUM.md) is available locally for everyday conversation and basic factual questions. It uses a limited set of written answers and remains experimental.
+The [local Medium prototype](docs/MEDIUM.md) covers 136 topics. Learned topic matching raised its score from 10/40 to 30/40 on a paired wording test. Replies still rely on written answers.
 
 CITTA Small is live on Lambda in Sydney. The [release checks](docs/SMALL_RELEASE.md) cover both repaired conversations, 12/12 completed dialogues and authenticated API verification. [Check readiness](https://rkhz7cngr0.execute-api.ap-southeast-2.amazonaws.com/ready).
 
