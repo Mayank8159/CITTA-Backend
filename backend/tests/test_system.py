@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 from backend.app.inference import load, root
 from backend.app.lambda_handler import handler
 from backend.app.main import app
-from backend.app.model import MindMomentEngine
+from backend.app.model import MindMomentEngine, keys
 from backend.app.storage import Document
 from training.cli import data, main, tokenizer
 
@@ -63,6 +63,17 @@ def test_chat(client):
     req["variant"] = 1
     alt = client.post("/chat/regenerate", json=req).json()
     assert alt["transition_id"] == 1
+    for item in (reply, alt):
+        assert set(item["response_emotion"]) == set(keys)
+        assert set(item["response_emotion_levels"]) == set(keys)
+        for key, value in item["response_emotion"].items():
+            assert 0 <= value <= 1
+            assert item["response_emotion_levels"][key] == (
+                "high" if value >= 0.7 else "moderate" if value >= 0.35 else "low"
+            )
+    stored = client.get("/sessions/" + id).json()["turns"][-1]["reply"]
+    assert stored["response_emotion"] == alt["response_emotion"]
+    assert stored["response_emotion_levels"] == alt["response_emotion_levels"]
     for rating in ["up", "down"]:
         assert client.post(
             "/feedback",

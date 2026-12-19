@@ -24,6 +24,7 @@ from .medium_generation import select_turn as select_generation
 from .model import MindMomentEngine, actions, keys, presets
 from .references import resolve
 from .relevance import route
+from .reply_heads import describe, predict_tone
 from .trace import trace
 
 torch.set_num_threads(int(os.getenv("CITTA_THREADS", "2")))
@@ -64,6 +65,7 @@ def _cached_model():
         model = MindMomentEngine(**state["config"])
         model.load_state_dict(state.pop("weights"))
         model.router = state.pop("router", None)
+        model.reply_tone = state.pop("reply_tone", None)
         model.indic = Indic(state.pop("indic")) if state.get("multilingual") else None
         if model.router and "medium" in model.router:
             model.router["medium"] = tuple(
@@ -226,7 +228,7 @@ def respond(message, previous, hidden, records, alpha, variant):
     feedback = ""
     if not tool and model.indic is not None:
         indic_route = model.indic.route(
-            message, records, previous["step"], meta["version"]
+            message, records, previous["step"], meta["version"], model.router
         )
         if indic_route:
             indic_code, domain, reading, language = indic_route
@@ -486,7 +488,13 @@ def respond(message, previous, hidden, records, alpha, variant):
         re.IGNORECASE,
     ):
         raise HTTPException(422, "No safe output. Try another prompt.")
+    if model.reply_tone:
+        scores = predict_tone(model.reply_tone, reply)
+    else:
+        response_ids = torch.tensor([encode_message(model, tok, reply)])
+        scores = model.emotion(model.encode(response_ids)).sigmoid()[0].tolist()
     return dict(
+        **describe(scores),
         transition_id=current["step"],
         response=reply,
         routing=routing,

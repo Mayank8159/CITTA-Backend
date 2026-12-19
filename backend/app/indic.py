@@ -1,12 +1,13 @@
 """Small auxiliary decoder for Hindi, Hinglish and additional English lessons."""
 
 import re
-import unicodedata
 
 import torch
 from torch import nn
 
 from .indic_answers import grade, paraphrase
+from .medium_generation import select_turn
+from .reply_heads import predict_intent, tokens
 
 
 class IndicDecoder(nn.Module):
@@ -41,11 +42,6 @@ class IndicDecoder(nn.Module):
             if done.all():
                 break
         return torch.stack(outputs, dim=1)
-
-
-def tokens(text):
-    text = unicodedata.normalize("NFC", text.casefold())
-    return re.findall(r"[a-z0-9]+|[\u0900-\u0963\u0966-\u097f]+", text)
 
 
 # Only wrappers and question particles are optional. Keep entities and
@@ -262,6 +258,7 @@ class Indic:
         self.flexible = flexible_routes(self.routes) if bundle.get("flexible") else {}
         self.practice = bundle.get("practice", [])
         self.everyday = bundle.get("everyday", False)
+        self.intent_head = bundle.get("intent_head")
         self.decoder = IndicDecoder(
             (len(self.topics) + len(self.practice)) * 2, len(self.vocab)
         )
@@ -280,7 +277,7 @@ class Indic:
             raise RuntimeError("Incomplete Indic generation")
         return " ".join(self.vocab[t] for t in output[: output.index(2)])
 
-    def route(self, message, records, step, version):
+    def route(self, message, records, step, version, english_router=None):
         ws = tokens(message)
         text = " ".join(ws)
         if self.everyday:
@@ -401,6 +398,20 @@ class Indic:
                     None,
                 )
                 detail = recent["subject"].count("/") == 3
+        if (
+            row is None
+            and self.intent_head
+            and text not in SWITCH
+            and not any(text in phrases for phrases in FOLLOWUPS.values())
+        ):
+            row = predict_intent(self.intent_head, tokens(message))
+            # The learned fallback must not displace an existing English lesson.
+            if row is not None and self.topics[row][3] == "en" and english_router:
+                if (
+                    select_turn(english_router, message, records, step, version)
+                    is not None
+                ):
+                    return None
         if row is not None:
             _, domain, reference, lang = self.topics[row]
             if detail >= 2:

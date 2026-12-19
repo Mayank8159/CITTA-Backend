@@ -15,11 +15,48 @@ See /openapi.json for request types. Session, memory, feedback and simulation ca
 {"session_id":"SESSION_ID","message":"hello","previous_state":{"step":0},"variant":0,"persistence":0.65}
 ```
 
-3. Read response, response_id, transition_id, model_version, user_emotion, state, action and transition. Use transition.current.step as the next previous_state.step. The server owns the state.
+3. Read response, response_id, transition_id, model_version, user_emotion, response_emotion, response_emotion_levels, state, action and transition. Use transition.current.step as the next previous_state.step. The server owns the state.
 4. POST /chat/regenerate with the latest message, the original previous step and an incremented variant. On conflict, reload GET /sessions/{id}.
 5. POST /feedback with session_id, response_id and rating set to up or down. DELETE /sessions/{id} removes that session and associated records.
 
 Use the same token for the lifetime of the session. Never embed it in a public client build.
+
+## Reply emotion levels
+
+In the updated backend every successful `POST /chat` and `POST /chat/regenerate` response includes two new objects. They are also saved in `turns[].reply` when retrieving a session. Older deployments and earlier saved turns may omit them. Keep the assistant's text in `response` separate from the emotion display.
+
+This excerpt comes from a correct reply to the Hindi Nalanda quiz.
+
+```json
+{
+  "response_emotion": {
+    "joy": 0.8121,
+    "sadness": 0.0132,
+    "anger": 0.0111,
+    "fear": 0.0121,
+    "curiosity": 0.2093,
+    "calmness": 0.5329
+  },
+  "response_emotion_levels": {
+    "joy": "high",
+    "sadness": "low",
+    "anger": "low",
+    "fear": "low",
+    "curiosity": "low",
+    "calmness": "moderate"
+  }
+}
+```
+
+Each score independently estimates the emotional tone of the assistant's final text, including tool results. Scores range from 0 to 1 and need not sum to 1. For a display out of 100, multiply each score by 100 and round it. Use the returned level so rounding at a boundary does not change the label.
+
+| Level | Score |
+| --- | --- |
+| low | Below 0.35 |
+| moderate | At least 0.35 and below 0.70 |
+| high | 0.70 through 1 |
+
+`user_emotion` estimates the user's wording. `state` tracks the session's evolving affect. Neither should be substituted for missing reply scores. These experimental values describe language cues and do not establish a person's feelings or the correctness of an answer.
 
 Chat replies include an optional routing object with intent and decision. Decisions include matched, clarification, unsupported and context. Calculator responses and older checkpoints return null. The decision describes the input sent to the decoder. It is neither a factual confidence score nor a guarantee about generated text.
 ## Returning to a previous topic

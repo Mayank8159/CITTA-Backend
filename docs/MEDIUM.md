@@ -1,3 +1,29 @@
+# Medium v13 reply emotions and everyday intent recognition
+
+The local candidate `da39f57fcff0ab1a` adds two small trained components to the frozen v12 model. Each successful chat or regenerated reply carries [six scores and level labels](API_CONTRACT.md#reply-emotion-levels). Try `नालंदा`, `quiz me`, `Delhi`, then `Bihar` in one session. The [recorded responses](results/v13-emotions.json) show curiosity at 0.7896 on the question and joy at 0.8121 on the confirmation.
+
+## What the scores mean
+
+A ridge regression model trained on 106 synthetic examples estimates six independent values from words, short phrases and question punctuation in the final response. The values are clipped to 0 through 1. Unrecognized text receives a common baseline, so factual replies often share the same scores. The labels are illustrative. Sarcasm, negation and context can change meaning in ways the model misses. Scores describe the completed reply and do not change the generated text. Older checkpoints running on this updated backend use their existing emotion predictor on the reply text.
+
+## Recognition checks
+
+The everyday classifier uses 332 labeled examples to predict one of 18 topic and language pairs or a rejection. A prediction requires a score of at least 0.8 and an unambiguous set of known content words. Existing lessons and conversational context have priority. This classifier cannot infer a new synonym that it has never seen.
+
+The [v12 checks repeated on v13](results/v13-dialogues.json) matched all 12 previous wording cases, up from 9. Treat those cases as development examples. In the [additional assessment](results/v13-emotions.json), 8 of 16 prompts matched the expected reply exactly. One received relevant advice from the earlier English lesson about distractions. Seven triggered clarification. All eight unsupported prompts received clarification. The [English regression suite](results/v13-regression.json) retained all 18 earlier exact responses. The [India suite](results/v13-india.json) retained its v12 scores.
+
+## Reproduce v13
+
+Use the v12 final checkpoint and a new output directory. The evaluation scripts use temporary local sessions.
+
+```powershell
+python -m training.indic_v13 --base runs/medium-v12-final --out runs/medium-v13-final
+python -m training.reply_eval runs/medium-v13-final --out docs/results/v13-emotions.json
+python -m training.indic_v12_eval runs/medium-v13-final --out docs/results/v13-dialogues.json
+python -m training.india_eval runs/medium-v13-final --out docs/results/v13-india.json
+python -m training.medium_generation_eval runs/medium-v13-final --parent runs/medium-v4 --out docs/results/v13-regression.json
+```
+
 # Medium v12 everyday conversations and short answers
 
 The [everyday lessons](../training/indic_daily.py) cover planning a day, concentrating, finding something to do, apologizing, shopping and packing. Each has an opening and a follow-up in English, Hindi and Hinglish. For example, try `Help me pack`, then `in Hindi`, then `और बताओ` in one local session.
