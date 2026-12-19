@@ -80,7 +80,7 @@ def previous_topic(records):
     return None
 
 
-def route(router, text, records=()):
+def route(router, text, records=(), *, allow_elaboration=False):
     """Return a model input, routing label and lexical evidence decision."""
     normalized = " ".join(words(text))
     if _RETURN.fullmatch(normalized):
@@ -122,6 +122,9 @@ def route(router, text, records=()):
         logits = (
             router["coef"][:, indices] @ (weights / weights.norm()) + router["bias"]
         )
+        if router.get("detail_vocab") and not allow_elaboration:
+            # A named subject must compete against other subjects, never a request for more detail.
+            logits[router["labels"].index("elaboration")] = -float("inf")
         values, ids = logits.topk(2)
         topic = router["labels"][int(ids[0])]
         gap = float(values[0] - values[1])

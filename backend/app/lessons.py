@@ -2,7 +2,7 @@
 
 import re
 
-from .followups import detail_request
+from .followups import routed_detail
 from .knowledge import Answer
 from .references import ALIASES, LABELS
 from .relevance import route, words
@@ -46,7 +46,7 @@ def range_context(text):
     )
 
 
-def lesson_turn(router, message, records, step):
+def lesson_turn(router, message, records, step, *, detail=None):
     lessons = router["lessons"]
     anchors = router["anchors"]
     text = " ".join(words(message))
@@ -156,7 +156,9 @@ def lesson_turn(router, message, records, step):
         )
     if select and not options:
         return ask("Which topics are you choosing between?")
-    if detail_request(message, contextual=True):
+    if detail is None:
+        detail = routed_detail(router, message)
+    if detail:
         topic = recent.get("intent")
         if topic == "pair":
             return ask(

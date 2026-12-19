@@ -1,3 +1,11 @@
+# Conversational maturity
+
+[Small conversation evaluation](MATURITY.md) covers 152 new training examples, follow-up routing and two local candidates. Privacy and focus requests still need work before promotion.
+
+# Production hardening
+
+See the [Small release assessment](HARDENING.md) for mixed traffic, memory, version changes and new wording.
+
 # Reasoning and concurrency
 
 The [Small scaling review](SCALING.md) covers calculator and tracer changes, programming accuracy and local concurrency.

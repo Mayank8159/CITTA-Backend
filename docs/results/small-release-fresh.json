@@ -1,0 +1,26 @@
+[
+  {
+    "prompt": "Do you store my chat messages after I leave?",
+    "expected": "privacy",
+    "actual": "privacy",
+    "response": "This service stores chat history. Avoid sharing private details."
+  },
+  {
+    "prompt": "My phone keeps distracting me at work. How can I concentrate?",
+    "expected": "focus",
+    "actual": "focus",
+    "response": "Try one task for ten minutes with distractions out of reach."
+  },
+  {
+    "prompt": "Are our chats kept on record when I sign off?",
+    "expected": "privacy",
+    "actual": "privacy",
+    "response": "This service stores chat history. Avoid sharing private details."
+  },
+  {
+    "prompt": "How do I stay focused while studying with constant notifications?",
+    "expected": "focus",
+    "actual": "focus",
+    "response": "Try one task for ten minutes with distractions out of reach."
+  }
+]

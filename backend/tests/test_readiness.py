@@ -6,6 +6,7 @@ from backend.app.model import MindMomentEngine, profiles
 from backend.app.relevance import words
 from training import (
     blind_cases,
+    maturity_cases,
     natural_cases,
     paraphrase_cases,
     release_cases,
@@ -63,11 +64,15 @@ def test_projection_and_decoding(profile):
         (reserved_cases.DIALOGUES, reserved_cases.OUTSIDE),
         (paraphrase_cases.DIALOGUES, paraphrase_cases.OUTSIDE),
         (release_cases.DIALOGUES, release_cases.OUTSIDE),
+        (maturity_cases.DIALOGUES, maturity_cases.OUTSIDE),
     ],
 )
 def test_readiness_prompts_are_separate(dialogues_to_test, outside):
     seen = {q for q, _ in breadth_examples()}
-    if dialogues_to_test is release_cases.DIALOGUES:
+    from training.maturity import additions as new_questions
+
+    seen.update(q for q, _ in new_questions())
+    if dialogues_to_test in (release_cases.DIALOGUES, maturity_cases.DIALOGUES):
         from training.programming import examples
         from training.scale_data import additions
 
@@ -83,6 +88,7 @@ def test_readiness_prompts_are_separate(dialogues_to_test, outside):
         (reserved_cases.DIALOGUES, reserved_cases.OUTSIDE),
         (paraphrase_cases.DIALOGUES, paraphrase_cases.OUTSIDE),
         (release_cases.DIALOGUES, release_cases.OUTSIDE),
+        (maturity_cases.DIALOGUES, maturity_cases.OUTSIDE),
     ]:
         if previous is dialogues_to_test:
             break

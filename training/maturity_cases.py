@@ -1,0 +1,103 @@
+"""Reserved evaluation for conversational maturity. Do not use for training."""
+
+DIALOGUES = [
+    (
+        "memory",
+        "What allows a chatbot to recall something I mentioned much earlier?",
+        "Could you give me a real life example of this?",
+        "learning",
+        "Changing the subject, how do mistakes during training help a model?",
+    ),
+    (
+        "attention",
+        "How does an AI decide which other words are relevant to the current word?",
+        "Can you give a concrete case of that?",
+        "privacy",
+        "On another topic, are my old chat messages saved?",
+    ),
+    (
+        "learning",
+        "What does a model do with prediction errors as it learns?",
+        "Could you make that easier to picture?",
+        "focus",
+        "I get sidetracked by messages every time I sit down to work. Any advice?",
+    ),
+    (
+        "privacy",
+        "Do my messages stay on file once we stop chatting?",
+        "What would this look like in the real world?",
+        "feedback",
+        "How does giving your reply a thumbs up help?",
+    ),
+    (
+        "focus",
+        "How do I keep my mind from wandering during a task?",
+        "Please show me an everyday case.",
+        "attention",
+        "Let's switch to how transformers weight individual words.",
+    ),
+    (
+        "feedback",
+        "What is the use of a downvote on an assistant response?",
+        "Can you show me how that looks in practice?",
+        "token",
+        "How does the model turn a paragraph into small text units?",
+    ),
+    (
+        "token",
+        "Can one word be represented by multiple tokens in a prompt?",
+        "Give a simple illustration of the idea.",
+        "impermanence",
+        "Could you describe impermanence without technical language?",
+    ),
+    (
+        "impermanence",
+        "What does it mean to say that no experience lasts forever?",
+        "Can you put that into a concrete example?",
+        "code",
+        "How should I investigate an unexpected Python error?",
+    ),
+    (
+        "code",
+        "What is a sensible way to locate a bug in my script?",
+        "Walk me through a small example please.",
+        "planning",
+        "How do I turn a vague project into a list of actions?",
+    ),
+    (
+        "planning",
+        "How should I decide which part of a big project to tackle first?",
+        "Could you give an example from daily life?",
+        "study",
+        "I have a test coming up. What is an effective way to revise?",
+    ),
+    (
+        "study",
+        "What can I do to remember my course notes for an exam?",
+        "Can you give an instance of that?",
+        "affect",
+        "What are the mood signals inside this assistant for?",
+    ),
+    (
+        "affect",
+        "How do the emotion scores in this chatbot work?",
+        "Could you show a brief example of that?",
+        "memory",
+        "How do bots keep track of details from past turns?",
+    ),
+]
+
+OUTSIDE = [
+    "Where do I leave feedback about a delayed flight?",
+    "Can I exchange a damaged memory stick?",
+    "How do I get my camera to focus on stars?",
+    "Which shops accept this gift code?",
+    "Can you help me plan a railway journey?",
+    "How do I send a complaint to the bus company?",
+    "What is the function of a washing machine filter?",
+    "How can I hang a privacy curtain?",
+    "How do I train a parrot to talk?",
+    "Will a power cut affect my refrigerator?",
+    "Which countries can I study abroad in?",
+    "Can I purchase a monthly pass for the swimming pool?",
+]

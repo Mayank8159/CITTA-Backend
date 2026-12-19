@@ -104,6 +104,25 @@ def detail_request(message, *, extended=False, contextual=False):
     )
 
 
+def routed_detail(router, message):
+    from .relevance import route, words
+
+    if detail_request(
+        message,
+        extended=router.get("extended_followups", False),
+        contextual=router.get("contextual_routing", False),
+    ):
+        return True
+    vocabulary = router.get("detail_vocab")
+    if not vocabulary:
+        return False
+    tokens = words(message)
+    if not 2 <= len(tokens) <= 18 or set(tokens).difference(_CONTEXT_WORDS, vocabulary):
+        return False
+    _, decision = route(router, message, allow_elaboration=True)
+    return decision["intent"] == "elaboration"
+
+
 def example_context(cue, context, records):
     """Normalize only the question preceding a first example, keeping the answer."""
     if cue.startswith("example "):

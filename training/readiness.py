@@ -304,6 +304,7 @@ if __name__ == "__main__":
     group.add_argument("--paraphrases", action="store_true")
     group.add_argument("--repairs", action="store_true")
     group.add_argument("--release", action="store_true")
+    group.add_argument("--maturity", action="store_true")
     args = p.parse_args()
     from training import blind_cases, natural_cases, paraphrase_cases, reserved_cases
 
@@ -314,6 +315,10 @@ if __name__ == "__main__":
     )
     if args.blind:
         suite = (blind_cases.DIALOGUES, blind_cases.OUTSIDE)
+    if args.maturity:
+        from training import maturity_cases
+
+        suite = (maturity_cases.DIALOGUES, maturity_cases.OUTSIDE)
     if args.release:
         from training import release_cases
 

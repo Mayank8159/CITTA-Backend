@@ -1,0 +1,195 @@
+{
+  "version": "57f81f0f52af36a2",
+  "checks": {
+    "original": {
+      "summary": {
+        "opening": 12,
+        "followup": 12,
+        "redirect": 12,
+        "complete": 12,
+        "math": 12,
+        "unsupported": 12,
+        "clarified": 0
+      },
+      "misses": [],
+      "unrelated_matches": []
+    },
+    "natural": {
+      "summary": {
+        "opening": 12,
+        "followup": 12,
+        "redirect": 12,
+        "complete": 12,
+        "math": 12,
+        "unsupported": 12,
+        "clarified": 0
+      },
+      "misses": [],
+      "unrelated_matches": []
+    },
+    "blind": {
+      "summary": {
+        "opening": 12,
+        "followup": 12,
+        "redirect": 12,
+        "complete": 12,
+        "math": 12,
+        "unsupported": 12,
+        "clarified": 0
+      },
+      "misses": [],
+      "unrelated_matches": []
+    },
+    "reserved": {
+      "summary": {
+        "opening": 12,
+        "followup": 12,
+        "redirect": 12,
+        "complete": 12,
+        "math": 12,
+        "unsupported": 12,
+        "clarified": 0
+      },
+      "misses": [],
+      "unrelated_matches": []
+    },
+    "paraphrases": {
+      "summary": {
+        "opening": 12,
+        "followup": 12,
+        "redirect": 12,
+        "complete": 12,
+        "math": 12,
+        "unsupported": 12,
+        "clarified": 0
+      },
+      "misses": [],
+      "unrelated_matches": []
+    },
+    "release": {
+      "summary": {
+        "opening": 12,
+        "followup": 12,
+        "redirect": 12,
+        "complete": 12,
+        "math": 12,
+        "unsupported": 12,
+        "clarified": 0
+      },
+      "misses": [],
+      "unrelated_matches": []
+    },
+    "long": {
+      "version": "57f81f0f52af36a2",
+      "phases": {
+        "open": {
+          "total": 12,
+          "passed": 12
+        },
+        "detail": {
+          "total": 36,
+          "passed": 36
+        },
+        "switch": {
+          "total": 24,
+          "passed": 24
+        },
+        "correct": {
+          "total": 12,
+          "passed": 12
+        },
+        "math": {
+          "total": 24,
+          "passed": 24
+        },
+        "recall": {
+          "total": 36,
+          "passed": 36
+        }
+      },
+      "complete": 12,
+      "failures": []
+    },
+    "transfer": {
+      "version": "57f81f0f52af36a2",
+      "phases": {
+        "open": {
+          "total": 12,
+          "passed": 12
+        },
+        "detail": {
+          "total": 36,
+          "passed": 36
+        },
+        "switch": {
+          "total": 24,
+          "passed": 24
+        },
+        "math": {
+          "total": 12,
+          "passed": 12
+        },
+        "recall": {
+          "total": 12,
+          "passed": 12
+        }
+      },
+      "complete": 12,
+      "failures": []
+    },
+    "repairs": 8,
+    "recovery": 4,
+    "diversity": {
+      "distinct": 36,
+      "recognized": 36,
+      "ordered": 12,
+      "math": 10
+    },
+    "breadth": {
+      "openings": {
+        "first": 8,
+        "complete": 8,
+        "turns": 16,
+        "total": 16
+      },
+      "new": {
+        "first": 7,
+        "complete": 7,
+        "turns": 14,
+        "total": 16
+      },
+      "transfer": {
+        "first": 5,
+        "complete": 5,
+        "turns": 10,
+        "total": 16
+      },
+      "pairs": {
+        "first": 8,
+        "complete": 8,
+        "turns": 40,
+        "total": 40
+      },
+      "outside": {
+        "first": 8,
+        "complete": 8,
+        "turns": 8,
+        "total": 8
+      }
+    },
+    "programming": {
+      "questions": 12,
+      "previous": 2,
+      "controls": 8,
+      "traces": 6,
+      "fresh": 12,
+      "fresh_controls": 6
+    },
+    "scale": {
+      "questions": 12,
+      "outside": 6,
+      "math": 6,
+      "branches": 6
+    }
+  }
+}

@@ -1,0 +1,164 @@
+[
+  {
+    "version": "28bd04fdf5104229",
+    "passed": 0,
+    "checks": [
+      {
+        "name": "unbound",
+        "prompts": [
+          "Can you show what this looks like?"
+        ],
+        "actual": "I do not have enough information to know that.",
+        "passed": false
+      },
+      {
+        "name": "tool",
+        "prompts": [
+          "Explain memory",
+          "2 + 3",
+          "Can you show what this looks like?"
+        ],
+        "actual": "I do not have enough information to know that.",
+        "passed": false
+      },
+      {
+        "name": "unrelated",
+        "prompts": [
+          "Explain attention",
+          "How much does a taxi cost?",
+          "Can you show what this looks like?"
+        ],
+        "actual": "I do not have enough information to know that.",
+        "passed": false
+      },
+      {
+        "name": "named switch",
+        "prompts": [
+          "Explain study tips",
+          "Explain memory",
+          "Can you show what this looks like?"
+        ],
+        "actual": "I do not have enough information to know that.",
+        "passed": false
+      },
+      {
+        "name": "correction",
+        "prompts": [
+          "Explain attention",
+          "I meant memory, not attention",
+          "Can you show what this looks like?"
+        ],
+        "actual": "I do not have enough information to know that.",
+        "passed": false
+      },
+      {
+        "name": "programming",
+        "prompts": [
+          "Explain loops",
+          "Can you show what this looks like?"
+        ],
+        "actual": "I do not have enough information to know that.",
+        "passed": false
+      },
+      {
+        "name": "selection",
+        "prompts": [
+          "Explain variables and loops",
+          "Can you show what this looks like?",
+          "The second one"
+        ],
+        "actual": "Which topics are you choosing between?",
+        "passed": false
+      },
+      {
+        "name": "fresh session",
+        "prompts": [
+          "Can you show what this looks like?"
+        ],
+        "actual": "I do not have enough information to know that.",
+        "passed": false
+      }
+    ]
+  },
+  {
+    "version": "57f81f0f52af36a2",
+    "passed": 8,
+    "checks": [
+      {
+        "name": "unbound",
+        "prompts": [
+          "Can you show what this looks like?"
+        ],
+        "actual": "Which topic would you like me to explain further?",
+        "passed": true
+      },
+      {
+        "name": "tool",
+        "prompts": [
+          "Explain memory",
+          "2 + 3",
+          "Can you show what this looks like?"
+        ],
+        "actual": "Which topic would you like me to explain further?",
+        "passed": true
+      },
+      {
+        "name": "unrelated",
+        "prompts": [
+          "Explain attention",
+          "How much does a taxi cost?",
+          "Can you show what this looks like?"
+        ],
+        "actual": "Which topic would you like me to explain further?",
+        "passed": true
+      },
+      {
+        "name": "named switch",
+        "prompts": [
+          "Explain study tips",
+          "Explain memory",
+          "Can you show what this looks like?"
+        ],
+        "actual": "For example, a previous message can help explain a follow-up.",
+        "passed": true
+      },
+      {
+        "name": "correction",
+        "prompts": [
+          "Explain attention",
+          "I meant memory, not attention",
+          "Can you show what this looks like?"
+        ],
+        "actual": "For example, a previous message can help explain a follow-up.",
+        "passed": true
+      },
+      {
+        "name": "programming",
+        "prompts": [
+          "Explain loops",
+          "Can you show what this looks like?"
+        ],
+        "actual": "In Python, for n in range(3): print(n) displays 0, 1 and 2 on separate lines.",
+        "passed": true
+      },
+      {
+        "name": "selection",
+        "prompts": [
+          "Explain variables and loops",
+          "Can you show what this looks like?",
+          "The second one"
+        ],
+        "actual": "In Python, for n in range(3): print(n) displays 0, 1 and 2 on separate lines.",
+        "passed": true
+      },
+      {
+        "name": "fresh session",
+        "prompts": [
+          "Can you show what this looks like?"
+        ],
+        "actual": "Which topic would you like me to explain further?",
+        "passed": true
+      }
+    ]
+  }
+]

@@ -96,3 +96,7 @@ print(total)
 ~~~
 
 The last output is 12. Each trace starts with empty variables.
+
+## Switching checkpoints
+
+The updated backend preserves the session ID, transcript, visible state, step number and retained memory on a checkpoint change. It starts the next turn with empty model-specific hidden activations. Regeneration of the last reply from a different model version returns HTTP 409. Send a new message with the current step to continue. This requires the updated backend on both sides of a switch.

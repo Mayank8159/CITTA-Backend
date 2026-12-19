@@ -12,7 +12,7 @@ from tokenizers import Tokenizer
 
 from .batching import PendingDecodes
 from .calculator import calculate
-from .followups import detail_request, example_context, followup_prompt
+from .followups import example_context, followup_prompt, routed_detail
 from .knowledge import Answer, facts, recall, relevance, terms
 from .lessons import lesson_turn
 from .model import MindMomentEngine, actions, keys, presets
@@ -199,22 +199,15 @@ def respond(message, previous, hidden, records, alpha, variant):
         # Free-standing questions are normalized. Retain memory and the
         # original follow-up behavior when the current topic is implicit.
         lessons = model.router.get("lessons", {})
+        detail = routed_detail(model.router, message)
         resolved = (
-            lesson_turn(model.router, message, records, previous["step"])
+            lesson_turn(model.router, message, records, previous["step"], detail=detail)
             if lessons
             else None
         )
         if not resolved:
             resolved = resolve(model.router, message, records, previous["step"])
-        if (
-            not resolved
-            and model.router.get("natural_followups")
-            and detail_request(
-                message,
-                extended=model.router.get("extended_followups", False),
-                contextual=model.router.get("contextual_routing", False),
-            )
-        ):
+        if not resolved and model.router.get("natural_followups") and detail:
             recent = next(
                 (
                     r
