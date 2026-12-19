@@ -5,6 +5,7 @@ from backend.app.followups import detail_request
 from backend.app.model import MindMomentEngine, profiles
 from backend.app.relevance import words
 from training import blind_cases, natural_cases, paraphrase_cases, reserved_cases
+from training.breadth_data import breadth_examples
 from training.dialogues import dialogues
 from training.diversity import sequences
 from training.episodes import episodes, extra_training
@@ -58,7 +59,7 @@ def test_projection_and_decoding(profile):
     ],
 )
 def test_readiness_prompts_are_separate(dialogues_to_test, outside):
-    seen = {q for q, _ in meaning_examples()}
+    seen = {q for q, _ in breadth_examples()}
     seen.update(r["q"] for r in dialogues() if r["split"] == "train")
     for source in (episodes("train"), extra_training(), sequences("train")):
         seen.update(t["q"] for item in source for t in item["turns"])

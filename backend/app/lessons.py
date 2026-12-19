@@ -24,10 +24,10 @@ def lesson_turn(router, message, records, step):
     anchors = router["anchors"]
     text = " ".join(words(message))
 
-    def ask(question):
+    def ask(question, **metadata):
         return (
             anchors["clarify"],
-            dict(intent="clarify", decision="clarification"),
+            dict(intent="clarify", decision="clarification", **metadata),
             Answer(question, "clarification"),
         )
 
@@ -83,7 +83,10 @@ def lesson_turn(router, message, records, step):
     if select and len(options) == 2 and all(t in lessons for t in options):
         if select[1] == "other":
             if recent.get("intent") not in options:
-                return ask("Which subject do you mean, the first or the second?")
+                return ask(
+                    "Which subject do you mean, the first or the second?",
+                    choices=options,
+                )
             index = 1 - options.index(recent["intent"])
         else:
             index = int(select[1] in ("second", "latter"))
@@ -97,18 +100,10 @@ def lesson_turn(router, message, records, step):
     if detail_request(message, contextual=True):
         topic = recent.get("intent")
         if topic == "pair":
-            return (
-                anchors["clarify"],
-                dict(
-                    intent="clarify",
-                    decision="clarification",
-                    choices=options,
-                    pending_example=True,
-                ),
-                Answer(
-                    "Which example would you like, the first or the second?",
-                    "clarification",
-                ),
+            return ask(
+                "Which example would you like, the first or the second?",
+                choices=options,
+                pending_example=True,
             )
         if topic in lessons and recent.get("lesson_index") is not None:
             return teach(topic, recent["lesson_index"] + 1, options)

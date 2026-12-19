@@ -55,3 +55,9 @@ The local backend recognizes explicit corrections such as "I meant attention, no
 Positions one through five count changes between recognized subjects. Repeated labels, generic follow-ups, recaps and calculator turns do not advance the topic count. The record of a correction retains both the prior and corrected subjects in chronological order. Requests relative to a subject mentioned in multiple separate segments require clarification.
 
 The session view shows at most 24 turns. Ordered recall uses the existing limit of 60 memory records shared across an owner's sessions and notes. It requires a continuous history starting at step one. Eviction, deletion, legacy records without step numbers or a missing subject can lead to clarification. This is a topic index, not a permanent transcript.
+
+## Two subjects in the local v6 candidate
+
+An explicit request such as "Explain variables and loops" returns both definitions with source `lesson`, intent `pair` and ordered subject IDs in `routing.choices`. The following turns can select "the second one", request an example and return to "the other one". Asking for an example without choosing a subject prompts clarification. A new independent topic, an intervening calculation or a missing latest record ends this selection context.
+
+Lesson responses use authored material in the candidate export. The four programming subjects each have a definition and two examples. The twelve existing subjects each provide a definition and one example when selected through a pair. A selected lesson has a zero-based `routing.lesson_index`, where zero indicates the definition. When no further examples are available, the API asks what to explore next. Cases involving more than two named subjects can require clarification.
