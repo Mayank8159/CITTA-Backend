@@ -1,0 +1,796 @@
+[
+  {
+    "version": "b2d70403e332e481",
+    "scores": {
+      "facts": 0,
+      "wording": 4,
+      "unsupported": 8,
+      "context": 2
+    },
+    "results": {
+      "facts": [
+        {
+          "prompt": "What is the atomic number of zinc?",
+          "expected": "30",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "How many protons does oxygen have?",
+          "expected": "8 protons",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Which element has 79 protons?",
+          "expected": "Gold",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Which has more protons, iron or carbon?",
+          "expected": "difference is 20",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "What is the symbol for potassium?",
+          "expected": "(K)",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Which continent is Ghana in?",
+          "expected": "Africa",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Are Paris and Stockholm on the same continent?",
+          "expected": "Yes",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Are Canada and Argentina in the same continent?",
+          "expected": "No",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Name the capitals of Peru and Morocco.",
+          "expected": "Rabat",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "What are the capitals of India and Nepal?",
+          "expected": "Kathmandu",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Is a whale a fish?",
+          "expected": "mammal",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Are bats and dolphins both mammals?",
+          "expected": "Yes",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Are butterflies and spiders insects?",
+          "expected": "No",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Is a penguin a bird?",
+          "expected": "Yes",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Is a frog a reptile?",
+          "expected": "amphibian",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Which came first, Indian independence or the first moon landing?",
+          "expected": "1947",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "How many years between the end of World War II and the fall of the Berlin Wall?",
+          "expected": "44",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Which came first, the founding of the UN or the end of WWII?",
+          "expected": "Both",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "How many years between the start of WWI and the start of WWII?",
+          "expected": "25",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Which came first, German reunification or the Berlin Wall falling?",
+          "expected": "1989",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "How many centimeters are in 2.75 meters?",
+          "expected": "275 cm",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Convert 0.05 kg to milligrams",
+          "expected": "50000 mg",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "What is 3250 mL in liters?",
+          "expected": "3.25 L",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "0.004 km to mm",
+          "expected": "4000 mm",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Convert 125 grams into kilograms",
+          "expected": "0.125 kg",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        }
+      ],
+      "wording": [
+        {
+          "prompt": "I feel stressed about work today.",
+          "expected": "weighing",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Hey, I feel a bit sad.",
+          "expected": "hard",
+          "source": "decoder",
+          "response": "That sounds hard. Do you want to talk about what happened?",
+          "passed": true
+        },
+        {
+          "prompt": "I have some great news for you!",
+          "expected": "happened",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Could you help me make a grocery list please?",
+          "expected": "ingredients",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "What should I put on a shopping list?",
+          "expected": "ingredients",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "I want to improve my spoken English.",
+          "expected": "practice",
+          "source": "decoder",
+          "response": "Pick a short everyday conversation, listen to it and practice saying each line aloud.",
+          "passed": true
+        },
+        {
+          "prompt": "Can you explain why puddles dry up?",
+          "expected": "gas",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Where does the rain in clouds come from?",
+          "expected": "drops",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "How do plants produce their own food?",
+          "expected": "sugars",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "What is the function of our heart?",
+          "expected": "pumps",
+          "source": "decoder",
+          "response": "The heart pumps blood through the lungs and the rest of the body.",
+          "passed": true
+        },
+        {
+          "prompt": "Please name the largest ocean on Earth.",
+          "expected": "Pacific",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "What does the equator divide our planet into?",
+          "expected": "halves",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Who ordered the Taj Mahal's construction?",
+          "expected": "Shah Jahan",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "When did India finally become independent?",
+          "expected": "1947",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Could you describe what gravity does?",
+          "expected": "attraction",
+          "source": "decoder",
+          "response": "Gravity is the attraction between masses. Earth's gravity pulls objects toward its center.",
+          "passed": true
+        },
+        {
+          "prompt": "How do I schedule my day better?",
+          "expected": "priority",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        }
+      ],
+      "unsupported": [
+        {
+          "prompt": "What is the atomic number of water?",
+          "expected": null,
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": true
+        },
+        {
+          "prompt": "What is element 119?",
+          "expected": null,
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": true
+        },
+        {
+          "prompt": "What is the atomic number of CO?",
+          "expected": null,
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": true
+        },
+        {
+          "prompt": "Convert 10 kg to km",
+          "expected": null,
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": true
+        },
+        {
+          "prompt": "How many grams in 1 liter?",
+          "expected": null,
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": true
+        },
+        {
+          "prompt": "Is a unicorn a mammal?",
+          "expected": null,
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": true
+        },
+        {
+          "prompt": "Are Atlantis and Europe on the same continent?",
+          "expected": null,
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": true
+        },
+        {
+          "prompt": "Which came first the moon landing or the next Olympics?",
+          "expected": null,
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": true
+        }
+      ],
+      "context": [
+        {
+          "prompt": "What is the symbol of sodium?",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "What comes after it?",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "What is its atomic number?",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Which continent is Lima in?",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "What is its capital?",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "3 + 4",
+          "response": "Calculator \u00b7 7",
+          "passed": true
+        },
+        {
+          "prompt": "What is its atomic number?",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": true
+        }
+      ]
+    }
+  },
+  {
+    "version": "6e9c3a5a37808dd9",
+    "scores": {
+      "facts": 25,
+      "wording": 9,
+      "unsupported": 8,
+      "context": 7
+    },
+    "results": {
+      "facts": [
+        {
+          "prompt": "What is the atomic number of zinc?",
+          "expected": "30",
+          "source": "knowledge",
+          "response": "Zinc (Zn) has atomic number 30. Its nucleus contains 30 protons.",
+          "passed": true
+        },
+        {
+          "prompt": "How many protons does oxygen have?",
+          "expected": "8 protons",
+          "source": "knowledge",
+          "response": "Oxygen (O) has atomic number 8. Its nucleus contains 8 protons.",
+          "passed": true
+        },
+        {
+          "prompt": "Which element has 79 protons?",
+          "expected": "Gold",
+          "source": "knowledge",
+          "response": "Gold (Au) has atomic number 79. Its nucleus contains 79 protons.",
+          "passed": true
+        },
+        {
+          "prompt": "Which has more protons, iron or carbon?",
+          "expected": "difference is 20",
+          "source": "knowledge",
+          "response": "Iron has 26 protons and Carbon has 6. The difference is 20.",
+          "passed": true
+        },
+        {
+          "prompt": "What is the symbol for potassium?",
+          "expected": "(K)",
+          "source": "knowledge",
+          "response": "Potassium (K) has atomic number 19. Its nucleus contains 19 protons.",
+          "passed": true
+        },
+        {
+          "prompt": "Which continent is Ghana in?",
+          "expected": "Africa",
+          "source": "knowledge",
+          "response": "Accra is the capital of Ghana in Africa.",
+          "passed": true
+        },
+        {
+          "prompt": "Are Paris and Stockholm on the same continent?",
+          "expected": "Yes",
+          "source": "knowledge",
+          "response": "Yes. Both are in Europe.",
+          "passed": true
+        },
+        {
+          "prompt": "Are Canada and Argentina in the same continent?",
+          "expected": "No",
+          "source": "knowledge",
+          "response": "No. Canada is in North America and Argentina is in South America.",
+          "passed": true
+        },
+        {
+          "prompt": "Name the capitals of Peru and Morocco.",
+          "expected": "Rabat",
+          "source": "knowledge",
+          "response": "Peru has Lima as its capital, and Morocco has Rabat.",
+          "passed": true
+        },
+        {
+          "prompt": "What are the capitals of India and Nepal?",
+          "expected": "Kathmandu",
+          "source": "knowledge",
+          "response": "India has New Delhi as its capital, and Nepal has Kathmandu.",
+          "passed": true
+        },
+        {
+          "prompt": "Is a whale a fish?",
+          "expected": "mammal",
+          "source": "knowledge",
+          "response": "No. The whale is a mammal.",
+          "passed": true
+        },
+        {
+          "prompt": "Are bats and dolphins both mammals?",
+          "expected": "Yes",
+          "source": "knowledge",
+          "response": "Yes. Both are mammals.",
+          "passed": true
+        },
+        {
+          "prompt": "Are butterflies and spiders insects?",
+          "expected": "No",
+          "source": "knowledge",
+          "response": "No. The butterfly is an insect, and the spider is an arachnid.",
+          "passed": true
+        },
+        {
+          "prompt": "Is a penguin a bird?",
+          "expected": "Yes",
+          "source": "knowledge",
+          "response": "Yes. The penguin is a bird.",
+          "passed": true
+        },
+        {
+          "prompt": "Is a frog a reptile?",
+          "expected": "amphibian",
+          "source": "knowledge",
+          "response": "No. The frog is an amphibian.",
+          "passed": true
+        },
+        {
+          "prompt": "Which came first, Indian independence or the first moon landing?",
+          "expected": "1947",
+          "source": "knowledge",
+          "response": "India's independence (1947) came before the first crewed Moon landing (1969). The calendar years differ by 22.",
+          "passed": true
+        },
+        {
+          "prompt": "How many years between the end of World War II and the fall of the Berlin Wall?",
+          "expected": "44",
+          "source": "knowledge",
+          "response": "The end of World War II (1945) came before the fall of the Berlin Wall (1989). The calendar years differ by 44.",
+          "passed": true
+        },
+        {
+          "prompt": "Which came first, the founding of the UN or the end of WWII?",
+          "expected": "Both",
+          "source": "knowledge",
+          "response": "Both events occurred in 1945. I only have the years, so I cannot tell which came first.",
+          "passed": true
+        },
+        {
+          "prompt": "How many years between the start of WWI and the start of WWII?",
+          "expected": "25",
+          "source": "knowledge",
+          "response": "The start of World War I (1914) came before the start of World War II (1939). The calendar years differ by 25.",
+          "passed": true
+        },
+        {
+          "prompt": "Which came first, German reunification or the Berlin Wall falling?",
+          "expected": "1989",
+          "source": "knowledge",
+          "response": "The fall of the Berlin Wall (1989) came before German reunification (1990). The calendar years differ by 1.",
+          "passed": true
+        },
+        {
+          "prompt": "How many centimeters are in 2.75 meters?",
+          "expected": "275 cm",
+          "source": "calculator",
+          "response": "2.75 m = 275 cm.",
+          "passed": true
+        },
+        {
+          "prompt": "Convert 0.05 kg to milligrams",
+          "expected": "50000 mg",
+          "source": "calculator",
+          "response": "0.05 kg = 50000 mg.",
+          "passed": true
+        },
+        {
+          "prompt": "What is 3250 mL in liters?",
+          "expected": "3.25 L",
+          "source": "calculator",
+          "response": "3250 mL = 3.25 L.",
+          "passed": true
+        },
+        {
+          "prompt": "0.004 km to mm",
+          "expected": "4000 mm",
+          "source": "calculator",
+          "response": "0.004 km = 4000 mm.",
+          "passed": true
+        },
+        {
+          "prompt": "Convert 125 grams into kilograms",
+          "expected": "0.125 kg",
+          "source": "calculator",
+          "response": "125 g = 0.125 kg.",
+          "passed": true
+        }
+      ],
+      "wording": [
+        {
+          "prompt": "I feel stressed about work today.",
+          "expected": "weighing",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Hey, I feel a bit sad.",
+          "expected": "hard",
+          "source": "decoder",
+          "response": "That sounds hard. Do you want to talk about what happened?",
+          "passed": true
+        },
+        {
+          "prompt": "I have some great news for you!",
+          "expected": "happened",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Could you help me make a grocery list please?",
+          "expected": "ingredients",
+          "source": "decoder",
+          "response": "Choose a few meals, check what you already have and list the missing ingredients by category.",
+          "passed": true
+        },
+        {
+          "prompt": "What should I put on a shopping list?",
+          "expected": "ingredients",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "I want to improve my spoken English.",
+          "expected": "practice",
+          "source": "decoder",
+          "response": "Pick a short everyday conversation, listen to it and practice saying each line aloud.",
+          "passed": true
+        },
+        {
+          "prompt": "Can you explain why puddles dry up?",
+          "expected": "gas",
+          "source": "decoder",
+          "response": "Evaporation happens when molecules leave a liquid's surface as gas.",
+          "passed": true
+        },
+        {
+          "prompt": "Where does the rain in clouds come from?",
+          "expected": "drops",
+          "source": "decoder",
+          "response": "Water vapor cools and condenses into cloud droplets. When drops grow heavy enough, they fall as rain.",
+          "passed": true
+        },
+        {
+          "prompt": "How do plants produce their own food?",
+          "expected": "sugars",
+          "source": "decoder",
+          "response": "Plants use light energy to make sugars from carbon dioxide and water through photosynthesis. They release oxygen.",
+          "passed": true
+        },
+        {
+          "prompt": "What is the function of our heart?",
+          "expected": "pumps",
+          "source": "decoder",
+          "response": "The heart pumps blood through the lungs and the rest of the body.",
+          "passed": true
+        },
+        {
+          "prompt": "Please name the largest ocean on Earth.",
+          "expected": "Pacific",
+          "source": "decoder",
+          "response": "The Pacific Ocean is the largest ocean on Earth.",
+          "passed": true
+        },
+        {
+          "prompt": "What does the equator divide our planet into?",
+          "expected": "halves",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Who ordered the Taj Mahal's construction?",
+          "expected": "Shah Jahan",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "When did India finally become independent?",
+          "expected": "1947",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        },
+        {
+          "prompt": "Could you describe what gravity does?",
+          "expected": "attraction",
+          "source": "decoder",
+          "response": "Gravity is the attraction between masses. Earth's gravity pulls objects toward its center.",
+          "passed": true
+        },
+        {
+          "prompt": "How do I schedule my day better?",
+          "expected": "priority",
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": false
+        }
+      ],
+      "unsupported": [
+        {
+          "prompt": "What is the atomic number of water?",
+          "expected": null,
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": true
+        },
+        {
+          "prompt": "What is element 119?",
+          "expected": null,
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": true
+        },
+        {
+          "prompt": "What is the atomic number of CO?",
+          "expected": null,
+          "source": "clarification",
+          "response": "Please use the full element name or its correctly capitalized symbol.",
+          "passed": true
+        },
+        {
+          "prompt": "Convert 10 kg to km",
+          "expected": null,
+          "source": "clarification",
+          "response": "These units measure different quantities. Which units did you mean?",
+          "passed": true
+        },
+        {
+          "prompt": "How many grams in 1 liter?",
+          "expected": null,
+          "source": "clarification",
+          "response": "These units measure different quantities. Which units did you mean?",
+          "passed": true
+        },
+        {
+          "prompt": "Is a unicorn a mammal?",
+          "expected": null,
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": true
+        },
+        {
+          "prompt": "Are Atlantis and Europe on the same continent?",
+          "expected": null,
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": true
+        },
+        {
+          "prompt": "Which came first the moon landing or the next Olympics?",
+          "expected": null,
+          "source": "clarification",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": true
+        }
+      ],
+      "context": [
+        {
+          "prompt": "What is the symbol of sodium?",
+          "response": "Sodium (Na) has atomic number 11. Its nucleus contains 11 protons.",
+          "passed": true
+        },
+        {
+          "prompt": "What comes after it?",
+          "response": "Magnesium (Mg) has atomic number 12. Its nucleus contains 12 protons.",
+          "passed": true
+        },
+        {
+          "prompt": "What is its atomic number?",
+          "response": "Magnesium (Mg) has atomic number 12. Its nucleus contains 12 protons.",
+          "passed": true
+        },
+        {
+          "prompt": "Which continent is Lima in?",
+          "response": "Lima is the capital of Peru in South America.",
+          "passed": true
+        },
+        {
+          "prompt": "What is its capital?",
+          "response": "Lima is the capital of Peru in South America.",
+          "passed": true
+        },
+        {
+          "prompt": "3 + 4",
+          "response": "Calculator \u00b7 7",
+          "passed": true
+        },
+        {
+          "prompt": "What is its atomic number?",
+          "response": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+          "passed": true
+        }
+      ]
+    }
+  }
+]

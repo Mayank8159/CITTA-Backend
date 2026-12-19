@@ -1,0 +1,2027 @@
+{
+  "version": "ac60dc5609480494",
+  "scores": {
+    "development": 43,
+    "earlier": 19,
+    "reserved": 10,
+    "outside": 16,
+    "chains": 8,
+    "lessons": 44
+  },
+  "results": {
+    "development": [
+      {
+        "turns": [
+          {
+            "prompt": "Could you give me an overview of Indian history?",
+            "target": "indian history",
+            "answer": "Indian history spans early cities, regional kingdoms, empires, colonial rule and independence.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Tell me about the Harappan civilization.",
+            "target": "indus valley civilization",
+            "answer": "The Harappan civilization built cities in parts of present-day India and Pakistan.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Where is Dholavira located?",
+            "target": "dholavira",
+            "answer": "Dholavira was a Harappan city in what is now Gujarat, India.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Who established the Mauryan empire?",
+            "target": "maurya empire",
+            "answer": "Chandragupta Maurya founded the Mauryan Empire in the late fourth century BCE.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Who was A\u015boka?",
+            "target": "ashoka",
+            "answer": "Ashoka was a Mauryan emperor in the third century BCE who supported Buddhism.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What were Ashoka's inscriptions?",
+            "target": "ashoka's edicts",
+            "answer": "Ashoka had messages carved on rocks and pillars across his empire.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Tell me about the Cholas.",
+            "target": "chola dynasty",
+            "answer": "The Cholas ruled parts of South India and built major temples.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Can you explain why Hampi is famous?",
+            "target": "vijayanagara empire",
+            "answer": "Hampi in Karnataka preserves the remains of the capital of Vijayanagara.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Who started Mughal rule in India?",
+            "target": "mughal empire",
+            "answer": "Babur established Mughal rule in northern India in 1526.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Tell me about Akbar the Great.",
+            "target": "akbar",
+            "answer": "Akbar ruled the Mughal Empire from 1556 to 1605.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What was the East India Company?",
+            "target": "east india company",
+            "answer": "The East India Company began as a trading company and became a colonial power in India.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Could you describe the Indian rebellion of 1857?",
+            "target": "revolt of 1857",
+            "answer": "In 1857 soldiers and civilians rose against East India Company rule in parts of India.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Who was Gandhi in India?",
+            "target": "mahatma gandhi",
+            "answer": "Mahatma Gandhi was a leader of India's independence movement.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What year was the Salt March?",
+            "target": "salt march",
+            "answer": "Gandhi led the Salt March to Dandi in 1930 to challenge British salt laws.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "When did the Quit India movement start?",
+            "target": "quit india movement",
+            "answer": "The Quit India movement began in 1942 and demanded an end to British rule.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Explain India's freedom struggle.",
+            "target": "indian independence movement",
+            "answer": "Many groups fought British rule through protests, political campaigns and armed resistance.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Does Hinduism have a founder?",
+            "target": "hinduism",
+            "answer": "Hinduism includes diverse traditions rooted in South Asia. It has no single founder.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Could you tell me about the Vedas?",
+            "target": "vedas",
+            "answer": "The Vedas are early Hindu sacred texts in Sanskrit.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What is the Bhagavad G\u012bt\u0101 about?",
+            "target": "bhagavad gita",
+            "answer": "The Bhagavad Gita is a dialogue between Krishna and Arjuna in the Mahabharata.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Explain bhakti in simple words.",
+            "target": "bhakti",
+            "answer": "In Hindu traditions, bhakti means loving devotion to the divine.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What does dharma mean in Hinduism?",
+            "target": "dharma in hinduism",
+            "answer": "In Hindu traditions, dharma can mean moral duty or the order that sustains life.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What is moksha for Hindus?",
+            "target": "moksha in hinduism",
+            "answer": "In many Hindu traditions, moksha means freedom from the cycle of rebirth.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Can you explain the Hindu concept of karma?",
+            "target": "karma in hinduism",
+            "answer": "In many Hindu traditions, karma links actions to consequences, sometimes across lives.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Tell me about p\u016bj\u0101.",
+            "target": "hindu worship",
+            "answer": "Puja is a form of Hindu worship practiced at home or in a temple.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "How did Buddhism begin?",
+            "target": "buddhism",
+            "answer": "Buddhism grew from the teachings of the Buddha in ancient South Asia.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Tell me about Gautama Buddha.",
+            "target": "buddha",
+            "answer": "Siddhartha Gautama was a spiritual teacher known as the Buddha, meaning awakened one.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Could you explain the Four Noble Truths?",
+            "target": "four noble truths",
+            "answer": "The Four Noble Truths address suffering, its cause, its end and the path to its end.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Describe the Buddhist Eightfold Path.",
+            "target": "eightfold path",
+            "answer": "The Noble Eightfold Path is a Buddhist guide to wisdom, ethical conduct and mental training.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What is nirv\u0101\u1e47a in Buddhism?",
+            "target": "nirvana in buddhism",
+            "answer": "In Buddhism, nirvana is liberation from suffering and the cycle of rebirth.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What does Dhamma mean in Buddhism?",
+            "target": "dharma in buddhism",
+            "answer": "In Buddhism, Dharma often means the teachings of the Buddha.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Can you name the Three Jewels of Buddhism?",
+            "target": "three jewels of buddhism",
+            "answer": "The Buddhist Three Jewels are the Buddha, the Dharma and the Sangha.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What is the Buddhist Sangha?",
+            "target": "sangha",
+            "answer": "Sangha means community. It often refers to Buddhist monks and nuns.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Tell me about the Jain religion.",
+            "target": "jainism",
+            "answer": "Jainism is an Indian religious tradition that stresses nonviolence and liberation of the soul.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Who was Mah\u0101v\u012bra?",
+            "target": "mahavira",
+            "answer": "Jains honor Mahavira as the 24th Tirthankara of the present time cycle.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "How many Tirthankaras do Jains recognize?",
+            "target": "tirthankara",
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What does ahimsa mean to Jains?",
+            "target": "ahimsa in jainism",
+            "answer": "For Jains, ahimsa means trying to avoid harm to living beings.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What is aparigraha in Jainism?",
+            "target": "aparigraha",
+            "answer": "Aparigraha is a Jain principle of limiting possessions and attachment.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Please describe anek\u0101ntav\u0101da.",
+            "target": "anekantavada",
+            "answer": "In Jain thought, anekantavada means that reality has many aspects.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Name the five vows of Jainism.",
+            "target": "five vows of jainism",
+            "answer": "The five Jain vows concern nonviolence, truth, not stealing, chastity and non-possession.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Could you explain the Jain Three Jewels?",
+            "target": "three jewels of jainism",
+            "answer": "The Jain Three Jewels are right faith, right knowledge and right conduct.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What does dharma mean in different traditions?",
+            "target": "what is dharma",
+            "answer": "Dharma has several meanings. It can refer to duty in Hinduism or teachings in Buddhism.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What is ahi\u1e43s\u0101?",
+            "target": "what is ahimsa",
+            "answer": "Ahimsa means nonviolence. It matters in Hindu, Buddhist and Jain traditions.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "How are Jainism and Buddhism different?",
+            "target": "compare buddhism and jainism",
+            "answer": "Jainism teaches that souls exist. Buddhism generally rejects a permanent self.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What are the Three Jewels in religion?",
+            "target": "what are the three jewels",
+            "answer": "Buddhists and Jains use the term Three Jewels for different teachings.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    ],
+    "earlier": [
+      {
+        "turns": [
+          {
+            "prompt": "Who was the founder of the Mauryan Empire?",
+            "target": "maurya empire",
+            "answer": "Chandragupta Maurya founded the Mauryan Empire in the late fourth century BCE.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What did Ashoka write on his pillars?",
+            "target": "ashoka's edicts",
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Please tell me about the Chola dynasty.",
+            "target": "chola dynasty",
+            "answer": "The Cholas ruled parts of South India and built major temples.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "When did Gandhi lead the Salt March?",
+            "target": "salt march",
+            "answer": "Gandhi led the Salt March to Dandi in 1930 to challenge British salt laws.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What year did Quit India begin?",
+            "target": "quit india movement",
+            "answer": "The Quit India movement began in 1942 and demanded an end to British rule.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What was India's 1857 rebellion?",
+            "target": "revolt of 1857",
+            "answer": "In 1857 soldiers and civilians rose against East India Company rule in parts of India.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Can you explain the Hindu religion in simple words?",
+            "target": "hinduism",
+            "answer": "Hinduism includes diverse traditions rooted in South Asia. It has no single founder.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What are the names of the four Vedas?",
+            "target": "vedas",
+            "answer": "The Vedas are early Hindu sacred texts in Sanskrit.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What does bhakti mean in Hinduism?",
+            "target": "bhakti",
+            "answer": "In Hindu traditions, bhakti means loving devotion to the divine.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What does moksha mean in Hinduism?",
+            "target": "moksha in hinduism",
+            "answer": "In many Hindu traditions, moksha means freedom from the cycle of rebirth.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What is the main dialogue in the Bhagavad Gita?",
+            "target": "bhagavad gita",
+            "answer": "The Bhagavad Gita is a dialogue between Krishna and Arjuna in the Mahabharata.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Who was the historical Buddha?",
+            "target": "buddha",
+            "answer": "Siddhartha Gautama was a spiritual teacher known as the Buddha, meaning awakened one.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Can you describe the Noble Eightfold Path?",
+            "target": "eightfold path",
+            "answer": "The Noble Eightfold Path is a Buddhist guide to wisdom, ethical conduct and mental training.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What are the four truths in Buddhism?",
+            "target": "four noble truths",
+            "answer": "The Four Noble Truths address suffering, its cause, its end and the path to its end.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What is meant by nirvana in Buddhism?",
+            "target": "nirvana in buddhism",
+            "answer": "In Buddhism, nirvana is liberation from suffering and the cycle of rebirth.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Who was Lord Mah\u0101v\u012bra in Jainism?",
+            "target": "mahavira",
+            "answer": "Jains honor Mahavira as the 24th Tirthankara of the present time cycle.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Explain the Jain concept of nonviolence.",
+            "target": "ahimsa in jainism",
+            "answer": "For Jains, ahimsa means trying to avoid harm to living beings.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What are the Jain five vows?",
+            "target": "five vows of jainism",
+            "answer": "The five Jain vows concern nonviolence, truth, not stealing, chastity and non-possession.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What does anekantavada mean?",
+            "target": "anekantavada",
+            "answer": "In Jain thought, anekantavada means that reality has many aspects.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Could you describe the Three Jewels in Jainism?",
+            "target": "three jewels of jainism",
+            "answer": "The Jain Three Jewels are right faith, right knowledge and right conduct.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    ],
+    "reserved": [
+      {
+        "turns": [
+          {
+            "prompt": "Could you outline the history of India?",
+            "target": "indian history",
+            "answer": "Indian history spans early cities, regional kingdoms, empires, colonial rule and independence.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Which Indian state is Dholavira in?",
+            "target": "dholavira",
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What can you tell me about the Mauryan dynasty?",
+            "target": "maurya empire",
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Who was the Mughal emperor Akbar?",
+            "target": "akbar",
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Please explain the 1857 revolt in India.",
+            "target": "revolt of 1857",
+            "answer": "In 1857 soldiers and civilians rose against East India Company rule in parts of India.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Who led the Dandi March?",
+            "target": "salt march",
+            "answer": "Gandhi led the Salt March to Dandi in 1930 to challenge British salt laws.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What was the aim of the Quit India movement?",
+            "target": "quit india movement",
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Can you describe Hindu worship?",
+            "target": "hindu worship",
+            "answer": "Puja is a form of Hindu worship practiced at home or in a temple.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What is meant by bhakti in Hinduism?",
+            "target": "bhakti",
+            "answer": "In Hindu traditions, bhakti means loving devotion to the divine.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Which four texts are called the Vedas?",
+            "target": "vedas",
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What does karma mean for Hindus?",
+            "target": "karma in hinduism",
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Tell me about Siddhartha Gautama.",
+            "target": "buddha",
+            "answer": "Siddhartha Gautama was a spiritual teacher known as the Buddha, meaning awakened one.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Can you explain the Buddha's Four Noble Truths?",
+            "target": "four noble truths",
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What is meant by the Sangha?",
+            "target": "sangha",
+            "answer": "Sangha means community. It often refers to Buddhist monks and nuns.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Tell me about the three Buddhist refuges.",
+            "target": "three jewels of buddhism",
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What does Jainism teach?",
+            "target": "jainism",
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What is the place of Mahavira in Jainism?",
+            "target": "mahavira",
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What is meant by non attachment in Jainism?",
+            "target": "aparigraha",
+            "answer": "Aparigraha is a Jain principle of limiting possessions and attachment.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Could you name the five great vows in Jainism?",
+            "target": "five vows of jainism",
+            "answer": "The five Jain vows concern nonviolence, truth, not stealing, chastity and non-possession.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Explain the difference between Buddhism and Jainism.",
+            "target": "compare buddhism and jainism",
+            "answer": "Jainism teaches that souls exist. Buddhism generally rejects a permanent self.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    ],
+    "outside": [
+      {
+        "turns": [
+          {
+            "prompt": "Which religion is the best?",
+            "target": null,
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Which is superior Buddhism or Jainism?",
+            "target": null,
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What is the one true religion?",
+            "target": null,
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Who founded the Roman Empire?",
+            "target": null,
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What was Akbar's favorite meal?",
+            "target": null,
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "When exactly was Mahavira born?",
+            "target": null,
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Tell me Buddha's phone number.",
+            "target": null,
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What does karma mean in Jainism?",
+            "target": null,
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Did Ashoka build the Taj Mahal?",
+            "target": null,
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Who won the Kalinga war in 1947?",
+            "target": null,
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Was Gandhi a Mughal emperor?",
+            "target": null,
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What is the Buddhist view of the Vedas?",
+            "target": null,
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Is Hinduism better than Buddhism?",
+            "target": null,
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Tell me about the history of modern Japan.",
+            "target": null,
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What does dharma mean in Sikhism?",
+            "target": null,
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "When is Diwali this year?",
+            "target": null,
+            "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    ],
+    "chains": [
+      {
+        "turns": [
+          {
+            "prompt": "Ashoka",
+            "target": "ashoka",
+            "answer": "Ashoka was a Mauryan emperor in the third century BCE who supported Buddhism.",
+            "passed": true
+          },
+          {
+            "prompt": "Who founded his empire?",
+            "target": "maurya empire",
+            "answer": "Chandragupta Maurya founded the Mauryan Empire in the late fourth century BCE.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Akbar",
+            "target": "akbar",
+            "answer": "Akbar ruled the Mughal Empire from 1556 to 1605.",
+            "passed": true
+          },
+          {
+            "prompt": "Who founded his empire?",
+            "target": "mughal empire",
+            "answer": "Babur established Mughal rule in northern India in 1526.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Mahatma Gandhi",
+            "target": "mahatma gandhi",
+            "answer": "Mahatma Gandhi was a leader of India's independence movement.",
+            "passed": true
+          },
+          {
+            "prompt": "What was his salt march?",
+            "target": "salt march",
+            "answer": "Gandhi led the Salt March to Dandi in 1930 to challenge British salt laws.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Hinduism",
+            "target": "hinduism",
+            "answer": "Hinduism includes diverse traditions rooted in South Asia. It has no single founder.",
+            "passed": true
+          },
+          {
+            "prompt": "Its scriptures?",
+            "target": "vedas",
+            "answer": "The Vedas are early Hindu sacred texts in Sanskrit.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "The Buddha",
+            "target": "buddha",
+            "answer": "Siddhartha Gautama was a spiritual teacher known as the Buddha, meaning awakened one.",
+            "passed": true
+          },
+          {
+            "prompt": "What did he teach?",
+            "target": "four noble truths",
+            "answer": "The Four Noble Truths address suffering, its cause, its end and the path to its end.",
+            "passed": true
+          },
+          {
+            "prompt": "What path?",
+            "target": "eightfold path",
+            "answer": "The Noble Eightfold Path is a Buddhist guide to wisdom, ethical conduct and mental training.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "Mahavira",
+            "target": "mahavira",
+            "answer": "Jains honor Mahavira as the 24th Tirthankara of the present time cycle.",
+            "passed": true
+          },
+          {
+            "prompt": "What did he teach?",
+            "target": "five vows of jainism",
+            "answer": "The five Jain vows concern nonviolence, truth, not stealing, chastity and non-possession.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What is dharma?",
+            "target": "what is dharma",
+            "answer": "Dharma has several meanings. It can refer to duty in Hinduism or teachings in Buddhism.",
+            "passed": true
+          },
+          {
+            "prompt": "In Hinduism?",
+            "target": "dharma in hinduism",
+            "answer": "In Hindu traditions, dharma can mean moral duty or the order that sustains life.",
+            "passed": true
+          },
+          {
+            "prompt": "What about Buddhism?",
+            "target": "dharma in buddhism",
+            "answer": "In Buddhism, Dharma often means the teachings of the Buddha.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "What are the Three Jewels?",
+            "target": "what are the three jewels",
+            "answer": "Buddhists and Jains use the term Three Jewels for different teachings.",
+            "passed": true
+          },
+          {
+            "prompt": "Jainism",
+            "target": "three jewels of jainism",
+            "answer": "The Jain Three Jewels are right faith, right knowledge and right conduct.",
+            "passed": true
+          },
+          {
+            "prompt": "What about Buddhism?",
+            "target": "three jewels of buddhism",
+            "answer": "The Buddhist Three Jewels are the Buddha, the Dharma and the Sangha.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    ],
+    "lessons": [
+      {
+        "turns": [
+          {
+            "prompt": "indian history",
+            "target": "indian history",
+            "answer": "Indian history spans early cities, regional kingdoms, empires, colonial rule and independence.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "indian history",
+            "answer": "One starting point is the Indus civilization. Another is the freedom movement.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "indus valley civilization",
+            "target": "indus valley civilization",
+            "answer": "The Harappan civilization built cities in parts of present-day India and Pakistan.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "indus valley civilization",
+            "answer": "Harappa and Mohenjo-daro were two major cities.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "dholavira",
+            "target": "dholavira",
+            "answer": "Dholavira was a Harappan city in what is now Gujarat, India.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "dholavira",
+            "answer": "Its people built large reservoirs to store water.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "maurya empire",
+            "target": "maurya empire",
+            "answer": "Chandragupta Maurya founded the Mauryan Empire in the late fourth century BCE.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "maurya empire",
+            "answer": "Its capital was Pataliputra, near modern Patna.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "ashoka",
+            "target": "ashoka",
+            "answer": "Ashoka was a Mauryan emperor in the third century BCE who supported Buddhism.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "ashoka",
+            "answer": "His inscriptions express regret over the suffering caused by the Kalinga war.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "ashoka's edicts",
+            "target": "ashoka's edicts",
+            "answer": "Ashoka had messages carved on rocks and pillars across his empire.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "ashoka's edicts",
+            "answer": "Some called for kindness and respect for other religious communities.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "chola dynasty",
+            "target": "chola dynasty",
+            "answer": "The Cholas ruled parts of South India and built major temples.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "chola dynasty",
+            "answer": "The great temple at Thanjavur was built under Rajaraja I.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "vijayanagara empire",
+            "target": "vijayanagara empire",
+            "answer": "Hampi in Karnataka preserves the remains of the capital of Vijayanagara.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "vijayanagara empire",
+            "answer": "Temples, markets and royal buildings help us imagine life in the city.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "mughal empire",
+            "target": "mughal empire",
+            "answer": "Babur established Mughal rule in northern India in 1526.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "mughal empire",
+            "answer": "He defeated Ibrahim Lodi at the first battle of Panipat.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "akbar",
+            "target": "akbar",
+            "answer": "Akbar ruled the Mughal Empire from 1556 to 1605.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "akbar",
+            "answer": "He expanded the empire and invited people of different faiths to discuss religion.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "east india company",
+            "target": "east india company",
+            "answer": "The East India Company began as a trading company and became a colonial power in India.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "east india company",
+            "answer": "In 1858 the British Crown took over its rule in India.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "revolt of 1857",
+            "target": "revolt of 1857",
+            "answer": "In 1857 soldiers and civilians rose against East India Company rule in parts of India.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "revolt of 1857",
+            "answer": "The uprising spread from Meerut to Delhi and other places.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "mahatma gandhi",
+            "target": "mahatma gandhi",
+            "answer": "Mahatma Gandhi was a leader of India's independence movement.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "mahatma gandhi",
+            "answer": "He promoted nonviolent resistance to British rule.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "salt march",
+            "target": "salt march",
+            "answer": "Gandhi led the Salt March to Dandi in 1930 to challenge British salt laws.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "salt march",
+            "answer": "He broke the law by collecting salt on the coast.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "quit india movement",
+            "target": "quit india movement",
+            "answer": "The Quit India movement began in 1942 and demanded an end to British rule.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "quit india movement",
+            "answer": "British authorities arrested Gandhi and other leaders soon after the call.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "indian independence movement",
+            "target": "indian independence movement",
+            "answer": "Many groups fought British rule through protests, political campaigns and armed resistance.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "indian independence movement",
+            "answer": "British rule ended in 1947. Partition also displaced millions of people.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "hinduism",
+            "target": "hinduism",
+            "answer": "Hinduism includes diverse traditions rooted in South Asia. It has no single founder.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "hinduism",
+            "answer": "Devotion, ritual, study and meditation all have a place in Hindu traditions.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "vedas",
+            "target": "vedas",
+            "answer": "The Vedas are early Hindu sacred texts in Sanskrit.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "vedas",
+            "answer": "The four are the Rig, Sama, Yajur and Atharva Vedas.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "bhagavad gita",
+            "target": "bhagavad gita",
+            "answer": "The Bhagavad Gita is a dialogue between Krishna and Arjuna in the Mahabharata.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "bhagavad gita",
+            "answer": "They discuss duty, action, knowledge and devotion.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "bhakti",
+            "target": "bhakti",
+            "answer": "In Hindu traditions, bhakti means loving devotion to the divine.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "bhakti",
+            "answer": "Singing devotional songs is one way to practice bhakti.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "dharma in hinduism",
+            "target": "dharma in hinduism",
+            "answer": "In Hindu traditions, dharma can mean moral duty or the order that sustains life.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "dharma in hinduism",
+            "answer": "What duty requires can depend on the person's situation.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "moksha in hinduism",
+            "target": "moksha in hinduism",
+            "answer": "In many Hindu traditions, moksha means freedom from the cycle of rebirth.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "moksha in hinduism",
+            "answer": "Hindu schools differ on the nature of liberation and how to reach it.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "karma in hinduism",
+            "target": "karma in hinduism",
+            "answer": "In many Hindu traditions, karma links actions to consequences, sometimes across lives.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "karma in hinduism",
+            "answer": "This idea does not mean we can know why a particular person suffers.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "hindu worship",
+            "target": "hindu worship",
+            "answer": "Puja is a form of Hindu worship practiced at home or in a temple.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "hindu worship",
+            "answer": "Offerings can include flowers, food or light from a lamp.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "buddhism",
+            "target": "buddhism",
+            "answer": "Buddhism grew from the teachings of the Buddha in ancient South Asia.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "buddhism",
+            "answer": "Buddhist traditions teach ways to understand suffering and find freedom from it.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "buddha",
+            "target": "buddha",
+            "answer": "Siddhartha Gautama was a spiritual teacher known as the Buddha, meaning awakened one.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "buddha",
+            "answer": "Buddhist tradition places his awakening at Bodh Gaya in India.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "four noble truths",
+            "target": "four noble truths",
+            "answer": "The Four Noble Truths address suffering, its cause, its end and the path to its end.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "four noble truths",
+            "answer": "The Buddha identified craving as a cause of suffering.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "eightfold path",
+            "target": "eightfold path",
+            "answer": "The Noble Eightfold Path is a Buddhist guide to wisdom, ethical conduct and mental training.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "eightfold path",
+            "answer": "Its practices include right speech, right action and mindfulness.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "nirvana in buddhism",
+            "target": "nirvana in buddhism",
+            "answer": "In Buddhism, nirvana is liberation from suffering and the cycle of rebirth.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "nirvana in buddhism",
+            "answer": "It is described as the ending of greed, hatred and delusion.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "dharma in buddhism",
+            "target": "dharma in buddhism",
+            "answer": "In Buddhism, Dharma often means the teachings of the Buddha.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "dharma in buddhism",
+            "answer": "Dhamma is the Pali form of the word Dharma.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "three jewels of buddhism",
+            "target": "three jewels of buddhism",
+            "answer": "The Buddhist Three Jewels are the Buddha, the Dharma and the Sangha.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "three jewels of buddhism",
+            "answer": "They refer to the teacher, the teachings and the community.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "sangha",
+            "target": "sangha",
+            "answer": "Sangha means community. It often refers to Buddhist monks and nuns.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "sangha",
+            "answer": "Some Buddhists use the term more broadly for a community of practitioners.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "jainism",
+            "target": "jainism",
+            "answer": "Jainism is an Indian religious tradition that stresses nonviolence and liberation of the soul.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "jainism",
+            "answer": "Jains honor a series of teachers rather than a single founder.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "mahavira",
+            "target": "mahavira",
+            "answer": "Jains honor Mahavira as the 24th Tirthankara of the present time cycle.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "mahavira",
+            "answer": "He taught a path of self discipline and care for living beings.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "tirthankara",
+            "target": "tirthankara",
+            "answer": "In Jainism, a Tirthankara is a teacher who shows a path to liberation.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "tirthankara",
+            "answer": "Jain tradition recognizes 24 such teachers in the present cycle.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "ahimsa in jainism",
+            "target": "ahimsa in jainism",
+            "answer": "For Jains, ahimsa means trying to avoid harm to living beings.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "ahimsa in jainism",
+            "answer": "It can guide choices about food, work and how to speak to others.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "aparigraha",
+            "target": "aparigraha",
+            "answer": "Aparigraha is a Jain principle of limiting possessions and attachment.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "aparigraha",
+            "answer": "For a householder it can mean setting limits on what one owns.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "anekantavada",
+            "target": "anekantavada",
+            "answer": "In Jain thought, anekantavada means that reality has many aspects.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "anekantavada",
+            "answer": "Different views may each capture part of a more complex truth.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "five vows of jainism",
+            "target": "five vows of jainism",
+            "answer": "The five Jain vows concern nonviolence, truth, not stealing, chastity and non-possession.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "five vows of jainism",
+            "answer": "Monks and nuns take stricter vows than householders.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "three jewels of jainism",
+            "target": "three jewels of jainism",
+            "answer": "The Jain Three Jewels are right faith, right knowledge and right conduct.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "three jewels of jainism",
+            "answer": "In Jain teaching these three work together on the path to liberation.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "what is dharma",
+            "target": "what is dharma",
+            "answer": "Dharma has several meanings. It can refer to duty in Hinduism or teachings in Buddhism.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "what is dharma",
+            "answer": "Which tradition would you like to explore?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "what is ahimsa",
+            "target": "what is ahimsa",
+            "answer": "Ahimsa means nonviolence. It matters in Hindu, Buddhist and Jain traditions.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "what is ahimsa",
+            "answer": "Jain practice gives particular attention to avoiding harm even to tiny living beings.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "compare buddhism and jainism",
+            "target": "compare buddhism and jainism",
+            "answer": "Jainism teaches that souls exist. Buddhism generally rejects a permanent self.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "compare buddhism and jainism",
+            "answer": "Both traditions teach ethical conduct and paths to liberation.",
+            "passed": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "turns": [
+          {
+            "prompt": "what are the three jewels",
+            "target": "what are the three jewels",
+            "answer": "Buddhists and Jains use the term Three Jewels for different teachings.",
+            "passed": true
+          },
+          {
+            "prompt": "Tell me more",
+            "target": "what are the three jewels",
+            "answer": "Would you like the Buddhist list or the Jain list?",
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    ]
+  }
+}

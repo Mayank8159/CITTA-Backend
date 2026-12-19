@@ -47,6 +47,10 @@ def measure(client, parent):
     if info["parent"] != inference.digest(parent / "model.pt") or "medium" in m.router:
         raise ValueError("Expected parent and reply-free checkpoint")
     rows = tuple((d, tuple(p), a, b) for d, p, a, b in prior["router"]["medium"])
+    if info.get("india_lessons"):
+        from training.medium_india import india_rows
+
+        rows += tuple((d, tuple(p), a, b) for d, p, a, b in india_rows())
     training = {
         tuple(words(v))
         for d, qs, _, _ in rows
@@ -70,12 +74,25 @@ def measure(client, parent):
             for i, qs in wording()
             for q in qs
         )
+    if info.get("composition") == "facts-v1":
+        from training.medium_v7 import additional
+
+        routes.extend(
+            (q, select(m.router, q, [], 0, info["version"]) == 2 * i)
+            for i, qs in additional()
+            for q in qs
+        )
     assert len(targets) == len(m.router["codes"])
     failures = []
     for i, code in enumerate(m.router["codes"]):
         generated = t.decode(
             m.generate(
-                [4], code[None], t.get_vocab_size(), penalty=0, reuse_prefix=True
+                [4],
+                code[None],
+                t.get_vocab_size(),
+                penalty=0,
+                reuse_prefix=True,
+                length=info.get("decode_limit", 32),
             )
         ).strip()
         target = targets[i]

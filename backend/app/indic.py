@@ -1,0 +1,236 @@
+"""Small auxiliary decoder for Hindi, Hinglish and additional English lessons."""
+
+import re
+import unicodedata
+
+import torch
+from torch import nn
+
+
+class IndicDecoder(nn.Module):
+    def __init__(self, topics, vocab):
+        super().__init__()
+        self.plan = nn.Embedding(topics, 128)
+        self.embed = nn.Embedding(vocab, 64, padding_idx=0)
+        self.gru = nn.GRU(192, 128, batch_first=True)
+        self.head = nn.Linear(128, vocab)
+
+    def forward(self, ids, x):
+        z = self.plan(ids)
+        h, _ = self.gru(
+            torch.cat([self.embed(x), z[:, None, :].expand(-1, x.size(1), -1)], dim=2),
+            z.unsqueeze(0),
+        )
+        return self.head(h)
+
+    @torch.inference_mode()
+    def generate(self, ids, limit=48):
+        z = self.plan(ids)
+        h = z.unsqueeze(0)
+        token = torch.ones_like(ids)
+        done = torch.zeros_like(ids, dtype=torch.bool)
+        outputs = []
+        for _ in range(limit):
+            x = torch.cat([self.embed(token), z], dim=1)
+            y, h = self.gru(x[:, None], h)
+            token = self.head(y[:, 0]).argmax(-1)
+            outputs.append(token)
+            done |= token.eq(2)
+            if done.all():
+                break
+        return torch.stack(outputs, dim=1)
+
+
+def tokens(text):
+    text = unicodedata.normalize("NFC", text.casefold())
+    return re.findall(r"[a-z0-9]+|[\u0900-\u0963\u0966-\u097f]+", text)
+
+
+# Only wrappers and question particles are optional. Keep entities and
+# qualifiers such as "when" in the signature so a different fact is not implied.
+SKIP = set(
+    """please explain describe tell me about what is the a an of can could you
+kya hai hain h tha thi the ka ke ki me mein bare baare batao bataye bataiye mujhe samjhao zara ji par do samjhaao
+क्या है हैं था थी थे का के की में बारे बताओ बताइए बताएं मुझे समझाओ समझाइए कृपया जी पर और""".split()
+) - {"और"}
+MIX = set(
+    "kya hai hain h tha thi ka ke ki mein bare baare batao bataye bataiye mujhe samjhao zara ji namaste namaskar dhanyavaad dhanyawad shukriya kaise kaun kon kab kahan kaha kyun kyu kisne kiski matlab aur samjhaao".split()
+)
+SPELLING = dict(
+    kon="kaun",
+    kaha="kahan",
+    kyu="kyun",
+    azad="azaad",
+    azadi="azaadi",
+    dharm="dharma",
+    geeta="gita",
+    qutb="qutub",
+    ramayana="ramayan",
+    ashoka="ashok",
+    mahaveer="mahavir",
+    mahavira="mahavir",
+    buddh="buddha",
+    baudh="bauddh",
+    deepavali="diwali",
+    deepawali="diwali",
+    paryushana="paryushan",
+)
+SPELLING.update(
+    {
+        "गाँधी": "गांधी",
+        "साँची": "सांची",
+        "कहाँ": "कहां",
+        "हिन्दू": "हिंदू",
+        "नालन्दा": "नालंदा",
+        "आज़ादी": "आजादी",
+        "आज़ाद": "आजाद",
+        "कौनसे": "कौन",
+    }
+)
+
+
+def language(ws):
+    if any(re.search(r"[\u0900-\u097f]", w) for w in ws):
+        return "hi"
+    return "mix" if set(ws) & MIX else "en"
+
+
+def signature(ws):
+    return " ".join(SPELLING.get(w, w) for w in ws if w not in SKIP)
+
+
+FOLLOWUPS = {
+    "en": {
+        "go on",
+        "tell me more",
+        "more",
+        "what else",
+        "continue",
+        "explain further",
+        "more details",
+    },
+    "hi": {
+        "और बताओ",
+        "थोड़ा और बताओ",
+        "और बताइए",
+        "आगे बताओ",
+        "फिर क्या हुआ",
+        "और",
+        "विस्तार से बताओ",
+    },
+    "mix": {
+        "aur batao",
+        "aur bataiye",
+        "thoda aur batao",
+        "aage batao",
+        "aur",
+        "aur btao",
+        "phir kya hua",
+    },
+}
+SWITCH = {
+    "हिंदी में": "hi",
+    "हिन्दी में": "hi",
+    "हिंदी में बताओ": "hi",
+    "hindi mein": "hi",
+    "hindi me batao": "hi",
+    "in hindi": "hi",
+    "in english": "en",
+    "english mein": "en",
+    "in hinglish": "mix",
+    "hinglish mein": "mix",
+}
+
+
+class Indic:
+    def __init__(self, bundle):
+        self.vocab = bundle["vocabulary"]
+        self.topics = bundle["topics"]
+        self.routes = bundle["routes"]
+        self.decoder = IndicDecoder(len(self.topics) * 2, len(self.vocab))
+        self.decoder.load_state_dict(bundle["weights"])
+        self.decoder.eval()
+
+    def reply(self, index):
+        output = self.decoder.generate(torch.tensor([index]))[0].tolist()
+        if 2 not in output:
+            raise RuntimeError("Incomplete Indic generation")
+        return " ".join(self.vocab[t] for t in output[: output.index(2)])
+
+    def route(self, message, records, step, version):
+        ws = tokens(message)
+        text = " ".join(ws)
+        lang = language(ws)
+        row = self.routes.get(lang, {}).get(signature(ws))
+        detail = False
+        recent = next((r for r in records if r.get("kind") == "episodic"), {})
+        prev = re.fullmatch(
+            r"indic/" + re.escape(version) + r"/(\d{1,4})/([01])",
+            recent.get("subject") or "",
+        )
+        if prev and recent.get("step") == step and int(prev[1]) < len(self.topics):
+            last = int(prev[1])
+            key, _, _, prior_lang = self.topics[last]
+            if text in SWITCH:
+                lang = SWITCH[text]
+                row = next(
+                    (
+                        i
+                        for i, t in enumerate(self.topics)
+                        if t[0] == key and t[3] == lang
+                    ),
+                    None,
+                )
+                detail = prev[2] == "1"
+                if row is None and lang == "en" and key in ENGLISH_KEYS.values():
+                    topic = next(t for t, k in ENGLISH_KEYS.items() if k == key)
+                    return 2 * topic + int(detail), "english_base", None, "en"
+            elif text in FOLLOWUPS[prior_lang] or text in FOLLOWUPS["en"]:
+                lang = prior_lang
+                if prev[2] == "0":
+                    row = last
+                    detail = True
+        if text in SWITCH and recent.get("step") == step:
+            english = re.fullmatch(
+                r"gen/" + re.escape(version) + r"/([0-9]{1,4})(?:/1)?",
+                recent.get("subject") or "",
+            )
+            if english:
+                key = ENGLISH_KEYS.get(int(english[1]))
+                lang = SWITCH[text]
+                row = next(
+                    (
+                        i
+                        for i, t in enumerate(self.topics)
+                        if t[0] == key and t[3] == lang
+                    ),
+                    None,
+                )
+                detail = recent["subject"].count("/") == 3
+        if row is not None:
+            _, domain, reference, lang = self.topics[row]
+            return row * 2 + int(detail), domain, reference, lang
+        if lang != "en":
+            return None, "unknown", None, lang
+        return None
+
+
+# English openings in the pinned Medium v8 checkpoint.
+ENGLISH_KEYS = {
+    25: "hello",
+    26: "well",
+    31: "thanks",
+    66: "study",
+    58: "independence",
+    140: "ashoka",
+    148: "gandhi",
+    149: "salt",
+    152: "hindu",
+    154: "gita",
+    155: "bhakti",
+    160: "buddhism",
+    161: "buddha",
+    162: "truths",
+    168: "jain",
+    169: "mahavira",
+}

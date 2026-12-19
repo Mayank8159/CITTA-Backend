@@ -16,7 +16,7 @@ from training.medium_depth import extensions
 PARENT = "a9432c866622124cbb235bd82fe756b0c29f2025ebe2e403458bd43556abcc13"
 
 
-def train(base, out, epochs, depth=False):
+def train(base, out, epochs, depth=False, india=False):
     if digest(base / "model.pt") != PARENT or epochs < 1:
         raise ValueError("Expected Medium v4 and positive epochs")
     torch.manual_seed(37)
@@ -28,6 +28,13 @@ def train(base, out, epochs, depth=False):
     model = MindMomentEngine(**state["config"])
     model.load_state_dict(state["weights"])
     rows = state["router"].pop("medium")
+    if india:
+        from training.medium_india import india_rows
+
+        if not depth:
+            raise ValueError("India training requires depth replay")
+        rows.extend(india_rows())
+        state.update(india_lessons=True, decode_limit=48)
     targets = [tok.encode(text).ids + [2] for row in rows for text in row[2:]]
     if depth:
         extra = {}
@@ -41,7 +48,7 @@ def train(base, out, epochs, depth=False):
                     raise ValueError(text)
                 targets.append(ids)
         state["router"]["extra"] = extra
-    if max(map(len, targets)) > 32:
+    if max(map(len, targets)) > state.get("decode_limit", 32):
         raise ValueError("Target too long")
     # Balanced batches expose every topic and each follow-up once per epoch.
     codes = torch.nn.Parameter(
@@ -95,6 +102,7 @@ def train(base, out, epochs, depth=False):
                 steps=(epoch + 1) * ((len(targets) + 15) // 16),
                 metrics=dict(epochs=epoch + 1, loss=losses[-1]),
                 episodes=len(rows),
+                cards=len(rows),
                 generation="topic-v1",
             )
             save(state, out / "model.pt")
@@ -112,4 +120,5 @@ if __name__ == "__main__":
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--epochs", type=int, default=18)
     p.add_argument("--depth", action="store_true")
+    p.add_argument("--india", action="store_true")
     train(**vars(p.parse_args()))

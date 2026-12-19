@@ -116,6 +116,16 @@ def ready():
 def capabilities():
     tools = ["calculator", "solar_system", "semantic_recall"]
     model, _, meta = load()
+    if meta.get("composition") == "facts-v1":
+        tools.extend(
+            [
+                "periodic_table",
+                "animal_groups",
+                "continents",
+                "historical_years",
+                "metric_conversion",
+            ]
+        )
     if meta.get("programming"):
         tools.append("trace")
     if model.router and model.router.get("advanced"):

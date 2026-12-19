@@ -1,0 +1,939 @@
+{
+  "version": "6e9c3a5a37808dd9",
+  "scores": {
+    "prior": 18,
+    "comparison": 36,
+    "fresh": 17,
+    "unsupported": 32,
+    "routes_correct": 734,
+    "prior_exact": 18,
+    "codes_exact": 344,
+    "conversations": 6
+  },
+  "failures": [],
+  "missed_routes": [],
+  "groups": {
+    "prior": [
+      {
+        "prompt": "Hey, how are you doing?",
+        "answer": "I'm here and ready to chat. How are you doing?",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Could you tell me a short story please?",
+        "answer": "A girl planted a seed in a cracked teacup. By spring, the handle was a perch for a visiting bird.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "I'm overwhelmed.",
+        "answer": "That sounds like a lot. What's the one thing weighing on you most?",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "What is gravity in simple terms?",
+        "answer": "Gravity is the attraction between masses. Earth's gravity pulls objects toward its center.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Could you explain why the sky is blue?",
+        "answer": "Air molecules scatter short wavelengths of sunlight more strongly, so blue light reaches us from across the sky.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Can you explain evaporation for me?",
+        "answer": "Evaporation happens when molecules leave a liquid's surface as gas.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "What does photosynthesis mean?",
+        "answer": "Plants use light energy to make sugars from carbon dioxide and water through photosynthesis. They release oxygen.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Tell me about DNA please.",
+        "answer": "DNA stands for deoxyribonucleic acid. It carries genetic information.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Could you explain what the heart does?",
+        "answer": "The heart pumps blood through the lungs and the rest of the body.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "What's Japan's capital?",
+        "answer": "Tokyo is the capital of Japan.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "What is the capital city of Australia?",
+        "answer": "Canberra is the capital of Australia.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Which is the largest ocean on Earth?",
+        "answer": "The Pacific Ocean is the largest ocean on Earth.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Tell me when India became independent.",
+        "answer": "India became independent from British rule on 15 August 1947.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Can you tell me who built the Taj Mahal?",
+        "answer": "Mughal emperor Shah Jahan commissioned the Taj Mahal in memory of Mumtaz Mahal.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "When was World War Two?",
+        "answer": "World War II is generally dated from 1939 to 1945.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "How should I plan my day?",
+        "answer": "List your commitments, choose one priority and give it a time slot before scheduling smaller tasks.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Could you help me plan groceries?",
+        "answer": "Choose a few meals, check what you already have and list the missing ingredients by category.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "How can I tidy up my bedroom?",
+        "answer": "Start with rubbish, collect laundry, return misplaced items and then clear one surface at a time.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      }
+    ],
+    "comparison": [
+      {
+        "prompt": "Could you briefly describe gravity?",
+        "answer": "Gravity is the attraction between masses. Earth's gravity pulls objects toward its center.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "I want to know about evaporation.",
+        "answer": "Evaporation happens when molecules leave a liquid's surface as gas.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "What exactly is a rainbow?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": false,
+        "exact": false
+      },
+      {
+        "prompt": "Please tell me more about friction.",
+        "answer": "Friction is a force that resists sliding between surfaces in contact.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Explain the role of the heart.",
+        "answer": "The heart pumps blood through the lungs and the rest of the body.",
+        "source": "decoder",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "I want to know about photosynthesis.",
+        "answer": "Plants use light energy to make sugars from carbon dioxide and water through photosynthesis. They release oxygen.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Could you briefly explain DNA?",
+        "answer": "DNA stands for deoxyribonucleic acid. It carries genetic information.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Can you describe how digestion works?",
+        "answer": "Digestion breaks food into smaller parts the body can absorb and use.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Which city is India's capital?",
+        "answer": "New Delhi is the capital of India.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Could you give me the capital of Canada?",
+        "answer": "Ottawa is the capital of Canada.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "I would like to know about the equator.",
+        "answer": "The equator is an imaginary line at zero degrees latitude dividing Earth into northern and southern halves.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Can you explain what a desert is?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": false,
+        "exact": false
+      },
+      {
+        "prompt": "When exactly did the Berlin Wall fall?",
+        "answer": "The Berlin Wall opened on 9 November 1989.",
+        "source": "decoder",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "Who was the first prime minister of independent India?",
+        "answer": "Jawaharlal Nehru was independent India's first prime minister.",
+        "source": "decoder",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "What year did World War II end?",
+        "answer": "World War II is generally dated from 1939 to 1945.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Tell me about the Industrial Revolution briefly.",
+        "answer": "The Industrial Revolution was a shift toward machine production that began in Britain in the 18th century.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "I am really stressed today.",
+        "answer": "That sounds like a lot. What's the one thing weighing on you most?",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "I'm so happy today!",
+        "answer": "Glad to hear it! What went well today?",
+        "source": "decoder",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "Hey there, I feel a bit lonely.",
+        "answer": "That sounds hard. Do you want to talk about what happened?",
+        "source": "decoder",
+        "passed": false,
+        "exact": false
+      },
+      {
+        "prompt": "Do you have a funny joke?",
+        "answer": "Why did the notebook go on holiday? It needed a break between the lines.",
+        "source": "decoder",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "Could you help me plan out my day?",
+        "answer": "List your commitments, choose one priority and give it a time slot before scheduling smaller tasks.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Tell me how to organize my files.",
+        "answer": "Group files by project, give them clear names and keep an archive for finished work.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "I want to learn English.",
+        "answer": "Pick a short everyday conversation, listen to it and practice saying each line aloud.",
+        "source": "decoder",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "Can you help me with my shopping list?",
+        "answer": "Choose a few meals, check what you already have and list the missing ingredients by category.",
+        "source": "decoder",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "Could you describe inertia?",
+        "answer": "Inertia is the tendency of an object to resist changes in its motion.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "What is density in simple words?",
+        "answer": "Density is mass divided by volume.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Explain what a mixture is.",
+        "answer": "A mixture combines substances without chemically bonding them together.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "What do the roots of plants do?",
+        "answer": "Roots anchor plants and take up water and minerals.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "What is a seed in simple terms?",
+        "answer": "A seed contains a young plant and a protective coat.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Could you tell me what mammals are?",
+        "answer": "Mammals are animals that have hair at some stage and feed their young milk.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Could you define a glacier?",
+        "answer": "A glacier is a moving mass of ice formed from compacted snow.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Please explain what a river delta is.",
+        "answer": "A delta forms when a river drops sediment near its mouth.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Tell me about latitude please.",
+        "answer": "Latitude measures how far north or south a place is from the equator in degrees.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Can you name India's first president?",
+        "answer": "Rajendra Prasad was the first president of India.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "When did the United Nations begin?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": false,
+        "exact": false
+      },
+      {
+        "prompt": "How should I plan my week?",
+        "answer": "Mark fixed events first, then block time for priorities and rest.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "How can I take notes?",
+        "answer": "Write the main idea in your own words and add one example.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "How should I pick a hobby?",
+        "answer": "Pick something that fits your time and try a small project first.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "I'm really proud of myself.",
+        "answer": "That sounds worth celebrating. What did you accomplish?",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Hey, I had a very busy day.",
+        "answer": "That sounds like a full day. Want to tell me about it?",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      }
+    ],
+    "fresh": [
+      {
+        "prompt": "Could you describe what gravity is?",
+        "answer": "Gravity is the attraction between masses. Earth's gravity pulls objects toward its center.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "What is evaporation in simple words please?",
+        "answer": "Evaporation happens when molecules leave a liquid's surface as gas.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Can you describe why the sky looks blue?",
+        "answer": "Air molecules scatter short wavelengths of sunlight more strongly, so blue light reaches us from across the sky.",
+        "source": "decoder",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "Can you tell me what a mammal is?",
+        "answer": "Mammals are animals that have hair at some stage and feed their young milk.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "What's the purpose of plant roots?",
+        "answer": "Roots anchor plants and take up water and minerals.",
+        "source": "decoder",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "How do fish get oxygen?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": false,
+        "exact": false
+      },
+      {
+        "prompt": "What is Japan's capital city?",
+        "answer": "Tokyo is the capital of Japan.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Please tell me the capital of Brazil.",
+        "answer": "Brasilia is the capital of Brazil.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Could you describe what a glacier is?",
+        "answer": "A glacier is a moving mass of ice formed from compacted snow.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Who became India's first president?",
+        "answer": "Rajendra Prasad was the first president of India.",
+        "source": "decoder",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "What year was the UN founded?",
+        "answer": "The United Nations was founded in 1945.",
+        "source": "decoder",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "Who commissioned the Taj Mahal in Agra?",
+        "answer": "Mughal emperor Shah Jahan commissioned the Taj Mahal in memory of Mumtaz Mahal.",
+        "source": "decoder",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "What can I do to take better notes?",
+        "answer": "Write the main idea in your own words and add one example.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Could you help me plan my week please?",
+        "answer": "Mark fixed events first, then block time for priorities and rest.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "How can I choose a new hobby?",
+        "answer": "Pick something that fits your time and try a small project first.",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "Hi there, I'm feeling low.",
+        "answer": "That sounds hard. Do you want to talk about what happened?",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      },
+      {
+        "prompt": "I am feeling so tired.",
+        "answer": "Sounds like a long day. Would you like to unwind or talk about it?",
+        "source": "decoder",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "I have some wonderful news today!",
+        "answer": "Tell me! What happened?",
+        "source": "decoder",
+        "passed": true,
+        "exact": true
+      }
+    ],
+    "unsupported": [
+      {
+        "prompt": "What is the capital of Atlantis?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "Who won the game today?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "What is the weather in Paris right now?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "Why is the sky blue on Mars?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "Which country has Gotham as its capital?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "What does RNA stand for?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "Who built the Berlin Wall?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "What is the capital of Canada in 1800?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "How can I repair my broken camera?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "How much rain will fall tomorrow?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "Why is the sky pink?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "What is the price of a flight to Tokyo?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "When did France gain independence?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "Does DNA carry electricity?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "What is the weather in Kenya?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "Who won the French Open?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "When did the Taj Mahal open?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "What is the density of iron?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "What year did World War III start?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "What is the capital of Atlantis today?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "What is the capital of Canada and Mexico?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "How much does a magnet cost?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "What is the speed of sound?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "When is the next flight to Paris?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "What is the difference between gravity and friction?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "What is the population of Canada?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "Does the heart have bones?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "Who is the current president of India?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "Who was the first prime minister of Canada?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "What are the roots of a quadratic equation?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "I am not lonely.",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      },
+      {
+        "prompt": "What is the DNA of a plant?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "source": "clarification",
+        "passed": true,
+        "exact": false
+      }
+    ]
+  },
+  "conversations": [
+    {
+      "prompts": [
+        "gravity",
+        "Tell me more",
+        "photosynthesis",
+        "Go on",
+        "3 + 4",
+        "Tell me more"
+      ],
+      "answers": [
+        "Gravity is the attraction between masses. Earth's gravity pulls objects toward its center.",
+        "Gravity also keeps the Moon in orbit around Earth.",
+        "Plants use light energy to make sugars from carbon dioxide and water through photosynthesis. They release oxygen.",
+        "Chlorophyll absorbs light in chloroplasts. The plant can use the sugars for growth or store them as starch.",
+        "Calculator \u00b7 7",
+        "I'm not sure I understand. Could you name the topic or rephrase your question?"
+      ],
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "prompts": [
+        "what is a glacier",
+        "Tell me more",
+        "what is density",
+        "Go on",
+        "3 + 4",
+        "Tell me more"
+      ],
+      "answers": [
+        "A glacier is a moving mass of ice formed from compacted snow.",
+        "As it moves it can carve valleys into rock.",
+        "Density is mass divided by volume.",
+        "Equal volumes of iron and wood have different masses.",
+        "Calculator \u00b7 7",
+        "I'm not sure I understand. Could you name the topic or rephrase your question?"
+      ],
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "prompts": [
+        "what is DNA",
+        "Tell me more",
+        "capital of Japan",
+        "Go on",
+        "3 + 4",
+        "Tell me more"
+      ],
+      "answers": [
+        "DNA stands for deoxyribonucleic acid. It carries genetic information.",
+        "The order of four chemical bases stores information, much like letters in a sentence.",
+        "Tokyo is the capital of Japan.",
+        "The country is Japan and its capital city is Tokyo.",
+        "Calculator \u00b7 7",
+        "I'm not sure I understand. Could you name the topic or rephrase your question?"
+      ],
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "prompts": [
+        "what is friction",
+        "Tell me more",
+        "what is a cell",
+        "Go on",
+        "3 + 4",
+        "Tell me more"
+      ],
+      "answers": [
+        "Friction is a force that resists sliding between surfaces in contact.",
+        "Friction between your shoes and the ground helps you walk without slipping.",
+        "Cells are the basic units of living organisms.",
+        "A bacterium is a single cell. Your body contains many specialized types of cells.",
+        "Calculator \u00b7 7",
+        "I'm not sure I understand. Could you name the topic or rephrase your question?"
+      ],
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "prompts": [
+        "what is inertia",
+        "Tell me more",
+        "how do i take notes",
+        "Go on",
+        "3 + 4",
+        "Tell me more"
+      ],
+      "answers": [
+        "Inertia is the tendency of an object to resist changes in its motion.",
+        "A rolling ball keeps moving until forces such as friction slow it down.",
+        "Write the main idea in your own words and add one example.",
+        "Turn each heading into a question for later review.",
+        "Calculator \u00b7 7",
+        "I'm not sure I understand. Could you name the topic or rephrase your question?"
+      ],
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "prompts": [
+        "what is a seed",
+        "Tell me more",
+        "what is latitude",
+        "Go on",
+        "3 + 4",
+        "Tell me more"
+      ],
+      "answers": [
+        "A seed contains a young plant and a protective coat.",
+        "A bean can sprout when it has water, oxygen and suitable warmth.",
+        "Latitude measures how far north or south a place is from the equator in degrees.",
+        "The equator is at zero degrees latitude.",
+        "Calculator \u00b7 7",
+        "I'm not sure I understand. Could you name the topic or rephrase your question?"
+      ],
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ]
+}

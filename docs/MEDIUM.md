@@ -1,6 +1,55 @@
+# Medium v8 Indian history and religious traditions
+
+The [new local candidate](INDIA.md) adds 44 lessons and selected cross-topic follow-ups. See the report for sources, evaluation and reproduction.
+
+# Medium v7 offline factual questions
+
+Small remains live. The previous candidate was runs/medium-v7, version 6e9c3a5a37808dd9. The 136-topic decoder and its 344 reply vectors are unchanged. The [exporter](../training/medium_export.py) retrains the classifier with [64 additional prompts](../training/medium_v7.py) and enables a separate [offline question handler](../backend/app/medium_facts.py).
+
+## Scope
+
+The handler matches specific English question forms, combines [local records](../backend/app/medium_records.py) and formats the result. It does not search the web at runtime. This is deterministic backend behavior, separate from neural generation.
+
+| Area | Example | Coverage |
+| --- | --- | --- |
+| Chemistry | Which has more protons, iron or carbon? | 118 elements, atomic numbers, symbols and proton counts from the [CIAAW table](https://ciaaw.org/atomic-weights.htm) |
+| Geography | Are Paris and Stockholm on the same continent? | 30 country and capital pairs with continent labels |
+| Biology | Are bats and dolphins both mammals? | 63 animal names in seven basic groups |
+| History | How many years between Indian independence and the first Moon landing? | 11 milestones. Differences use calendar years only. Events in the same year are left unordered. |
+| Everyday calculations | Convert 3250 mL to liters | Nine metric units across length, mass and volume using [NIST metric prefixes](https://www.nist.gov/pml/owm/metric-si-prefixes) |
+
+For a short contextual exchange, ask “What is the symbol of sodium?”, then “What comes after it?” and “What is its atomic number?”. An unrelated intervening turn clears the subject. The response source is knowledge or calculator. Ambiguous conversions can return clarification. The frontend contract is unchanged.
+
+## Results
+
+The [paired evaluation](results/medium-composition.json) used both exports with the same backend. The 25 factual questions were authored for supported operations. They measure targeted coverage rather than general factual accuracy. Wording checks look for an expected phrase.
+
+| Test | v6 | v7 |
+| --- | ---: | ---: |
+| Factual questions and conversions | 0/25 | 25/25 |
+| New conversational wording | 4/16 | 9/16 |
+| Unsupported requests declined | 8/8 | 8/8 |
+| Context sequence | 2/7 | 7/7 |
+
+All seven new wording misses returned a clarification. Examples include asking about stress at work and who ordered construction of the Taj Mahal. The [previous wording set](results/medium-composition-depth.json) improved from 16/24 to 24/24 after targeted training. All 24 extended conversations and 24 regenerated openings passed. The backend suite passed 128 tests with an existing Mangum deprecation warning.
+
+The [regression checks](results/medium-composition-regression.json) passed all 734 classifier prompts, 344 trained replies, six earlier dialogues and 32 unsupported controls. These are familiar examples.
+
+## Reproduce locally
+
+Use the existing v6 training export and pinned v4 parent, with an unused output directory.
+
+~~~powershell
+python -m training.medium_export --base runs/medium-v6-core --parent runs/medium-v4 --out runs/repro-v7 --compose
+python -m training.medium_facts_eval runs/medium-v6 runs/repro-v7 --out runs/paired.json
+python -m training.medium_depth_eval runs/repro-v7 --parent runs/medium-v4 --out runs/depth.json
+python -m training.medium_generation_eval runs/repro-v7 --parent runs/medium-v4 --out runs/regression.json
+python -m pytest backend -q
+~~~
+
 # Medium conversation depth
 
-Small is live. The latest local serving bundle is runs/medium-v6, version b2d70403e332e481. The intermediate training directory runs/medium-v6-core is for export only.
+Small is live. The previous local serving bundle was runs/medium-v6, version b2d70403e332e481. The intermediate training directory runs/medium-v6-core is for export only.
 
 ## Conversation behavior
 

@@ -13,9 +13,13 @@ from tokenizers import Tokenizer
 from .batching import PendingDecodes
 from .calculator import calculate
 from .followups import example_context, followup_prompt, routed_detail
+from .india import READINGS, START
+from .india import question as india_question
+from .indic import Indic
 from .knowledge import Answer, facts, recall, relevance, terms
 from .lessons import lesson_turn
 from .medium import respond_medium
+from .medium_facts import compose
 from .medium_generation import select_turn as select_generation
 from .model import MindMomentEngine, actions, keys, presets
 from .references import resolve
@@ -60,6 +64,7 @@ def _cached_model():
         model = MindMomentEngine(**state["config"])
         model.load_state_dict(state.pop("weights"))
         model.router = state.pop("router", None)
+        model.indic = Indic(state.pop("indic")) if state.get("multilingual") else None
         if model.router and "medium" in model.router:
             model.router["medium"] = tuple(
                 (domain, tuple(prompts), answer, detail)
@@ -211,12 +216,72 @@ def respond(message, previous, hidden, records, alpha, variant):
         if calculation
         else recall(message, records) or facts(message, records)
     )
+    if not tool and meta.get("composition") == "facts-v1":
+        tool = compose(message, records, previous["step"])
     routing = None
     code = None
     subject = None
-    if not tool and meta.get("generation") == "topic-v1":
+    reading = None
+    indic_code = None
+    if not tool and model.indic is not None:
+        indic_route = model.indic.route(
+            message, records, previous["step"], meta["version"]
+        )
+        if indic_route:
+            indic_code, domain, reading, language = indic_route
+            if domain == "english_base":
+                code = indic_code
+                indic_code = None
+                topic, depth = divmod(code, 2)
+                routing = dict(
+                    intent=model.router["domains"][topic],
+                    decision="context",
+                    language="en",
+                )
+                if topic >= START:
+                    reading = READINGS[topic - START]
+                if (
+                    not depth
+                    or topic in model.router.get("extra", {})
+                    or topic >= START
+                ):
+                    subject = f"gen/{meta['version']}/{topic}" + ("/1" if depth else "")
+            elif indic_code is None:
+                tool = Answer(
+                    "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+                    if language == "hi"
+                    else "Topic ka naam batakar sawaal dobara poochhein.",
+                    "clarification",
+                )
+                routing = dict(
+                    intent="unknown", decision="unsupported", language=language
+                )
+            else:
+                idx, detail = divmod(indic_code, 2)
+                routing = dict(
+                    intent=domain,
+                    decision="context" if detail else "matched",
+                    language=language,
+                )
+                subject = f"indic/{meta['version']}/{idx}/{detail}"
+    if (
+        not tool
+        and code is None
+        and indic_code is None
+        and meta.get("generation") == "topic-v1"
+    ):
+        topic_query, linked = message, False
+        if meta.get("india_lessons"):
+            topic_query, linked = india_question(
+                message, records, previous["step"], meta["version"]
+            )
         turn = select_generation(
-            model.router, message, records, previous["step"], meta["version"], variant
+            model.router,
+            topic_query,
+            records,
+            previous["step"],
+            meta["version"],
+            variant,
         )
         if turn is None:
             tool = Answer(
@@ -226,11 +291,17 @@ def respond(message, previous, hidden, records, alpha, variant):
             routing = dict(intent="unknown", decision="unsupported")
         else:
             code, topic, depth = turn
+            if meta.get("india_lessons") and START <= topic < START + len(READINGS):
+                reading = READINGS[topic - START]
             routing = dict(
                 intent=model.router["domains"][topic],
-                decision="context" if depth else "matched",
+                decision="context" if depth or linked else "matched",
             )
-            if depth == 0 or (topic in model.router.get("extra", {}) and depth < 3):
+            if (
+                depth == 0
+                or (topic in model.router.get("extra", {}) and depth < 3)
+                or (meta.get("india_lessons") and topic >= START and depth == 1)
+            ):
                 subject = f"gen/{meta['version']}/{topic}" + (
                     f"/{depth}" if depth else ""
                 )
@@ -243,7 +314,7 @@ def respond(message, previous, hidden, records, alpha, variant):
             expanded=meta.get("expanded", False),
             matcher=model.router.get("matcher"),
         )
-    if model.router and not tool and code is None:
+    if model.router and not tool and code is None and indic_code is None:
         # Free-standing questions are normalized. Retain memory and the
         # original follow-up behavior when the current topic is implicit.
         lessons = model.router.get("lessons", {})
@@ -339,6 +410,8 @@ def respond(message, previous, hidden, records, alpha, variant):
     action = actions[int(policy_logits.argmax())]
     if tool:
         action = "clarify" if tool.source == "clarification" else "inform"
+    if indic_code is not None:
+        action = "inform"
     if routing and question != message:
         # Emotion telemetry describes the user's wording, not the topic prototype.
         raw = torch.tensor([encode_message(model, tok, message)])
@@ -347,11 +420,18 @@ def respond(message, previous, hidden, records, alpha, variant):
     current = cognitive(e[0].tolist(), previous["step"] + 1, action, stimulus)
     if tool:
         reply = tool.text
+    elif indic_code is not None:
+        reply = model.indic.reply(indic_code)
     elif code is not None:
         # Each selected variant decodes deterministically.
         condition = model.router["codes"][code].unsqueeze(0)
         tokens = model.generate(
-            [4], condition, tok.get_vocab_size(), penalty=0, reuse_prefix=True
+            [4],
+            condition,
+            tok.get_vocab_size(),
+            penalty=0,
+            reuse_prefix=True,
+            length=meta.get("decode_limit", 32),
         )
         reply = tok.decode(tokens).strip()
     elif not variant and getattr(model, "pending", None) is not None:
@@ -378,7 +458,7 @@ def respond(message, previous, hidden, records, alpha, variant):
         response=reply,
         routing=routing,
         source=tool.source if tool else "decoder",
-        reference=tool.reference if tool else None,
+        reference=tool.reference if tool else reading,
         subject=tool.subject if tool else subject,
         user_emotion=vector(u.sigmoid()[0].tolist()),
         state=current["affect"],
