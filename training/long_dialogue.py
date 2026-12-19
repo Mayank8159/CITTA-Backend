@@ -31,11 +31,28 @@ def scenarios():
         ]
 
 
-def measure(client, _):
+def transfers():
+    """Different topic order, wording and arithmetic interruption."""
+    for i, (a, _, _, opener) in enumerate(NAMES):
+        b, y, *_ = NAMES[(i + 5) % len(NAMES)]
+        c, z, *_ = NAMES[(i + 9) % len(NAMES)]
+        yield [
+            ("open", opener, a),
+            ("detail", "Could you illustrate that?", a),
+            ("switch", f"Can we talk about {y}?", b),
+            ("detail", "Can you show me a concrete example?", b),
+            ("math", "14 + 7", "21"),
+            ("switch", f"Explain {z} to me.", c),
+            ("detail", "What does that look like in practice?", c),
+            ("recall", "What was our first topic?", a),
+        ]
+
+
+def measure(client, suite):
     phases = {}
     complete = 0
     failures = []
-    for index, case in enumerate(scenarios()):
+    for index, case in enumerate(suite()):
         replies = dialogue(client, [q for _, q, _ in case])
         passed = True
         for step, ((phase, prompt, expected), reply) in enumerate(
@@ -80,8 +97,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folders", nargs="+", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--transfer", action="store_true")
     args = parser.parse_args()
-    reports = [evaluate(folder, scorer=measure) for folder in args.folders]
+    reports = [
+        evaluate(folder, transfers if args.transfer else scenarios, scorer=measure)
+        for folder in args.folders
+    ]
     for r in reports:
         print(r["version"], r["phases"], r["complete"])
     args.out.write_text(json.dumps(reports, indent=2))

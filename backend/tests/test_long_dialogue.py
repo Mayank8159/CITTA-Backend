@@ -55,3 +55,18 @@ def test_explicit_corrections_use_only_known_topics():
     )
     for q in ("I meant memory not memory", "I meant train tickets not tokens"):
         assert resolve(ROUTER, q, [], 0)[2].source == "clarification"
+
+
+def test_example_context_preserves_answer_and_legacy_records():
+    from backend.app.followups import example_context
+
+    question = "No, I meant focus, not memory."
+    text = question + " Try one task."
+    rows = records_for("focus")
+    rows[0]["description"] = text
+    cue = "example explain focus"
+    assert example_context(cue, text, rows) == text
+    rows[0]["question_length"] = len(question)
+    assert example_context(cue, text, rows) == "explain focus Try one task."
+    assert example_context("another explain focus", text, rows) == text
+    assert example_context(cue, "different answer", rows) == "different answer"

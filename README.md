@@ -8,6 +8,8 @@ CITTA is an experimental conversational AI backend built with FastAPI and PyTorc
 
 ## Project status
 
+Small passed [24 scripted conversations](docs/LONG_CONVERSATIONS.md#topic-drift-after-staging) locally after the topic drift fix. The [readiness review](docs/SMALL_READINESS.md) found 3/12 complete dialogues with new wording and 864 successful local HTTP chats. Nano remains live.
+
 [Small passed private Sydney staging](docs/SMALL_STAGING.md). Temporary resources have been removed. Nano remains live.
 
 [Long conversation results and deployment checks](docs/LONG_CONVERSATIONS.md) cover 12-turn dialogues and a 63-turn local container probe.

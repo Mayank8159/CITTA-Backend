@@ -254,6 +254,7 @@ def chat(b: Chat, d: DB, request: Request):
             session_id=s["id"],
             title=b.message[:42],
             description=b.message + " " + reply["response"],
+            question_length=len(b.message),
             kind="episodic",
             subject=reply.get("subject"),
             calculation=stored_result(reply),

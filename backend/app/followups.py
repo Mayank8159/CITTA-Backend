@@ -58,3 +58,15 @@ def detail_request(message):
         )
         or ("more" in tokens and "tell" in tokens)
     )
+
+
+def example_context(cue, context, records):
+    """Normalize only the question preceding a first example, keeping the answer."""
+    if cue.startswith("example "):
+        for record in records:
+            if record.get("session_id") and record.get("kind") == "episodic":
+                length = record.get("question_length")
+                if length and record["description"] == context:
+                    return cue.removeprefix("example ") + context[length:]
+                break
+    return context

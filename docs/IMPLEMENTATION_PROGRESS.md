@@ -1,3 +1,7 @@
+# Topic drift after staging
+
+Small passed [24 scripted conversations](LONG_CONVERSATIONS.md#topic-drift-after-staging) locally after the topic drift fix. The [readiness review](SMALL_READINESS.md) found 3/12 complete dialogues with new wording and 864 successful local HTTP chats. Nano remains live.
+
 # Small private staging
 
 Read the [managed test results, cleanup and promotion decision](SMALL_STAGING.md).

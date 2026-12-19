@@ -216,15 +216,22 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("folders", nargs="+", type=Path)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--natural", action="store_true")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--natural", action="store_true")
+    group.add_argument("--blind", action="store_true")
+    group.add_argument("--reserved", action="store_true")
     args = p.parse_args()
-    from training import natural_cases
+    from training import blind_cases, natural_cases, reserved_cases
 
     suite = (
         (natural_cases.DIALOGUES, natural_cases.OUTSIDE)
         if args.natural
         else (DIALOGUES, OUTSIDE)
     )
+    if args.blind:
+        suite = (blind_cases.DIALOGUES, blind_cases.OUTSIDE)
+    if args.reserved:
+        suite = (reserved_cases.DIALOGUES, reserved_cases.OUTSIDE)
     reports = []
     for folder in args.folders:
         report = evaluate(folder, suite=suite, scorer=measure)

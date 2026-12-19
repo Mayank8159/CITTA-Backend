@@ -1,0 +1,51 @@
+[
+  {
+    "version": "3a4c07f31a835d9d",
+    "phases": {
+      "open": {
+        "total": 12,
+        "passed": 12
+      },
+      "detail": {
+        "total": 36,
+        "passed": 33
+      },
+      "switch": {
+        "total": 24,
+        "passed": 24
+      },
+      "math": {
+        "total": 12,
+        "passed": 12
+      },
+      "recall": {
+        "total": 12,
+        "passed": 12
+      }
+    },
+    "complete": 10,
+    "failures": [
+      {
+        "case": 8,
+        "step": 2,
+        "prompt": "Could you illustrate that?",
+        "expected": "focus",
+        "actual": "For example, a long word may split into several tokens."
+      },
+      {
+        "case": 8,
+        "step": 4,
+        "prompt": "Can you show me a concrete example?",
+        "expected": "affect",
+        "actual": "For example, a sound arises and gradually fades away."
+      },
+      {
+        "case": 9,
+        "step": 4,
+        "prompt": "Can you show me a concrete example?",
+        "expected": "attention",
+        "actual": "Impermanence means that things change over time."
+      }
+    ]
+  }
+]

@@ -1,0 +1,103 @@
+"""Frozen evaluation only. Keep these prompts out of training and tuning."""
+
+DIALOGUES = [
+    (
+        "memory",
+        "How can a bot remember something from several turns back?",
+        "Could you make that less abstract?",
+        "privacy",
+        "Who can read what I typed in this chat?",
+    ),
+    (
+        "privacy",
+        "Is our conversation saved after I close this window?",
+        "What would that look like in practice?",
+        "feedback",
+        "What is the point of giving an answer a thumbs down?",
+    ),
+    (
+        "feedback",
+        "Where do my thumbs up and down go?",
+        "Can you give a real world example?",
+        "learning",
+        "How does an AI get better from its mistakes?",
+    ),
+    (
+        "learning",
+        "How do training samples change a neural network?",
+        "Put that in concrete terms please.",
+        "attention",
+        "How does a transformer decide which words to weigh heavily?",
+    ),
+    (
+        "attention",
+        "What is the attention mechanism doing with my sentence?",
+        "Could you walk me through an example?",
+        "token",
+        "How is a sentence chopped up for a language model?",
+    ),
+    (
+        "token",
+        "Why might one word use several tokens in an LLM?",
+        "Can I see an illustration?",
+        "code",
+        "My Python script keeps failing. How do I track down the bug?",
+    ),
+    (
+        "code",
+        "How would you narrow down the cause of a software bug?",
+        "Show me how that works.",
+        "planning",
+        "How can I split a big project into manageable pieces?",
+    ),
+    (
+        "planning",
+        "How do I get from a vague goal to an action plan?",
+        "Could you sketch an example?",
+        "focus",
+        "How do I stay on task when my phone keeps distracting me?",
+    ),
+    (
+        "focus",
+        "I keep losing concentration while I work. Any tips?",
+        "Can you be more specific?",
+        "study",
+        "How can I revise effectively for finals?",
+    ),
+    (
+        "study",
+        "What is an effective way to prepare for a quiz?",
+        "Could you expand on this idea?",
+        "impermanence",
+        "What is meant by the idea that nothing lasts forever?",
+    ),
+    (
+        "impermanence",
+        "Could you explain impermanence without using philosophical jargon?",
+        "Give me an everyday illustration.",
+        "affect",
+        "How do you represent an emotional state internally?",
+    ),
+    (
+        "affect",
+        "What does affect mean in an artificial mind?",
+        "What might that look like?",
+        "memory",
+        "How is information from earlier messages retained?",
+    ),
+]
+
+OUTSIDE = [
+    "Which memory card will fit my old digital camera?",
+    "How do I get feedback out of a guitar amplifier?",
+    "How do I focus a pair of binoculars?",
+    "Can you check the tracking code for my package?",
+    "How many arcade tokens do I need for a game?",
+    "When will the next train leave platform nine?",
+    "How do I prune a pear tree?",
+    "What is the best way to wash linen?",
+    "Can you draft a wedding invitation in Italian?",
+    "How long does paint take to dry?",
+    "Which chess opening should I study against the Sicilian?",
+    "Does the moon affect ocean tides?",
+]

@@ -3,7 +3,7 @@ import torch
 
 from backend.app.model import MindMomentEngine, profiles
 from backend.app.relevance import words
-from training import natural_cases
+from training import blind_cases, natural_cases
 from training.dialogues import dialogues
 from training.diversity import sequences
 from training.episodes import episodes, extra_training
@@ -47,13 +47,24 @@ def test_projection_and_decoding(profile):
 
 @pytest.mark.parametrize(
     "dialogues_to_test, outside",
-    [(DIALOGUES, OUTSIDE), (natural_cases.DIALOGUES, natural_cases.OUTSIDE)],
+    [
+        (DIALOGUES, OUTSIDE),
+        (natural_cases.DIALOGUES, natural_cases.OUTSIDE),
+        (blind_cases.DIALOGUES, blind_cases.OUTSIDE),
+    ],
 )
 def test_readiness_prompts_are_separate(dialogues_to_test, outside):
     seen = {q for q, _ in natural_examples()}
     seen.update(r["q"] for r in dialogues() if r["split"] == "train")
     for source in (episodes("train"), extra_training(), sequences("train")):
         seen.update(t["q"] for item in source for t in item["turns"])
+    if dialogues_to_test is blind_cases.DIALOGUES:
+        seen.update(OUTSIDE + natural_cases.OUTSIDE)
+        seen.update(
+            q
+            for _, a, b, _, c in DIALOGUES + natural_cases.DIALOGUES
+            for q in (a, b, c)
+        )
     held = [q for _, a, b, _, c in dialogues_to_test for q in (a, b, c)] + outside
 
     def normalize(text):

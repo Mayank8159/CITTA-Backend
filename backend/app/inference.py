@@ -10,7 +10,7 @@ from fastapi import HTTPException
 from tokenizers import Tokenizer
 
 from .calculator import calculate
-from .followups import detail_request, followup_prompt
+from .followups import detail_request, example_context, followup_prompt
 from .knowledge import Answer, facts, recall, relevance, terms
 from .model import MindMomentEngine, actions, keys, presets
 from .references import resolve
@@ -205,10 +205,11 @@ def respond(message, previous, hidden, records, alpha, variant):
                     )
                 elif cue:
                     question = cue
+                    context = example_context(cue, context, records)
         else:
             question, routing = route(model.router, message, records)
     # A named switch should not inject an unrelated retrieved answer into the
-    # decoder. Keep the recurrent state and retain history for later references.
+    # decoder. Start a new topical state while retaining affect and history.
     if meta.get("example_topics") and routing and routing["decision"] == "matched":
         recent_topic = next(
             (
@@ -220,6 +221,8 @@ def respond(message, previous, hidden, records, alpha, variant):
         )
         if routing["intent"] != recent_topic:
             context = ""
+            if routing["intent"] in meta["example_topics"]:
+                hidden = None
     prompt = encode_message(model, tok, question)
     memory = tok.encode(context).ids[: model.limit] if context else []
     c, h, e, u, i, policy_logits, f = model.moment(
