@@ -1,0 +1,50 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Private CITTA Small staging for direct authenticated Lambda invocation
+Parameters:
+  Image:
+    Type: String
+    AllowedPattern: '[0-9]{12}\.dkr\.ecr\.ap-southeast-2\.amazonaws\.com/citta-small-stage-[a-f0-9]{8}@sha256:[a-f0-9]{64}'
+  ProbeToken:
+    Type: String
+    NoEcho: true
+    MinLength: 40
+    MaxLength: 80
+    AllowedPattern: '[A-Za-z0-9_-]+'
+Resources:
+  StageState:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: owner, AttributeType: S}]
+      KeySchema: [{AttributeName: owner, KeyType: HASH}]
+  StageInference:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      ImageUri: !Ref Image
+      Architectures: [x86_64]
+      MemorySize: 1024
+      Timeout: 24
+      AutoPublishAlias: candidate
+      Environment:
+        Variables:
+          CITTA_THREADS: '1'
+          CITTA_TABLE: !Ref StageState
+          CITTA_TOKENS: !Ref ProbeToken
+          CITTA_ORIGINS: https://citta-rose.vercel.app
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:PutItem]
+              Resource: !GetAtt StageState.Arn
+  StageLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${StageInference}'
+      RetentionInDays: 1
+Outputs:
+  Function:
+    Value: !Ref StageInference
+  Table:
+    Value: !Ref StageState

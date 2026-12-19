@@ -257,6 +257,7 @@ def chat(b: Chat, d: DB, request: Request):
             kind="episodic",
             subject=reply.get("subject"),
             calculation=stored_result(reply),
+            step=reply["transition_id"],
             choices=routing.get("choices"),
             offered_topic=routing.get("intent") if reply["source"] == "recap" else None,
             intent=routing.get("intent")

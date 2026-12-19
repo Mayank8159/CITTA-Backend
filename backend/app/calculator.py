@@ -88,7 +88,7 @@ def stored_result(reply):
     return None
 
 
-def _chain(expr, records):
+def _chain(expr, records, step):
     parts = re.split(r"\s*,\s*(?:then )?|\s+then\s+", expr)
     start = re.fullmatch(rf"start with ({_LITERAL})", parts[0])
     if start:
@@ -112,7 +112,7 @@ def _chain(expr, records):
             {},
         )
         prior = latest.get("calculation")
-        if not prior:
+        if not prior or (step is not None and latest.get("step") != step):
             return "Calculator · Please give me a starting number."
         value = Fraction(prior)
     steps = []
@@ -135,7 +135,7 @@ def _chain(expr, records):
     return "\n".join(steps + [f"Calculator · {value}"])
 
 
-def calculate(message: str, records=()) -> str | None:
+def calculate(message: str, records=(), step=None) -> str | None:
     if len(message) > 160:
         return None
     expr = re.sub(
@@ -150,7 +150,7 @@ def calculate(message: str, records=()) -> str | None:
     expr = re.sub(r"\b[a-z]+\b", lambda m: NUMBER_WORDS.get(m[0], m[0]), expr)
     if expr.startswith(("start with ", "add ", "subtract ", "multiply ", "divide ")):
         try:
-            return _chain(" ".join(expr.split()), records)
+            return _chain(" ".join(expr.split()), records, step)
         except ZeroDivisionError:
             return "Calculator · Division by zero is undefined."
         except ValueError:

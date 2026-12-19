@@ -50,6 +50,18 @@ _OTHER_SENSES = {
 }
 
 
+_OUTSIDE_DOMAINS = {
+    "token": {"locker", "arcade", "game", "vending", "coin", "casino", "fare"},
+    "planning": {"bus", "railway", "ferry", "train", "flights", "flight", "metro"},
+    "study": {"abroad", "visa", "tuition", "scholarship", "admissions"},
+}
+_QUESTION_FRAME = re.compile(
+    r"^(?:(?:what is|explain) the (?:purpose|meaning|role) of "
+    r"|(?:how (?:do|can|should) i|where (?:do|can|should) i) "
+    r"(?:start|begin|deal|cope) with (?:an? )?)"
+)
+
+
 def previous_topic(records):
     """Records are newest first and already filtered to the current session."""
     current = None
@@ -79,6 +91,9 @@ def route(router, text, records=()):
             intent="clarify", decision="clarification"
         )
     normalized = _TRANSITION.sub("", normalized)
+    natural = router.get("natural_followups", False)
+    if natural:
+        normalized = _QUESTION_FRAME.sub("", normalized)
     # Isolate the subject of an explicit correction or topic change.
     subject = re.sub(
         r"^(?:(?:sorry|no|actually|now|please|well|next|so)\s+)*"
@@ -109,6 +124,8 @@ def route(router, text, records=()):
     if tokens & {"this", "that", "it", "those"} and not content:
         topic = "clarify"
     elif tokens.intersection(_OTHER_SENSES.get(topic, ())):
+        topic = "unknown"
+    elif natural and tokens.intersection(_OUTSIDE_DOMAINS.get(topic, ())):
         topic = "unknown"
     elif content and (not known or len(known) / len(content) < 0.5):
         topic = "unknown"

@@ -1,0 +1,199 @@
+[
+  {
+    "version": "831aa1b130d8ca71",
+    "phases": {
+      "open": {
+        "total": 12,
+        "passed": 12
+      },
+      "detail": {
+        "total": 36,
+        "passed": 28
+      },
+      "switch": {
+        "total": 24,
+        "passed": 23
+      },
+      "correct": {
+        "total": 12,
+        "passed": 11
+      },
+      "math": {
+        "total": 24,
+        "passed": 24
+      },
+      "recall": {
+        "total": 36,
+        "passed": 36
+      }
+    },
+    "complete": 5,
+    "failures": [
+      {
+        "case": 0,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "planning",
+        "actual": "For example, a sound arises and gradually fades away."
+      },
+      {
+        "case": 0,
+        "step": 8,
+        "prompt": "Let's talk about debugging",
+        "expected": "code",
+        "actual": "Memory keeps information available for later use."
+      },
+      {
+        "case": 0,
+        "step": 9,
+        "prompt": "Tell me a little more.",
+        "expected": "code",
+        "actual": "For example, a previous message can help explain a follow-up."
+      },
+      {
+        "case": 1,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "focus",
+        "actual": "For example, a sound arises and gradually fades away."
+      },
+      {
+        "case": 2,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "privacy",
+        "actual": "For example, a pronoun can draw attention to an earlier noun."
+      },
+      {
+        "case": 3,
+        "step": 4,
+        "prompt": "No, I meant debugging, not study tips.",
+        "expected": "code",
+        "actual": "Memory keeps information available for later use."
+      },
+      {
+        "case": 3,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "code",
+        "actual": "For example, a previous message can help explain a follow-up."
+      },
+      {
+        "case": 7,
+        "step": 2,
+        "prompt": "Can you give me a practical example?",
+        "expected": "planning",
+        "actual": "For example, a pronoun can draw attention to an earlier noun."
+      },
+      {
+        "case": 9,
+        "step": 9,
+        "prompt": "Tell me a little more.",
+        "expected": "planning",
+        "actual": "For example, a pronoun can draw attention to an earlier noun."
+      },
+      {
+        "case": 11,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "study",
+        "actual": "Try to isolate the first line where the result differs from what you expect."
+      }
+    ]
+  },
+  {
+    "version": "3a4c07f31a835d9d",
+    "phases": {
+      "open": {
+        "total": 12,
+        "passed": 12
+      },
+      "detail": {
+        "total": 36,
+        "passed": 31
+      },
+      "switch": {
+        "total": 24,
+        "passed": 20
+      },
+      "correct": {
+        "total": 12,
+        "passed": 12
+      },
+      "math": {
+        "total": 24,
+        "passed": 24
+      },
+      "recall": {
+        "total": 36,
+        "passed": 36
+      }
+    },
+    "complete": 5,
+    "failures": [
+      {
+        "case": 0,
+        "step": 3,
+        "prompt": "Now tell me about learning",
+        "expected": "learning",
+        "actual": "A rating can help identify an answer to review."
+      },
+      {
+        "case": 1,
+        "step": 8,
+        "prompt": "Let's talk about feedback",
+        "expected": "feedback",
+        "actual": "Learning adjusts a model using examples and feedback."
+      },
+      {
+        "case": 1,
+        "step": 9,
+        "prompt": "Tell me a little more.",
+        "expected": "feedback",
+        "actual": "For example, a prediction error can guide a weight update."
+      },
+      {
+        "case": 3,
+        "step": 8,
+        "prompt": "Let's talk about affect",
+        "expected": "affect",
+        "actual": "Impermanence means that things change over time."
+      },
+      {
+        "case": 3,
+        "step": 9,
+        "prompt": "Tell me a little more.",
+        "expected": "affect",
+        "actual": "For example, a sound arises and gradually fades away."
+      },
+      {
+        "case": 4,
+        "step": 9,
+        "prompt": "Tell me a little more.",
+        "expected": "attention",
+        "actual": "Impermanence means that things change over time."
+      },
+      {
+        "case": 6,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "affect",
+        "actual": "For example, a pronoun can draw attention to an earlier noun."
+      },
+      {
+        "case": 8,
+        "step": 2,
+        "prompt": "Can you give me a practical example?",
+        "expected": "focus",
+        "actual": "For example, a prediction error can guide a weight update."
+      },
+      {
+        "case": 11,
+        "step": 3,
+        "prompt": "Now tell me about attention",
+        "expected": "attention",
+        "actual": "I am CITTA, a small experimental language model."
+      }
+    ]
+  }
+]

@@ -32,3 +32,26 @@ Session turns now include an optional intent label in episodic memory. The resol
 In local routed builds, a supported choice such as "Explain memory or attention" returns source `clarification` and ordered intent IDs in `routing.choices`. In the same session, "the latter" selects attention. An ordinal selection applies only to the most recent retained session turn. User-created notes cannot supply options.
 
 "What were we discussing before this?" looks for a previous distinct supported topic. A successful reply uses source `recap` and offers to return to that topic. "Yes please" accepts the most recent offer. This feature summarizes the classified topic only. It does not quote earlier messages. A missing reference prompts clarification. Memory records may now include `choices` and `offered_topic`.
+
+## Ordered arithmetic
+
+Use a starting number and up to six operations in a message of up to 160 characters. Separate operations with commas or "then". They run left to right. Ordinary expressions still follow operator precedence.
+
+| User message in the same session | Final result |
+| --- | --- |
+| Start with 12, add 3, then multiply by 2 | 30 |
+| Divide that by 4 | 15/2 |
+| Subtract 2 from that | 11/2 |
+
+The response has source `calculator` and includes the intermediate equations. The latest session memory record can include `step` and `calculation`. A reference requires the immediately preceding successful numeric result in the same session. An intervening chat, deleting that record or clearing memory prevents reuse. Failed calculations do not supply a new number.
+## Conversational follow-ups
+
+The local v3 classifier exports recognize additional short requests for examples and explanations. They use the latest retained session turn when it contains a recognized intent and the expected step. For example, "Could you give a practical illustration?" can follow a question about attention. A missing reference, a cleared memory or a preceding calculator result prompts clarification for this form. A named subject such as "Tell me more about privacy" goes through intent classification.
+
+## Longer conversations
+
+The local backend recognizes explicit corrections such as "I meant attention, not memory." It can answer "What was our first topic?", "Which topic came after attention?" and "What did we discuss before planning?" using retained topic labels. A successful lookup returns source `recap` with the selected intent in `routing.intent`. The user can accept the offer to return to that topic on the next turn.
+
+Positions one through five count changes between recognized subjects. Repeated labels, generic follow-ups, recaps and calculator turns do not advance the topic count. The record of a correction retains both the prior and corrected subjects in chronological order. Requests relative to a subject mentioned in multiple separate segments require clarification.
+
+The session view shows at most 24 turns. Ordered recall uses the existing limit of 60 memory records shared across an owner's sessions and notes. It requires a continuous history starting at step one. Eviction, deletion, legacy records without step numbers or a missing subject can lead to clarification. This is a topic index, not a permanent transcript.

@@ -1,0 +1,69 @@
+[
+  {
+    "version": "3a4c07f31a835d9d",
+    "phases": {
+      "open": {
+        "total": 12,
+        "passed": 12
+      },
+      "detail": {
+        "total": 36,
+        "passed": 32
+      },
+      "switch": {
+        "total": 24,
+        "passed": 23
+      },
+      "correct": {
+        "total": 12,
+        "passed": 12
+      },
+      "math": {
+        "total": 24,
+        "passed": 24
+      },
+      "recall": {
+        "total": 36,
+        "passed": 36
+      }
+    },
+    "complete": 8,
+    "failures": [
+      {
+        "case": 1,
+        "step": 8,
+        "prompt": "Let's talk about feedback",
+        "expected": "feedback",
+        "actual": "Learning adjusts a model using examples and feedback."
+      },
+      {
+        "case": 1,
+        "step": 9,
+        "prompt": "Tell me a little more.",
+        "expected": "feedback",
+        "actual": "For example, a prediction error can guide a weight update."
+      },
+      {
+        "case": 4,
+        "step": 9,
+        "prompt": "Tell me a little more.",
+        "expected": "attention",
+        "actual": "Impermanence means that things change over time."
+      },
+      {
+        "case": 6,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "affect",
+        "actual": "For example, a pronoun can draw attention to an earlier noun."
+      },
+      {
+        "case": 8,
+        "step": 2,
+        "prompt": "Can you give me a practical example?",
+        "expected": "focus",
+        "actual": "For example, a prediction error can guide a weight update."
+      }
+    ]
+  }
+]

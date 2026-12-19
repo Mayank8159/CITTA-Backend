@@ -53,6 +53,7 @@ class MindMomentEngine(nn.Module):
     ):
         super().__init__()
         v, d, n, a, self.limit = profiles[profile]
+        self.fast_greedy = profile == "small"
         self.mode = mode
         self.encoded_prompt = encoded_prompt
         self.emb = nn.Embedding(v, d, padding_idx=0)
@@ -110,6 +111,19 @@ class MindMomentEngine(nn.Module):
             + condition[:, None]
         )
 
+    def last_logits(self, x, condition, vocab):
+        """Attend to the full prefix but project only its final position."""
+        h = (
+            self.emb(x)
+            + self.pos(torch.arange(x.size(1), device=x.device))
+            + condition[:, None]
+        )
+        for layer in self.decoder:
+            if isinstance(layer, nn.Linear):
+                return F.linear(h[:, -1], layer.weight[:vocab], layer.bias[:vocab])
+            h = layer(h)
+        raise RuntimeError("Missing vocabulary projection")
+
     @torch.no_grad()
     def generate(
         self,
@@ -127,20 +141,28 @@ class MindMomentEngine(nn.Module):
         result = []
         for _ in range(length):
             x = torch.tensor([(prompt + result)[-self.limit :]], device=c.device)
-            z = self(x, c)[0, -1, :vocab].clone()
+            fast = self.fast_greedy and not self.training and not temperature
+            z = (
+                self.last_logits(x, c, vocab)[0]
+                if fast
+                else self(x, c)[0, -1, :vocab].clone()
+            )
             z[:2] = -torch.inf
             z[3:5] = -torch.inf
             if not result:
                 z[2] = -torch.inf
             z[result] -= penalty
             values, ids = z.topk(min(k, len(z)))
-            probs = (values / max(0.001, temperature)).softmax(0)
-            probs[probs.cumsum(0) - probs >= top_p] = 0
-            token = int(
-                ids[torch.multinomial(probs, 1, generator=rng).item()]
-                if temperature
-                else ids[0]
-            )
+            if fast:
+                token = int(ids[0])
+            else:
+                probs = (values / max(0.001, temperature)).softmax(0)
+                probs[probs.cumsum(0) - probs >= top_p] = 0
+                token = int(
+                    ids[torch.multinomial(probs, 1, generator=rng).item()]
+                    if temperature
+                    else ids[0]
+                )
             if token == 2:
                 break
             result.append(token)

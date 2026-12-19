@@ -1,3 +1,19 @@
+# Longer conversations and deployment checks
+
+See [the Small candidate report](LONG_CONVERSATIONS.md).
+
+# Conversational language milestone
+
+See the [initial comparison and follow-up regressions](NATURAL_LANGUAGE.md).
+
+# Small readiness review
+
+See the [new dialogue checks and paired CPU benchmark](READINESS.md).
+
+# Small response diversity and arithmetic
+
+See [training, comparisons and limitations](RESPONSE_DIVERSITY.md).
+
 # Clarification and intent classification
 
 See [the local classifier comparison and clarification results](CLARIFICATION.md).

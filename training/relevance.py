@@ -13,6 +13,7 @@ from sklearn.linear_model import LogisticRegression
 from backend.app.inference import digest
 from backend.app.relevance import features
 from training.cli import save
+from training.natural_data import natural_examples
 from training.relevance_data import FACTS, examples, expanded_examples
 
 
@@ -35,7 +36,7 @@ def fit(rows):
     )
 
 
-def export(base, out, expanded=False):
+def export(base, out, expanded=False, natural=False):
     checksum = digest(base / "model.pt")
     if checksum != (base / "sha256").read_text().strip():
         raise ValueError("Parent checksum mismatch")
@@ -43,13 +44,23 @@ def export(base, out, expanded=False):
     if (
         not state.get("focused")
         or state["tokenizer"] != digest(base / "tokenizer.json")
-        or "router" in state
+        or ("router" in state and not natural)
     ):
         raise ValueError(
             "Expected a focused dialogue checkpoint and matching tokenizer"
         )
-    rows = expanded_examples() if expanded else examples()
+    if natural and expanded:
+        raise ValueError("Choose one classifier version")
+    rows = (
+        natural_examples()
+        if natural
+        else expanded_examples()
+        if expanded
+        else examples()
+    )
     router = fit(rows)
+    if natural:
+        router["natural_followups"] = True
     data = json.dumps(rows, ensure_ascii=False).encode()
     metadata = dict(
         parent=checksum,
@@ -61,8 +72,12 @@ def export(base, out, expanded=False):
     state.update(router=router, relevance=metadata)
     manifest = json.loads((base / "manifest.json").read_text())
     manifest["relevance"] = dict(
-        name="citta-intents-v2" if expanded else "citta-intents-v1",
-        source="training/relevance_data.py",
+        name="citta-intents-v3"
+        if natural
+        else "citta-intents-v2"
+        if expanded
+        else "citta-intents-v1",
+        source="training/natural_data.py" if natural else "training/relevance_data.py",
         synthetic=True,
         **metadata,
     )
@@ -79,5 +94,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--base", type=Path, default=Path("runs/focused"))
     p.add_argument("--out", type=Path, default=Path("runs/relevance"))
-    p.add_argument("--expanded", action="store_true")
+    version = p.add_mutually_exclusive_group()
+    version.add_argument("--expanded", action="store_true")
+    version.add_argument("--natural", action="store_true")
     export(**vars(p.parse_args()))

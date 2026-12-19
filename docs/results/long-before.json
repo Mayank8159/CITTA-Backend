@@ -1,0 +1,969 @@
+[
+  {
+    "version": "831aa1b130d8ca71",
+    "phases": {
+      "open": {
+        "total": 12,
+        "passed": 12
+      },
+      "detail": {
+        "total": 36,
+        "passed": 22
+      },
+      "switch": {
+        "total": 24,
+        "passed": 23
+      },
+      "correct": {
+        "total": 12,
+        "passed": 1
+      },
+      "math": {
+        "total": 24,
+        "passed": 24
+      },
+      "recall": {
+        "total": 36,
+        "passed": 0
+      }
+    },
+    "complete": 0,
+    "failures": [
+      {
+        "case": 0,
+        "step": 4,
+        "prompt": "No, I meant planning, not learning.",
+        "expected": "planning",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 0,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "planning",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 0,
+        "step": 8,
+        "prompt": "Let's talk about debugging",
+        "expected": "code",
+        "actual": "Memory keeps information available for later use."
+      },
+      {
+        "case": 0,
+        "step": 9,
+        "prompt": "Tell me a little more.",
+        "expected": "code",
+        "actual": "For example, a previous message can help explain a follow-up."
+      },
+      {
+        "case": 0,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "memory",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 0,
+        "step": 11,
+        "prompt": "Which topic came after planning?",
+        "expected": "code",
+        "actual": "Choose one priority and break it into small steps."
+      },
+      {
+        "case": 0,
+        "step": 12,
+        "prompt": "What did we discuss before debugging?",
+        "expected": "planning",
+        "actual": "Attention gives more weight to relevant parts of a message."
+      },
+      {
+        "case": 1,
+        "step": 4,
+        "prompt": "No, I meant focus, not tokens.",
+        "expected": "focus",
+        "actual": "A token is a piece of text processed by a model."
+      },
+      {
+        "case": 1,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "focus",
+        "actual": "For example, a long word may split into several tokens."
+      },
+      {
+        "case": 1,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "affect",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 1,
+        "step": 11,
+        "prompt": "Which topic came after focus?",
+        "expected": "feedback",
+        "actual": "Try one task for ten minutes with distractions out of reach."
+      },
+      {
+        "case": 1,
+        "step": 12,
+        "prompt": "What did we discuss before feedback?",
+        "expected": "focus",
+        "actual": "A rating records feedback for later review."
+      },
+      {
+        "case": 2,
+        "step": 4,
+        "prompt": "No, I meant privacy, not impermanence.",
+        "expected": "privacy",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 2,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "privacy",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 2,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "attention",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 2,
+        "step": 11,
+        "prompt": "Which topic came after privacy?",
+        "expected": "memory",
+        "actual": "This service stores chat history. Avoid sharing private details."
+      },
+      {
+        "case": 2,
+        "step": 12,
+        "prompt": "What did we discuss before memory?",
+        "expected": "privacy",
+        "actual": "Memory keeps information available for later use."
+      },
+      {
+        "case": 3,
+        "step": 4,
+        "prompt": "No, I meant debugging, not study tips.",
+        "expected": "code",
+        "actual": "Pick one topic and test yourself without looking at your notes."
+      },
+      {
+        "case": 3,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "learning",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 3,
+        "step": 11,
+        "prompt": "Which topic came after debugging?",
+        "expected": "affect",
+        "actual": "Memory keeps information available for later use."
+      },
+      {
+        "case": 3,
+        "step": 12,
+        "prompt": "What did we discuss before affect?",
+        "expected": "code",
+        "actual": "A token is a piece of text processed by a model."
+      },
+      {
+        "case": 4,
+        "step": 4,
+        "prompt": "No, I meant feedback, not planning.",
+        "expected": "feedback",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 4,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "feedback",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 4,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "token",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 4,
+        "step": 11,
+        "prompt": "Which topic came after feedback?",
+        "expected": "attention",
+        "actual": "A rating records feedback for later review."
+      },
+      {
+        "case": 4,
+        "step": 12,
+        "prompt": "What did we discuss before attention?",
+        "expected": "feedback",
+        "actual": "Attention gives more weight to relevant parts of a message."
+      },
+      {
+        "case": 5,
+        "step": 4,
+        "prompt": "No, I meant memory, not focus.",
+        "expected": "memory",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 5,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "memory",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 5,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "impermanence",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 5,
+        "step": 11,
+        "prompt": "Which topic came after memory?",
+        "expected": "learning",
+        "actual": "Memory keeps information available for later use."
+      },
+      {
+        "case": 5,
+        "step": 12,
+        "prompt": "What did we discuss before learning?",
+        "expected": "memory",
+        "actual": "Learning adjusts a model using examples and feedback."
+      },
+      {
+        "case": 6,
+        "step": 4,
+        "prompt": "No, I meant affect, not privacy.",
+        "expected": "affect",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 6,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "affect",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 6,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "study",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 6,
+        "step": 11,
+        "prompt": "Which topic came after affect?",
+        "expected": "token",
+        "actual": "Affect is a changing pattern of emotional signals."
+      },
+      {
+        "case": 6,
+        "step": 12,
+        "prompt": "What did we discuss before tokens?",
+        "expected": "affect",
+        "actual": "A token is a piece of text processed by a model."
+      },
+      {
+        "case": 7,
+        "step": 2,
+        "prompt": "Can you give me a practical example?",
+        "expected": "planning",
+        "actual": "For example, a pronoun can draw attention to an earlier noun."
+      },
+      {
+        "case": 7,
+        "step": 4,
+        "prompt": "No, I meant attention, not debugging.",
+        "expected": "attention",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 7,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "attention",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 7,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "planning",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 7,
+        "step": 11,
+        "prompt": "Which topic came after attention?",
+        "expected": "impermanence",
+        "actual": "Attention gives more weight to relevant parts of a message."
+      },
+      {
+        "case": 7,
+        "step": 12,
+        "prompt": "What did we discuss before impermanence?",
+        "expected": "attention",
+        "actual": "Impermanence means that things change over time."
+      },
+      {
+        "case": 8,
+        "step": 4,
+        "prompt": "No, I meant learning, not feedback.",
+        "expected": "learning",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 8,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "learning",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 8,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "focus",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 8,
+        "step": 11,
+        "prompt": "Which topic came after learning?",
+        "expected": "study",
+        "actual": "Learning adjusts a model using examples and feedback."
+      },
+      {
+        "case": 8,
+        "step": 12,
+        "prompt": "What did we discuss before study tips?",
+        "expected": "learning",
+        "actual": "Pick one topic and test yourself without looking at your notes."
+      },
+      {
+        "case": 9,
+        "step": 4,
+        "prompt": "No, I meant tokens, not memory.",
+        "expected": "token",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 9,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "token",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 9,
+        "step": 9,
+        "prompt": "Tell me a little more.",
+        "expected": "planning",
+        "actual": "For example, a pronoun can draw attention to an earlier noun."
+      },
+      {
+        "case": 9,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "privacy",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 9,
+        "step": 11,
+        "prompt": "Which topic came after tokens?",
+        "expected": "planning",
+        "actual": "A token is a piece of text processed by a model."
+      },
+      {
+        "case": 9,
+        "step": 12,
+        "prompt": "What did we discuss before planning?",
+        "expected": "token",
+        "actual": "Choose one priority and break it into small steps."
+      },
+      {
+        "case": 10,
+        "step": 4,
+        "prompt": "No, I meant impermanence, not affect.",
+        "expected": "impermanence",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 10,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "impermanence",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 10,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "code",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 10,
+        "step": 11,
+        "prompt": "Which topic came after impermanence?",
+        "expected": "focus",
+        "actual": "Impermanence means that things change over time."
+      },
+      {
+        "case": 10,
+        "step": 12,
+        "prompt": "What did we discuss before focus?",
+        "expected": "impermanence",
+        "actual": "Try one task for ten minutes with distractions out of reach."
+      },
+      {
+        "case": 11,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "study",
+        "actual": "Try to isolate the first line where the result differs from what you expect."
+      },
+      {
+        "case": 11,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "feedback",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 11,
+        "step": 11,
+        "prompt": "Which topic came after study tips?",
+        "expected": "privacy",
+        "actual": "Pick one topic and test yourself without looking at your notes."
+      },
+      {
+        "case": 11,
+        "step": 12,
+        "prompt": "What did we discuss before privacy?",
+        "expected": "study",
+        "actual": "This service stores chat history. Avoid sharing private details."
+      }
+    ]
+  },
+  {
+    "version": "3a4c07f31a835d9d",
+    "phases": {
+      "open": {
+        "total": 12,
+        "passed": 12
+      },
+      "detail": {
+        "total": 36,
+        "passed": 20
+      },
+      "switch": {
+        "total": 24,
+        "passed": 20
+      },
+      "correct": {
+        "total": 12,
+        "passed": 1
+      },
+      "math": {
+        "total": 24,
+        "passed": 24
+      },
+      "recall": {
+        "total": 36,
+        "passed": 0
+      }
+    },
+    "complete": 0,
+    "failures": [
+      {
+        "case": 0,
+        "step": 3,
+        "prompt": "Now tell me about learning",
+        "expected": "learning",
+        "actual": "A rating can help identify an answer to review."
+      },
+      {
+        "case": 0,
+        "step": 4,
+        "prompt": "No, I meant planning, not learning.",
+        "expected": "planning",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 0,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "planning",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 0,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "memory",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 0,
+        "step": 11,
+        "prompt": "Which topic came after planning?",
+        "expected": "code",
+        "actual": "Choose one priority and break it into small steps."
+      },
+      {
+        "case": 0,
+        "step": 12,
+        "prompt": "What did we discuss before debugging?",
+        "expected": "planning",
+        "actual": "Start with the error message and a small example of the code."
+      },
+      {
+        "case": 1,
+        "step": 4,
+        "prompt": "No, I meant focus, not tokens.",
+        "expected": "focus",
+        "actual": "A token is a piece of text processed by a model."
+      },
+      {
+        "case": 1,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "focus",
+        "actual": "For example, a long word may split into several tokens."
+      },
+      {
+        "case": 1,
+        "step": 8,
+        "prompt": "Let's talk about feedback",
+        "expected": "feedback",
+        "actual": "Learning adjusts a model using examples and feedback."
+      },
+      {
+        "case": 1,
+        "step": 9,
+        "prompt": "Tell me a little more.",
+        "expected": "feedback",
+        "actual": "For example, a prediction error can guide a weight update."
+      },
+      {
+        "case": 1,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "affect",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 1,
+        "step": 11,
+        "prompt": "Which topic came after focus?",
+        "expected": "feedback",
+        "actual": "Try one task for ten minutes with distractions out of reach."
+      },
+      {
+        "case": 1,
+        "step": 12,
+        "prompt": "What did we discuss before feedback?",
+        "expected": "focus",
+        "actual": "A rating records feedback for later review."
+      },
+      {
+        "case": 2,
+        "step": 4,
+        "prompt": "No, I meant privacy, not impermanence.",
+        "expected": "privacy",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 2,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "privacy",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 2,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "attention",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 2,
+        "step": 11,
+        "prompt": "Which topic came after privacy?",
+        "expected": "memory",
+        "actual": "This service stores chat history. Avoid sharing private details."
+      },
+      {
+        "case": 2,
+        "step": 12,
+        "prompt": "What did we discuss before memory?",
+        "expected": "privacy",
+        "actual": "Memory keeps information available for later use."
+      },
+      {
+        "case": 3,
+        "step": 4,
+        "prompt": "No, I meant debugging, not study tips.",
+        "expected": "code",
+        "actual": "Try one task for ten minutes with distractions out of reach."
+      },
+      {
+        "case": 3,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "code",
+        "actual": "For example, put your phone away while you read one page."
+      },
+      {
+        "case": 3,
+        "step": 8,
+        "prompt": "Let's talk about affect",
+        "expected": "affect",
+        "actual": "Impermanence means that things change over time."
+      },
+      {
+        "case": 3,
+        "step": 9,
+        "prompt": "Tell me a little more.",
+        "expected": "affect",
+        "actual": "For example, a sound arises and gradually fades away."
+      },
+      {
+        "case": 3,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "learning",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 3,
+        "step": 11,
+        "prompt": "Which topic came after debugging?",
+        "expected": "affect",
+        "actual": "Start with the error message and a small example of the code."
+      },
+      {
+        "case": 3,
+        "step": 12,
+        "prompt": "What did we discuss before affect?",
+        "expected": "code",
+        "actual": "Affect is a changing pattern of emotional signals."
+      },
+      {
+        "case": 4,
+        "step": 4,
+        "prompt": "No, I meant feedback, not planning.",
+        "expected": "feedback",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 4,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "feedback",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 4,
+        "step": 9,
+        "prompt": "Tell me a little more.",
+        "expected": "attention",
+        "actual": "Impermanence means that things change over time."
+      },
+      {
+        "case": 4,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "token",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 4,
+        "step": 11,
+        "prompt": "Which topic came after feedback?",
+        "expected": "attention",
+        "actual": "A rating records feedback for later review."
+      },
+      {
+        "case": 4,
+        "step": 12,
+        "prompt": "What did we discuss before attention?",
+        "expected": "feedback",
+        "actual": "Attention gives more weight to relevant parts of a message."
+      },
+      {
+        "case": 5,
+        "step": 4,
+        "prompt": "No, I meant memory, not focus.",
+        "expected": "memory",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 5,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "memory",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 5,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "impermanence",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 5,
+        "step": 11,
+        "prompt": "Which topic came after memory?",
+        "expected": "learning",
+        "actual": "Memory keeps information available for later use."
+      },
+      {
+        "case": 5,
+        "step": 12,
+        "prompt": "What did we discuss before learning?",
+        "expected": "memory",
+        "actual": "Learning adjusts a model using examples and feedback."
+      },
+      {
+        "case": 6,
+        "step": 4,
+        "prompt": "No, I meant affect, not privacy.",
+        "expected": "affect",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 6,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "affect",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 6,
+        "step": 9,
+        "prompt": "Tell me a little more.",
+        "expected": "token",
+        "actual": "Impermanence means that things change over time."
+      },
+      {
+        "case": 6,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "study",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 6,
+        "step": 11,
+        "prompt": "Which topic came after affect?",
+        "expected": "token",
+        "actual": "Affect is a changing pattern of emotional signals."
+      },
+      {
+        "case": 6,
+        "step": 12,
+        "prompt": "What did we discuss before tokens?",
+        "expected": "affect",
+        "actual": "A token is a piece of text processed by a model."
+      },
+      {
+        "case": 7,
+        "step": 4,
+        "prompt": "No, I meant attention, not debugging.",
+        "expected": "attention",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 7,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "attention",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 7,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "planning",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 7,
+        "step": 11,
+        "prompt": "Which topic came after attention?",
+        "expected": "impermanence",
+        "actual": "Attention gives more weight to relevant parts of a message."
+      },
+      {
+        "case": 7,
+        "step": 12,
+        "prompt": "What did we discuss before impermanence?",
+        "expected": "attention",
+        "actual": "Impermanence means that things change over time."
+      },
+      {
+        "case": 8,
+        "step": 2,
+        "prompt": "Can you give me a practical example?",
+        "expected": "focus",
+        "actual": "For example, a prediction error can guide a weight update."
+      },
+      {
+        "case": 8,
+        "step": 4,
+        "prompt": "No, I meant learning, not feedback.",
+        "expected": "learning",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 8,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "learning",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 8,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "focus",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 8,
+        "step": 11,
+        "prompt": "Which topic came after learning?",
+        "expected": "study",
+        "actual": "Learning adjusts a model using examples and feedback."
+      },
+      {
+        "case": 8,
+        "step": 12,
+        "prompt": "What did we discuss before study tips?",
+        "expected": "learning",
+        "actual": "Try one task for ten minutes with distractions out of reach."
+      },
+      {
+        "case": 9,
+        "step": 4,
+        "prompt": "No, I meant tokens, not memory.",
+        "expected": "token",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 9,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "token",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 9,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "privacy",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 9,
+        "step": 11,
+        "prompt": "Which topic came after tokens?",
+        "expected": "planning",
+        "actual": "A token is a piece of text processed by a model."
+      },
+      {
+        "case": 9,
+        "step": 12,
+        "prompt": "What did we discuss before planning?",
+        "expected": "token",
+        "actual": "Choose one priority and break it into small steps."
+      },
+      {
+        "case": 10,
+        "step": 4,
+        "prompt": "No, I meant impermanence, not affect.",
+        "expected": "impermanence",
+        "actual": "Could you tell me what you mean?"
+      },
+      {
+        "case": 10,
+        "step": 5,
+        "prompt": "Show me one example of that.",
+        "expected": "impermanence",
+        "actual": "Which topic would you like me to explain further?"
+      },
+      {
+        "case": 10,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "code",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 10,
+        "step": 11,
+        "prompt": "Which topic came after impermanence?",
+        "expected": "focus",
+        "actual": "Impermanence means that things change over time."
+      },
+      {
+        "case": 10,
+        "step": 12,
+        "prompt": "What did we discuss before focus?",
+        "expected": "impermanence",
+        "actual": "Try one task for ten minutes with distractions out of reach."
+      },
+      {
+        "case": 11,
+        "step": 3,
+        "prompt": "Now tell me about attention",
+        "expected": "attention",
+        "actual": "I am CITTA, a small experimental language model."
+      },
+      {
+        "case": 11,
+        "step": 10,
+        "prompt": "What was our first topic?",
+        "expected": "feedback",
+        "actual": "I do not have enough information to know that."
+      },
+      {
+        "case": 11,
+        "step": 11,
+        "prompt": "Which topic came after study tips?",
+        "expected": "privacy",
+        "actual": "Try one task for ten minutes with distractions out of reach."
+      },
+      {
+        "case": 11,
+        "step": 12,
+        "prompt": "What did we discuss before privacy?",
+        "expected": "study",
+        "actual": "This service stores chat history. Avoid sharing private details."
+      }
+    ]
+  }
+]

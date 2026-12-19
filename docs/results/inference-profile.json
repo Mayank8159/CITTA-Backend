@@ -1,0 +1,42 @@
+[
+  {
+    "version": "8476fd2108e61616",
+    "threads": 1,
+    "torch_version": "2.16.0+cpu",
+    "parameters": 378071,
+    "checkpoint_bytes": 1722195,
+    "load_ms": 38.21470000548288,
+    "rss_bytes": 238419968,
+    "peak_working_set_bytes": 238551040,
+    "paired_requests": 64,
+    "reply_mismatches": 0,
+    "original": {
+      "median_ms": 11.31510001141578,
+      "p95_ms": 23.605900001712143
+    },
+    "optimized": {
+      "median_ms": 11.573649971978739,
+      "p95_ms": 24.08210001885891
+    }
+  },
+  {
+    "version": "c903c70557a5a0b2",
+    "threads": 1,
+    "torch_version": "2.16.0+cpu",
+    "parameters": 2025367,
+    "checkpoint_bytes": 8374939,
+    "load_ms": 59.63630002224818,
+    "rss_bytes": 247619584,
+    "peak_working_set_bytes": 250470400,
+    "paired_requests": 64,
+    "reply_mismatches": 0,
+    "original": {
+      "median_ms": 19.92629998130724,
+      "p95_ms": 34.9424000014551
+    },
+    "optimized": {
+      "median_ms": 14.737050019903108,
+      "p95_ms": 30.28569999150932
+    }
+  }
+]

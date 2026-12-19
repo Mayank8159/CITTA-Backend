@@ -1,0 +1,10 @@
+{
+  "version": "3a4c07f31a835d9d",
+  "profile": "small",
+  "startup_to_ready_s": 4.699,
+  "peak_rss_kib": 290352,
+  "turns": 63,
+  "expired": true,
+  "isolated": true,
+  "cleared": true
+}

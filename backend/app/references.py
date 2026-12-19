@@ -45,7 +45,53 @@ _RECAP = re.compile(
 )
 
 
-def resolve(router, message, records):
+_CORRECT = re.compile(
+    r"(?:(?:no|sorry|actually) )?(?:i meant|i mean|make that) (.+?) (?:not|instead of) (.+)"
+)
+_ORDINALS = ("first", "second", "third", "fourth", "fifth")
+_POSITION = re.compile(
+    r"(?:what|which) was (?:our|the|my) (first|second|third|fourth|fifth) (?:topic|subject)"
+)
+_RELATIVE = re.compile(
+    r"(?:what came|(?:what|which) (?:subject|topic) came|what did we (?:discuss|talk about)) "
+    r"(?:immediately |right )?(before|after) (.+)"
+)
+
+
+def topic_history(records, step):
+    """Return a contiguous topic timeline. Refuse to fill gaps from deleted turns."""
+    topics = []
+    for record in records:
+        if not record.get("session_id") or record.get("kind") != "episodic":
+            continue
+        if record.get("step") != step:
+            return []
+        step -= 1
+        topic = record.get("intent")
+        if record.get("offered_topic") or topic not in LABELS:
+            continue
+        if not topics or topics[-1] != topic:
+            topics.append(topic)
+    return list(reversed(topics)) if step == 0 else []
+
+
+def history_reference(text, records, step):
+    position = _POSITION.fullmatch(text)
+    relative = _RELATIVE.fullmatch(text)
+    if not (position or relative):
+        return None
+    topics = topic_history(records, step)
+    if position:
+        index = _ORDINALS.index(position[1])
+    else:
+        anchor = ALIASES.get(relative[2])
+        if topics.count(anchor) != 1:
+            return False
+        index = topics.index(anchor) + (1 if relative[1] == "after" else -1)
+    return topics[index] if 0 <= index < len(topics) else False
+
+
+def resolve(router, message, records, step=None):
     """Return a prompt, routing metadata and optional non-generative reply."""
     text = " ".join(words(message))
     anchors = router["anchors"]
@@ -55,6 +101,28 @@ def resolve(router, message, records):
             anchors["clarify"],
             dict(intent="clarify", decision="clarification", **metadata),
             Answer(reply, "clarification"),
+        )
+
+    correction = _CORRECT.fullmatch(text)
+    if correction:
+        intended, rejected = (ALIASES.get(t) for t in correction.groups())
+        if intended in anchors and intended != rejected:
+            return anchors[intended], dict(intent=intended, decision="matched"), None
+        return ask("Which topic should I use instead?")
+
+    reference = history_reference(text, records, step)
+    if reference is not None:
+        if not reference or reference not in anchors:
+            return ask(
+                "I can't identify a unique topic from the retained conversation. Which one did you mean?"
+            )
+        return (
+            anchors[reference],
+            dict(intent=reference, decision="context"),
+            Answer(
+                f"The topic was {LABELS[reference]}. Would you like to return to it?",
+                "recap",
+            ),
         )
 
     choice = _CHOICE.fullmatch(text.removesuffix(" please"))

@@ -8,6 +8,12 @@ CITTA is an experimental conversational AI backend built with FastAPI and PyTorc
 
 ## Project status
 
+[Long conversation results and deployment checks](docs/LONG_CONVERSATIONS.md) cover 12-turn dialogues and a 63-turn local container probe. Nano remains live.
+
+The [natural language experiment](docs/NATURAL_LANGUAGE.md) evaluates 642 training examples and new conversation prompts locally.
+
+[Generalization and CPU benchmarks](docs/READINESS.md) show why Small remains local. In that earlier evaluation, Small matched 14 of 36 new dialogue replies, tying the updated Nano classifier.
+
 The [clarification experiment](docs/CLARIFICATION.md) evaluates paraphrases, two-topic choices and short recaps locally.
 
 [Local topic memory results](docs/TOPIC_MEMORY.md) cover topic changes, follow-ups and returning to an earlier subject.
@@ -15,7 +21,7 @@ The [clarification experiment](docs/CLARIFICATION.md) evaluates paraphrases, two
 | Model | Status | Evidence |
 | --- | --- | --- |
 | Nano | Deployed on AWS Lambda in Sydney for authenticated research | [Deployment checks](docs/IMPLEMENTATION_PROGRESS.md) and [local benchmark](docs/results/nano-deployment-benchmark.json) |
-| Small | Local six-turn research checkpoint | [Small and Nano conversation results](docs/SMALL_CONVERSATIONS.md) |
+| Small | Local response diversity checkpoint | [Generated examples and six-turn results](docs/RESPONSE_DIVERSITY.md) |
 
 The models train on synthetic examples. They can misunderstand questions and generate incorrect answers. Treat simulated emotion as model state. Avoid sensitive data and review the [security and privacy limitations](docs/SECURITY_AND_PRIVACY.md) before deploying.
 

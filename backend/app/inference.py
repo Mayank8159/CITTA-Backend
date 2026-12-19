@@ -10,7 +10,7 @@ from fastapi import HTTPException
 from tokenizers import Tokenizer
 
 from .calculator import calculate
-from .followups import followup_prompt
+from .followups import detail_request, followup_prompt
 from .knowledge import Answer, facts, recall, relevance, terms
 from .model import MindMomentEngine, actions, keys, presets
 from .references import resolve
@@ -145,7 +145,7 @@ def respond(message, previous, hidden, records, alpha, variant):
     question, context = dialogue_input(
         message, records, old, meta.get("focused", False)
     )
-    calculation = calculate(message, records)
+    calculation = calculate(message, records, previous.get("step"))
     tool = (
         Answer(calculation, "calculator")
         if calculation
@@ -155,18 +155,71 @@ def respond(message, previous, hidden, records, alpha, variant):
     if model.router and not tool:
         # Free-standing questions are normalized. Retain memory and the
         # original follow-up behavior when the current topic is implicit.
-        resolved = resolve(model.router, message, records)
+        resolved = resolve(model.router, message, records, previous["step"])
+        if (
+            not resolved
+            and model.router.get("natural_followups")
+            and detail_request(message)
+        ):
+            recent = next(
+                (
+                    r
+                    for r in records
+                    if r.get("session_id") and r.get("kind") == "episodic"
+                ),
+                None,
+            )
+            if (
+                recent
+                and recent.get("intent")
+                and recent.get("step") == previous["step"]
+            ):
+                context = recent["description"]
+                question = (
+                    "give me an example"
+                    if "example" in message.lower()
+                    else "tell me more"
+                )
+            else:
+                resolved = (
+                    model.router["anchors"]["clarify"],
+                    dict(intent="clarify", decision="clarification"),
+                    Answer(
+                        "Which topic would you like me to explain further?",
+                        "clarification",
+                    ),
+                )
         if resolved:
             question, routing, tool = resolved
         elif context and question in ("give me an example", "tell me more"):
             routing = dict(intent="followup", decision="context")
             if meta.get("example_topics"):
-                question = (
-                    followup_prompt(model.router, meta["example_topics"], records)
-                    or question
+                cue, exhausted = followup_prompt(
+                    model.router, meta["example_topics"], records
                 )
+                if exhausted:
+                    routing = dict(intent="clarify", decision="clarification")
+                    tool = Answer(
+                        "I've given three examples. Which part would you like to explore?",
+                        "clarification",
+                    )
+                elif cue:
+                    question = cue
         else:
             question, routing = route(model.router, message, records)
+    # A named switch should not inject an unrelated retrieved answer into the
+    # decoder. Keep the recurrent state and retain history for later references.
+    if meta.get("example_topics") and routing and routing["decision"] == "matched":
+        recent_topic = next(
+            (
+                r.get("intent")
+                for r in records
+                if r.get("session_id") and r.get("intent") != "followup"
+            ),
+            None,
+        )
+        if routing["intent"] != recent_topic:
+            context = ""
     prompt = encode_message(model, tok, question)
     memory = tok.encode(context).ids[: model.limit] if context else []
     c, h, e, u, i, policy_logits, f = model.moment(

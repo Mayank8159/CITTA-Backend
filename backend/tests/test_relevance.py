@@ -201,3 +201,72 @@ def test_refs_are_bounded(router):
         )[2].source
         == "clarification"
     )
+
+
+def test_natural_followup_boundaries(router, monkeypatch, tmp_path):
+    from backend.app.followups import detail_request
+
+    assert detail_request("Could you give a practical illustration?")
+    for message in (
+        "tell me more about privacy",
+        "give an example of tokenization",
+        "please help",
+        "show my saved notes",
+    ):
+        assert not detail_request(message)
+
+    model, _, _ = inference.load()
+    monkeypatch.setattr(model, "router", dict(router, natural_followups=True))
+    monkeypatch.setenv("CITTA_TOKENS", "demo-local")
+    monkeypatch.setenv("CITTA_DB", str(tmp_path / "db"))
+    monkeypatch.delenv("CITTA_TABLE", raising=False)
+    with TestClient(app, headers={"Authorization": "Bearer demo-local"}) as client:
+        a, b = [
+            client.post("/sessions").raise_for_status().json()["id"] for _ in range(2)
+        ]
+
+        def send(sid, step, message):
+            data = dict(session_id=sid, previous_state={"step": step}, message=message)
+            return client.post("/chat", json=data).raise_for_status().json()
+
+        prompt = "Could you give a practical illustration?"
+        send(a, 0, "explain attention")
+        assert send(b, 0, prompt)["source"] == "clarification"
+        assert send(a, 1, prompt)["routing"]["intent"] == "followup"
+        assert (
+            send(a, 2, "tell me more about privacy")["routing"]["intent"] == "privacy"
+        )
+        send(a, 3, "5 * 3")
+        assert send(a, 4, prompt)["source"] == "clarification"
+        send(a, 5, "explain tokens")
+        client.delete("/memory").raise_for_status()
+        assert send(a, 6, prompt)["source"] == "clarification"
+
+
+def test_conversational_classifier():
+    from backend.app.followups import detail_request
+    from backend.app.relevance import words
+    from training.natural_data import natural_examples
+
+    rows = natural_examples()
+    assert len(rows) == len({tuple(words(q)) for q, _ in rows}) == 642
+    model = fit(rows)
+    model["natural_followups"] = True
+    for q in (
+        "where can i study abroad",
+        "my schedule for the bus",
+        "what token opens a locker",
+        "how to play a board game with a token",
+    ):
+        assert route(model, q)[1]["decision"] != "matched"
+    for q, topic in (
+        ("what is the role of memory", "memory"),
+        ("where can i begin with a coding error", "code"),
+    ):
+        assert route(model, q)[1]["intent"] == topic
+    for q in (
+        "can you flesh this out",
+        "please break it down",
+        "what is an everyday example",
+    ):
+        assert detail_request(q)
