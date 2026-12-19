@@ -203,7 +203,11 @@ def respond(message, previous, hidden, records, alpha, variant):
     routing = None
     if model.router and "medium" in model.router and not tool:
         tool, routing = respond_medium(
-            model.router["medium"], message, records, previous["step"]
+            model.router["medium"],
+            message,
+            records,
+            previous["step"],
+            expanded=meta.get("expanded", False),
         )
     if model.router and not tool:
         # Free-standing questions are normalized. Retain memory and the

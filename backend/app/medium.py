@@ -77,12 +77,63 @@ def index(rows):
     return questions, details
 
 
-def respond_medium(rows, text, records, step):
+def paraphrase(q):
+    """Reduce polite wrappers and common question constructions without dropping names."""
+    q = re.sub(
+        r"^(?:actually|well|i want to know|please answer this|answer this) ", "", q
+    )
+    q = re.sub(r"^(?:in )?(?:what|which) year did ", "when did ", q)
+    q = re.sub(
+        r"^(?:which|what) country has (.+) (?:as|for) its capital$", r"where is \1", q
+    )
+    q = re.sub(r"^(.+) is the capital of (?:what|which) country$", r"where is \1", q)
+    q = re.sub(r"^what (.+) stands for$", r"what does \1 stand for", q)
+    q = re.sub(r"^how come ", "why ", q)
+    q = re.sub(
+        r"^why (?:our |my )?(?:wet )?(?:laundry|clothes) dry(?: outside)?$",
+        "why do wet clothes dry",
+        q,
+    )
+    q = re.sub(
+        r"^i am (?:feeling )?(?:so |pretty |really |very )?lonely(?: tonight| today)?$",
+        "i feel lonely",
+        q,
+    )
+    q = re.sub(
+        r"^i (?:have|got) (?:some )?(?:great|wonderful|exciting) news$",
+        "i have good news",
+        q,
+    )
+    q = re.sub(r"^what (.+) is$", r"what is \1", q)
+    q = re.sub(
+        r"^how (.+) (works|forms|happens)$", lambda m: f"how does {m[1]} {m[2][:-1]}", q
+    )
+    q = re.sub(r"^i've got ", "i have ", q)
+    q = re.sub(r"^i have some (?:great|exciting|good) news$", "i have good news", q)
+    q = re.sub(r"^i could (?:really )?use ", "i need ", q)
+    q = re.sub(r"^i need help (?:planning|preparing) ", "help me plan ", q)
+    q = re.sub(r"^how do i start (?:keeping|writing) ", "how do i keep ", q)
+    q = re.sub(r"^why we ", "why do we ", q)
+    q = re.sub(
+        r"^why does (?:wet )?(?:clothing|laundry) dry$", "why do wet clothes dry", q
+    )
+    q = re.sub(r"^what purpose (?:do|does) (.+) serve$", r"what are \1 for", q)
+    q = re.sub(r"^when (.+) fell$", r"when did \1 fall", q)
+    q = q.replace("turn into a republic", "become a republic")
+    return q
+
+
+def respond_medium(rows, text, records, step, *, expanded=False):
     questions, details = index(rows)
     q = normalize(text)
     match = questions.get(q) or questions.get("what is " + q)
+    if not match and expanded:
+        alternate = paraphrase(q)
+        match = questions.get(alternate) or questions.get("what is " + alternate)
     if match:
         domain, answer, key = match
+        if expanded and domain == "chat" and "lonely" in q.split():
+            answer = "Feeling lonely can be hard. Would you like to talk about your day or just have some company?"
         return Answer(
             answer, "conversation" if domain == "chat" else "knowledge", subject=key
         ), dict(intent=domain, decision="matched")

@@ -9,6 +9,8 @@ from fastapi import HTTPException
 
 from backend.app import inference
 from training.diversity_eval import dialogue
+from training.medium_cases import CASES as DEVELOPMENT
+from training.medium_cases import OUTSIDE, UNSEEN
 from training.topic_eval import evaluate
 
 CASES = [
@@ -88,7 +90,23 @@ def measure(client, _):
                 matched=expected.lower() in reply["response"].lower(),
             )
         )
-    outside = [dialogue(client, [q])[0]["source"] == "clarification" for q in UNKNOWN]
+    extra = {}
+    for name, questions in [("development", DEVELOPMENT), ("unseen", UNSEEN)]:
+        rows = []
+        for prompt, expected in questions:
+            reply = dialogue(client, [prompt])[0]
+            rows.append(
+                dict(
+                    prompt=prompt,
+                    expected=expected,
+                    answer=reply["response"],
+                    matched=expected.lower() in reply["response"].lower(),
+                )
+            )
+        extra[name] = rows
+    outside = [
+        dialogue(client, [q])[0]["source"] == "clarification" for q in UNKNOWN + OUTSIDE
+    ]
     turns = dialogue(
         client,
         [
@@ -111,6 +129,10 @@ def measure(client, _):
         matched=sum(r["matched"] for r in results),
         decoder_exact=sum(r["decoder_exact"] for r in results),
         cases=results,
+        extra=extra,
+        extra_matches={
+            name: sum(r["matched"] for r in rows) for name, rows in extra.items()
+        },
         fresh=fresh,
         fresh_matches=sum(r["matched"] for r in fresh),
         outside=outside,
@@ -125,5 +147,5 @@ if __name__ == "__main__":
     args = p.parse_args()
     report = evaluate(args.folder, scorer=measure)
     args.out.write_text(json.dumps(report, indent=2))
-    print({k: v for k, v in report.items() if k not in {"cases", "fresh"}})
+    print({k: v for k, v in report.items() if k not in {"cases", "fresh", "extra"}})
     print([r["prompt"] for r in report["cases"] if not r["matched"]])

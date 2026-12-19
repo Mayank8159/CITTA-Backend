@@ -9,19 +9,24 @@ import torch
 from backend.app.model import MindMomentEngine
 from training.cli import digest, save, tokenizer
 from training.medium_data import cards
+from training.medium_expand import expanded, variants
 from training.multiturn import loss, tensors
 
 
-def train(out, steps):
+def train(out, steps, expand=False):
     if steps < 1:
         raise ValueError("Positive step budget required")
     torch.manual_seed(17)
     torch.set_num_threads(3)
     config = dict(profile="medium", cell="GRU", mode="D", encoded_prompt=True)
     model = MindMomentEngine(**config)
-    rows = list(cards())
+    rows = list(expanded() if expand else cards())
     episodes = []
     for domain, prompts, answer, detail in rows:
+        if expand:
+            prompts = list(
+                dict.fromkeys(v for q in prompts for v in variants(q, domain))
+            )
         for i, prompt in enumerate(prompts):
             support = any(
                 x in prompts[0]
@@ -77,6 +82,7 @@ def train(out, steps):
         focused=True,
         tokenizer=digest(out / "tokenizer.json"),
         steps=steps,
+        expanded=expand,
         metrics=dict(steps=steps, final_batch_loss=losses[-1]),
         episodes=len(episodes),
         cards=len(rows),
@@ -98,4 +104,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--steps", type=int, default=180)
+    p.add_argument("--expand", action="store_true")
     train(**vars(p.parse_args()))

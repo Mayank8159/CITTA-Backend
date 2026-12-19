@@ -36,3 +36,45 @@ def test_named_switch():
     answer, route = respond_medium(ROWS, "What is the capital of Canada?", [record], 1)
     assert "Ottawa" in answer.text
     assert route == dict(intent="geography", decision="matched")
+
+
+def test_expansion_and_unseen_separation():
+    from training.medium_cases import OUTSIDE, UNSEEN
+    from training.medium_expand import expanded, variants
+
+    def clean(text):
+        return text.lower().strip("?!.")
+
+    rows = list(expanded())
+    prompts = [clean(v) for d, qs, _, _ in rows for q in qs for v in variants(q, d)]
+    assert len(rows) == 120
+    assert len(prompts) == len(set(prompts)) == 2784
+    assert not set(prompts).intersection(clean(q) for q, _ in UNSEEN)
+    assert not set(prompts).intersection(clean(q) for q in OUTSIDE)
+
+
+def test_expanded_knowledge_and_context():
+    from training.medium_cases import OUTSIDE
+    from training.medium_expand import expanded
+
+    rows = tuple((d, tuple(q), a, b) for d, q, a, b in expanded())
+    for domain, prompts, answer, detail in rows:
+        for prompt in prompts:
+            first, route = respond_medium(rows, prompt, [], 0, expanded=True)
+            assert route["intent"] == domain and first.source != "clarification"
+        record = dict(kind="episodic", subject=first.subject, step=1)
+        assert (
+            respond_medium(rows, "go on", [record], 1, expanded=True)[0].text == detail
+        )
+    for prompt in OUTSIDE:
+        assert (
+            respond_medium(rows, prompt, [], 0, expanded=True)[0].source
+            == "clarification"
+        )
+    assert (
+        "Japan"
+        in respond_medium(
+            rows, "Which country has Tokyo as its capital?", [], 0, expanded=True
+        )[0].text
+    )
+    assert respond_medium(ROWS, "What is friction?", [], 0)[0].source == "clarification"
