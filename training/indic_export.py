@@ -14,7 +14,7 @@ from training.indic_data import lessons
 PARENT = "ac60dc5609480494f137b87cc4dd03825c3adaf646148559d1cffb3a45ea0aaa"
 
 
-def export(base, core, out):
+def export(base, core, out, flexible=False):
     if digest(base / "model.pt") != PARENT:
         raise ValueError("Expected v8 India")
     state = torch.load(base / "model.pt", map_location="cpu", weights_only=True)
@@ -30,6 +30,8 @@ def export(base, core, out):
             if not sig or routes.setdefault(lang, {}).setdefault(sig, i) != i:
                 raise ValueError(q)
     bundle.update(topics=topics, routes=routes)
+    if flexible:
+        bundle["flexible"] = True
     engine = Indic(bundle)
     for i, (*_, questions, a, b) in enumerate(lessons()):
         for q in questions:
@@ -47,6 +49,8 @@ def export(base, core, out):
         parameters=bundle["parameters"],
         epochs=bundle["epochs"],
     )
+    if flexible:
+        info["routing"] = "flexible-v10"
     state.update(indic=bundle, multilingual=info)
     out.mkdir(parents=True, exist_ok=False)
     copyfile(base / "tokenizer.json", out / "tokenizer.json")
@@ -61,6 +65,7 @@ def export(base, core, out):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
+    p.add_argument("--flexible", action="store_true")
     for argument in ("base", "core", "out"):
         p.add_argument("--" + argument, type=Path, required=True)
     torch.set_num_threads(1)

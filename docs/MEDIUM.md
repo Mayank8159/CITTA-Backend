@@ -1,3 +1,35 @@
+# Medium v10 Hindi and Hinglish follow-ups
+
+Try these five turns in one session with the local candidate.
+
+1. `बुद्ध`
+2. `उन्हें ज्ञान कहाँ मिला?`
+3. `in hinglish`
+4. `aur mahavir?`
+5. `Unhone kya sikhaya?`
+
+The second question uses the previous topic. The third turn switches the detail to Hinglish. The fourth starts Mahavira's lesson, so the fifth question uses his teachings.
+
+The v10 export reuses the v9 decoder weights. It adds a second lookup after exact matching for Hindi and Hinglish. This lookup normalizes selected spellings and compares sorted words, retaining repeated words. It rejects conflicting entries at load time. Seven topics have explicit questions that can request the existing detail. Each lesson still has just two replies. This approach can miss synonyms and cannot distinguish every change of meaning caused by word order.
+
+## Local evaluation
+
+The [v9 baseline](results/v10-baseline.json) and [v10 candidate](results/v10-dialogues.json) use the same API checks. The original 12 questions went from 9 to 12 correct. The 16 development phrasings went from 0 to 16 correct, and complete extended conversations went from 1 to 5 out of 5. Both candidates clarified all eight new unsupported questions.
+
+On 12 additional questions written after the routing changes, v9 answered one and v10 answered nine. The three clarifications were “गांधी जी के विषय में बताइए”, “कितनी ऊँची है कुतुब मीनार?” and “Bhakti kise kehte hain?”. These results measure a small sample of wording variations within the course.
+
+## Reproduce
+
+Use the [v9 training instructions](MULTILINGUAL.md) to prepare the base and decoder. Run the following from the project root with the environment active.
+
+```powershell
+python -m training.indic_export --base runs/medium-v8-final --core runs/v9-expanded --flexible --out runs/medium-v10
+python -m training.indic_v10_eval runs/medium-v9-release --out docs/results/v10-baseline.json
+python -m training.indic_v10_eval runs/medium-v10 --out docs/results/v10-dialogues.json
+python -m training.india_eval runs/medium-v10 --out docs/results/v10-india.json
+python -m training.medium_generation_eval runs/medium-v10 --parent runs/medium-v4 --out docs/results/v10-regression.json
+```
+
 # Medium v9 Hindi and Hinglish
 
 The [multilingual report](MULTILINGUAL.md) covers local training, language switches and the three missed prompts.

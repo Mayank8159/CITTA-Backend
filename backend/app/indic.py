@@ -144,11 +144,78 @@ SWITCH = {
 }
 
 
+VARIANTS = {
+    "दीपावली": "दिवाली",
+    "दीवाली": "दिवाली",
+    "क़ुतुब": "कुतुब",
+    "मतलब": "अर्थ",
+    "arth": "matlab",
+    "बताइये": "बताइए",
+    "btao": "batao",
+    "samjhaiye": "samjhao",
+    "बताइएगा": "बताइए",
+    "hoti": "hai",
+    "hota": "hai",
+    "hote": "hain",
+}
+
+
+def flexible_signature(words):
+    # Preserve every content word and its multiplicity. Never match a subset.
+    normalized = [VARIANTS.get(w, w) for w in words]
+    if set(normalized) & {
+        "buddha",
+        "buddh",
+        "mahavir",
+        "mahavira",
+        "mahaveer",
+        "ashok",
+        "ashoka",
+        "gandhi",
+    }:
+        normalized = [w for w in normalized if w not in {"kaun", "kon"}]
+    text = " ".join(normalized).replace("मनाई जाती", "मनाते")
+    return " ".join(sorted(signature(text.split()).split()))
+
+
+def flexible_routes(routes):
+    index = {}
+    for lang in ("hi", "mix"):
+        for phrase, row in routes.get(lang, {}).items():
+            key = (lang, flexible_signature(phrase.split()))
+            if key[1] and index.setdefault(key, row) != row:
+                raise ValueError("Ambiguous multilingual wording")
+    return index
+
+
+# Only allow a specific question when the detail actually addresses it.
+DETAILS = {
+    "buddha": (
+        "उन्हें ज्ञान कहाँ मिला",
+        "ज्ञान कहाँ प्राप्त हुआ",
+        "unhe gyaan kahan mila",
+        "gyan kahan mila",
+    ),
+    "mahavira": (
+        "उन्होंने क्या सिखाया",
+        "उनकी शिक्षाएँ",
+        "unhone kya sikhaya",
+        "unki shiksha",
+    ),
+    "bhakti": ("उदाहरण दो", "एक उदाहरण दो", "example do", "ek example do"),
+    "gita": ("इसमें क्या बताया गया है", "इसके विषय क्या हैं", "isme kya bataya gaya hai"),
+    "ashoka": ("कलिंग युद्ध के बाद क्या हुआ", "कलिंग युद्ध", "kalinga war ke baad kya hua"),
+    "nalanda": ("विद्यार्थी कहाँ से आते थे", "students kahan se aate the"),
+    "diwali": ("जैन इसे क्यों मनाते हैं", "jain ise kyun manate hain"),
+}
+
+
 class Indic:
     def __init__(self, bundle):
         self.vocab = bundle["vocabulary"]
         self.topics = bundle["topics"]
         self.routes = bundle["routes"]
+        self.flexible = flexible_routes(self.routes) if bundle.get("flexible") else {}
         self.decoder = IndicDecoder(len(self.topics) * 2, len(self.vocab))
         self.decoder.load_state_dict(bundle["weights"])
         self.decoder.eval()
@@ -164,6 +231,8 @@ class Indic:
         text = " ".join(ws)
         lang = language(ws)
         row = self.routes.get(lang, {}).get(signature(ws))
+        if self.flexible and row is None and lang != "en" and text not in SWITCH:
+            row = self.flexible.get((lang, flexible_signature(ws)))
         detail = False
         recent = next((r for r in records if r.get("kind") == "episodic"), {})
         prev = re.fullmatch(
@@ -173,7 +242,24 @@ class Indic:
         if prev and recent.get("step") == step and int(prev[1]) < len(self.topics):
             last = int(prev[1])
             key, _, _, prior_lang = self.topics[last]
-            if text in SWITCH:
+            if (
+                self.flexible
+                and prior_lang in ("hi", "mix")
+                and prev[2] == "0"
+                and any(
+                    signature(ws) == signature(tokens(q)) for q in DETAILS.get(key, ())
+                )
+            ):
+                row = last
+                detail = True
+            elif (
+                self.flexible
+                and len(ws) > 1
+                and ws[0] in ("और", "aur")
+                and text not in FOLLOWUPS[lang]
+            ):
+                row = self.flexible.get((lang, flexible_signature(ws[1:])))
+            elif text in SWITCH:
                 lang = SWITCH[text]
                 row = next(
                     (
