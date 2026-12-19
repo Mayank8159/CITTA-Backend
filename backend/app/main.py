@@ -4,13 +4,22 @@ import os
 from datetime import UTC, datetime
 from typing import Annotated, Literal
 
-import torch
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 
 from .calculator import stored_result
-from .inference import cognitive, encode_message, load, rank, respond, root, vector
+from .inference import (
+    base_engine,
+    cognitive,
+    load,
+    predict_user,
+    rank,
+    respond,
+    root,
+    vector,
+)
+from .large import LargeEngine
 from .model import actions, keys, presets, profiles
 from .storage import Document, owner, uid
 
@@ -116,6 +125,11 @@ def ready():
 def capabilities():
     tools = ["calculator", "solar_system", "semantic_recall"]
     model, _, meta = load()
+    if isinstance(model, LargeEngine):
+        model = model.compat[0]
+        tools.extend(
+            ["offline_reference", "affect_conditioned_dialogue", "average_speed"]
+        )
     if meta.get("composition") == "facts-v1":
         tools.extend(
             [
@@ -390,10 +404,8 @@ def stimuli():
 
 @app.post("/emotions/predict")
 def predict(b: Prompt):
-    model, tok, _ = load()
-    with torch.inference_mode():
-        prompt = torch.tensor([encode_message(model, tok, b.message)])
-        return vector(model.emotion(model.encode(prompt)).sigmoid()[0].tolist())
+    model, tok, _ = base_engine()
+    return predict_user(model, tok, b.message)
 
 
 @app.get("/emotions/history")

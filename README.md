@@ -8,6 +8,8 @@ CITTA is an experimental conversational AI backend built with FastAPI and PyTorc
 
 ## Project status
 
+[Large v1](docs/LARGE.md) is a local experiment. Its 42.6 million parameter core generates advice for 12 everyday topics and adjusts the wording to explicit emotional cues. The backend also supports attributed offline article excerpts and retains Medium for existing conversations. [See the local checks and open questions](docs/results/large-v1.json).
+
 [Medium v15](docs/MEDIUM.md) is live in Sydney on Lambda version 3. [Check readiness](https://rkhz7cngr0.execute-api.ap-southeast-2.amazonaws.com/ready). The gateway and authentication scheme are unchanged. Small version 2 remains available for rollback.
 
 Try “I'm worried. Help me pack”, “Tell me more”, then “Another tip” in one session. Each chat reply includes [six emotion scores](docs/API_CONTRACT.md#reply-emotion-levels). Tone adaptation supports selected everyday topics in English, Hindi and Hinglish.
@@ -31,6 +33,7 @@ The [clarification experiment](docs/CLARIFICATION.md) evaluates paraphrases, two
 | Nano | Retained as Lambda version 1 for rollback | [Deployment checks](docs/IMPLEMENTATION_PROGRESS.md) and [local benchmark](docs/results/nano-deployment-benchmark.json) |
 | Small | Retained as Lambda version 2 for rollback | [Previous release](docs/SMALL_RELEASE.md) |
 | Medium | Live on Lambda version 3 for authenticated research | [Medium release and evaluation](docs/MEDIUM.md) |
+| Large | Local experimental checkpoint, opt in with `CITTA_MODEL=runs/large-v1-candidate` | [Training, capabilities and limitations](docs/LARGE.md) |
 
 The models train on synthetic examples. They can misunderstand questions and generate incorrect answers. Treat simulated emotion as model state. Avoid sensitive data and review the [security and privacy limitations](docs/SECURITY_AND_PRIVACY.md) before deploying.
 

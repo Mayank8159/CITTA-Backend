@@ -59,6 +59,12 @@ Each score independently estimates the emotional tone of the assistant's final t
 `user_emotion` estimates the user's wording. `state` tracks the session's evolving affect. Neither should be substituted for missing reply scores. These experimental values describe language cues and do not establish a person's feelings or the correctness of an answer.
 
 Chat replies include an optional routing object with intent and decision. Decisions include matched, clarification, unsupported and context. Calculator responses and older checkpoints return null. The decision describes the input sent to the decoder. It is neither a factual confidence score nor a guarantee about generated text.
+## Optional fields in local Large v1
+
+When `GET /ready` returns `generation=large-v1`, each reply includes `response_engine`. The values are `large` for the new decoder, `medium_compatibility` for the earlier dialogue stack and its tools, and `offline_reference` for a retrieved article passage. A rejected Large generation sets `large_generation_rejected=true` on the fallback reply.
+
+Replies with `source=reference` include `citation.title`, `citation.url`, `citation.snapshot`, `citation.attribution`, `citation.license` and `citation.excerpt=true`. The response already includes the credit line. Keep the attribution and license visible and render the excerpt as plain text. See [the Large experiment](LARGE.md) for local examples and limits.
+
 ## Adaptive wording in Medium
 
 When the local model selects a trained response style, the optional `routing` object includes two extra fields. For example, “I'm worried. Help me pack” returns the following routing metadata.

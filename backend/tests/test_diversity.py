@@ -45,7 +45,7 @@ def test_session_arithmetic_and_examples(tmp_path, monkeypatch):
     monkeypatch.setenv("CITTA_TOKENS", "local-test")
     monkeypatch.setenv("CITTA_DB", str(tmp_path / "test.sqlite"))
     monkeypatch.delenv("CITTA_TABLE", raising=False)
-    model, _, meta = inference.load()
+    model, _, meta = inference.base_engine()
     # The test installs a legacy router that has no Medium matcher.
     monkeypatch.delitem(meta, "generation", raising=False)
     monkeypatch.setattr(model, "router", fit(examples()))

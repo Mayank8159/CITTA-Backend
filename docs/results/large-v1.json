@@ -1,0 +1,90 @@
+{
+  "version": "1928ea42d9947a0e",
+  "core_parameters": 42581271,
+  "training": {
+    "epoch": 44,
+    "loss": 0.07421616557985544,
+    "teacher_forced_exact": 48,
+    "policy": {
+      "steps": 400,
+      "training_accuracy": 1.0
+    }
+  },
+  "note": "Local developer probes, not a blind benchmark. Keyword and title matches do not validate the source's claims. Challenge records routing only.",
+  "turns": 133,
+  "emotion_schema_checked": 133,
+  "rejected_generations": 0,
+  "median_ms_single_large_session_including_create_delete": 193.2,
+  "scores": {
+    "training_target_generation": {
+      "passed": 48,
+      "total": 48,
+      "failed": []
+    },
+    "style_changes_text_and_state": {
+      "passed": 12,
+      "total": 12,
+      "failed": []
+    },
+    "action": {
+      "passed": 12,
+      "total": 12,
+      "failed": []
+    },
+    "distinct_reply_emotion_scores": {
+      "passed": 12,
+      "total": 12,
+      "failed": []
+    },
+    "new_wording": {
+      "passed": 12,
+      "total": 12,
+      "failed": []
+    },
+    "carry": {
+      "passed": 2,
+      "total": 2,
+      "failed": []
+    },
+    "reference_title_and_keyword": {
+      "passed": 18,
+      "total": 18,
+      "failed": []
+    },
+    "reference_tone": {
+      "passed": 1,
+      "total": 1,
+      "failed": []
+    },
+    "average_speed": {
+      "passed": 3,
+      "total": 3,
+      "failed": []
+    },
+    "reference_followup": {
+      "passed": 3,
+      "total": 3,
+      "failed": []
+    },
+    "avoid_false_matches": {
+      "passed": 9,
+      "total": 9,
+      "failed": []
+    },
+    "medium_parity": {
+      "passed": 10,
+      "total": 10,
+      "failed": []
+    }
+  },
+  "challenge_sources": {
+    "Write a short poem about sunset over the Western Ghats.": "clarification",
+    "Compare eclipses on Earth and Mars.": "clarification",
+    "If a train travels 60 km in 40 minutes how fast is it going?": "calculator",
+    "Why are sunsets red?": "clarification",
+    "I just moved to Pune and I miss my friends. What can I do this weekend?": "clarification",
+    "Give me a vegetarian dinner recipe using rice, peas and ginger.": "clarification",
+    "How are Jainism and Buddhism different?": "decoder",
+    "Can you give me three ideas for a science fair project?": "clarification"
+  }
+}

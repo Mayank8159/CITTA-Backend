@@ -88,10 +88,10 @@ EXTRA = {
 }
 
 
-def fit_tone():
+def fit_tone(extra=()):
     examples = [
         (tone_features(text), target)
-        for target, phrases in TONE
+        for target, phrases in (*TONE, *extra)
         for text in phrases.split("|")
     ]
     # Keep whole cues. A fragment such as "your" in "sorry for your loss"

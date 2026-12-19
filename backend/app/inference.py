@@ -12,13 +12,15 @@ from tokenizers import Tokenizer
 
 from .adaptive import Adaptive
 from .batching import PendingDecodes
-from .calculator import calculate
+from .calculator import average_speed, calculate
 from .followups import example_context, followup_prompt, routed_detail
 from .india import READINGS, START
 from .india import question as india_question
 from .indic import Indic
 from .knowledge import Answer, facts, recall, relevance, terms
+from .large import LargeEngine
 from .lessons import lesson_turn
+from .library import Library
 from .medium import respond_medium
 from .medium_facts import compose
 from .medium_generation import select_turn as select_generation
@@ -63,6 +65,20 @@ def _cached_model():
             or state["config"]["cell"] != "GRU"
         ):
             raise ValueError
+        outer = None
+        tok = Tokenizer.from_file(str(root / "tokenizer.json"))
+        if state.get("generation") == "large-v1":
+            outer, large_tok = state, tok
+            state, vocabulary = outer.pop("compat")
+            state["word_problems"] = True
+            tok = Tokenizer.from_str(vocabulary)
+            if (
+                outer["config"]["profile"] != "large"
+                or state["config"]["profile"] != "medium"
+                or digest(root / "articles.sqlite") != outer["library"]["sha256"]
+                or large_tok.get_vocab_size() != outer["vocabulary"]
+            ):
+                raise ValueError
         model = MindMomentEngine(**state["config"])
         model.load_state_dict(state.pop("weights"))
         model.router = state.pop("router", None)
@@ -101,7 +117,6 @@ def _cached_model():
             }:
                 raise ValueError("Expected a serving export")
             model.fast_greedy = True
-        tok = Tokenizer.from_file(str(root / "tokenizer.json"))
         model.pending = None
         if (
             model.router
@@ -111,11 +126,21 @@ def _cached_model():
             and os.getenv("CITTA_BATCH", "1") != "0"
         ):
             model.pending = PendingDecodes(model, tok.get_vocab_size())
-        return (
+        engine = (
             model.eval(),
             tok,
             dict(version=checksum[:16], **state),
         )
+        if outer is None:
+            return engine
+        large = LargeEngine(outer["topics"])
+        large.load_state_dict(outer.pop("weights"))
+        large.questions = outer.pop("questions")
+        large.expected = outer.pop("expected")
+        large.reply_tone = outer.pop("reply_tone")
+        large.compat = engine
+        large.library = Library(root / "articles.sqlite", outer["library"])
+        return large.eval(), large_tok, dict(version=checksum[:16], **outer)
     except (OSError, RuntimeError, ValueError, KeyError):
         raise HTTPException(503, "Model unavailable or invalid")
 
@@ -126,6 +151,12 @@ def _clear_model():
 
 
 load.cache_clear = _clear_model
+
+
+def base_engine():
+    """Return the engine owning the conversational router and user emotion head."""
+    model, tok, meta = load()
+    return model.compat if isinstance(model, LargeEngine) else (model, tok, meta)
 
 
 def vector(values):
@@ -215,8 +246,20 @@ def encode_message(model, tok, message):
 
 
 @torch.inference_mode()
+def predict_user(model, tok, message):
+    prompt = torch.tensor([encode_message(model, tok, message)])
+    return vector(model.emotion(model.encode(prompt)).sigmoid()[0].tolist())
+
+
+@torch.inference_mode()
 def respond(message, previous, hidden, records, alpha, variant, *, engine=None):
     model, tok, meta = engine or load()
+    if isinstance(model, LargeEngine):
+        from .large_runtime import respond_large
+
+        return respond_large(
+            model, tok, meta, message, previous, hidden, records, alpha, variant
+        )
     old = previous["affect"]
     question, context = dialogue_input(
         message, records, old, meta.get("focused", False)
@@ -232,6 +275,8 @@ def respond(message, previous, hidden, records, alpha, variant, *, engine=None):
         if tool
         else calculate(message, records, previous.get("step"), advanced=advanced)
     )
+    if not tool and not calculation and meta.get("word_problems"):
+        calculation = average_speed(message)
     tool = tool or (
         Answer(calculation, "calculator")
         if calculation

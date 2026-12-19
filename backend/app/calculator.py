@@ -93,6 +93,43 @@ _LINEAR = re.compile(
     rf"({_LITERAL}\s*\*?|[+-]?)\s*x(?:\s*([+-])\s*([0-9]{{1,9}}(?:\.[0-9]{{1,6}})?))?\s*=\s*({_LITERAL})"
 )
 
+_QUANTITY = r"([0-9]{1,9}(?:\.[0-9]{1,6})?)"
+_TRIP = (
+    rf"{_QUANTITY} *(km|kilomet(?:er|re)s?|miles?|mi|met(?:er|re)s?|m) "
+    rf"in {_QUANTITY} *(hours?|hrs?|h|minutes?|mins?|seconds?|secs?|s)"
+)
+_SPEED = re.compile(
+    r"(?:if )?(?:(?:a|the) (?:car|train|runner|bus|cyclist|boat)|i|we|it) "
+    r"(?:travels?|travelled|traveled|drives?|drove|covers?|covered|runs?|ran|walks?|walked|cycles?|cycled) "
+    + _TRIP
+    + r"[,.]? (?:how fast (?:is it going|(?:am|was) i going|are we going)|"
+    r"what (?:is|was) (?:the|its|my|our) (?:average )?speed)"
+)
+
+
+def average_speed(message):
+    """Solve bounded distance/time problems using exact unit conversion."""
+    if len(message) > 200:
+        return None
+    query = " ".join(message.lower().split()).rstrip("?.")
+    match = _SPEED.fullmatch(query) or re.fullmatch(
+        r"(?:(?:what is|calculate|find) )?(?:the )?(?:average )?speed (?:for|of) "
+        + _TRIP,
+        query,
+    )
+    if not match:
+        return None
+    distance, elapsed = Fraction(match[1]), Fraction(match[3])
+    if not elapsed:
+        return "Average speed is undefined when the elapsed time is zero."
+    seconds = elapsed * {"h": 3600, "m": 60, "s": 1}[match[4][0]]
+    unit = (
+        "km" if match[2].startswith("k") else "mi" if match[2].startswith("mi") else "m"
+    )
+    span, clock = (seconds, "s") if unit == "m" else (seconds / 3600, "h")
+    speed = distance / span
+    return f"Average speed is distance divided by time. {distance} {unit} divided by {span} {clock} gives {speed} {unit}/{clock}.\nCalculator · {speed}"
+
 
 def _linear(match):
     coefficient = match[1].strip().rstrip("*").strip()

@@ -36,7 +36,7 @@ def test_routing(router):
 
 
 def test_api_route_and_calculator(router, monkeypatch, tmp_path):
-    model, _, meta = inference.load()
+    model, _, meta = inference.base_engine()
     # The test installs a legacy router that has no Medium matcher.
     monkeypatch.delitem(meta, "generation", raising=False)
     monkeypatch.setattr(model, "router", router)
@@ -98,7 +98,7 @@ def test_previous_distinct_topic(router):
 
 
 def test_previous_topic_session_isolation(router, monkeypatch, tmp_path):
-    model, _, meta = inference.load()
+    model, _, meta = inference.base_engine()
     # The test installs a legacy router that has no Medium matcher.
     monkeypatch.delitem(meta, "generation", raising=False)
     monkeypatch.setattr(model, "router", router)
@@ -153,7 +153,7 @@ def test_expanded_data_separation():
 
 
 def test_choice_and_recap_in_sessions(router, monkeypatch, tmp_path):
-    model, _, meta = inference.load()
+    model, _, meta = inference.base_engine()
     # The test installs a legacy router that has no Medium matcher.
     monkeypatch.delitem(meta, "generation", raising=False)
     monkeypatch.setattr(model, "router", router)
@@ -221,7 +221,7 @@ def test_natural_followup_boundaries(router, monkeypatch, tmp_path):
     ):
         assert not detail_request(message)
 
-    model, _, meta = inference.load()
+    model, _, meta = inference.base_engine()
     # The test installs a legacy router that has no Medium matcher.
     monkeypatch.delitem(meta, "generation", raising=False)
     monkeypatch.setattr(model, "router", dict(router, natural_followups=True))
