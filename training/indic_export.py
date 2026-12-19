@@ -31,7 +31,11 @@ def export(base, core, out):
                 raise ValueError(q)
     bundle.update(topics=topics, routes=routes)
     engine = Indic(bundle)
-    for i, (*_, a, b) in enumerate(lessons()):
+    for i, (*_, questions, a, b) in enumerate(lessons()):
+        for q in questions:
+            result = engine.route(q, [], 0, "check")
+            if not result or result[0] != 2 * i:
+                raise ValueError(ascii(q))
         if engine.reply(2 * i) != a or engine.reply(2 * i + 1) != b:
             raise ValueError("Decoder/data mismatch")
     info = dict(
@@ -39,6 +43,7 @@ def export(base, core, out):
         languages=["en", "hi", "mix"],
         topics=len(set(t[0] for t in topics)),
         lesson_pairs=len(topics),
+        prompts=sum(len(item[4]) for item in lessons()),
         parameters=bundle["parameters"],
         epochs=bundle["epochs"],
     )

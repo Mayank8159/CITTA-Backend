@@ -1,6 +1,10 @@
+# Medium v9 Hindi and Hinglish
+
+The [multilingual report](MULTILINGUAL.md) covers local training, language switches and the three missed prompts.
+
 # Medium v8 Indian history and religious traditions
 
-The [new local candidate](INDIA.md) adds 44 lessons and selected cross-topic follow-ups. See the report for sources, evaluation and reproduction.
+The [v8 candidate](INDIA.md) adds 44 lessons and selected cross-topic follow-ups. See the report for sources, evaluation and reproduction.
 
 # Medium v7 offline factual questions
 

@@ -36,6 +36,20 @@ NEW = [
     ("Can you explain Paryushana?", "paryushana", "en"),
     ("Who is the author of the Ramayana?", "ramayana", "en"),
 ]
+RESERVED = [
+    ("कृपया नालन्दा के बारे में समझाइए", "nalanda", "hi"),
+    ("मुझे जैन धर्म समझाओ", "jain", "hi"),
+    ("कौन थे महावीर?", "mahavira", "hi"),
+    ("साँची का स्तूप क्या है?", "sanchi", "hi"),
+    ("दीपावली क्यों मनाई जाती है?", "diwali", "hi"),
+    ("Please bhakti ka matlab samjhao", "bhakti", "mix"),
+    ("Mujhe Gautam Buddh ke bare mein batao", "buddha", "mix"),
+    ("Bharat kab azaad hua tha?", "independence", "mix"),
+    ("Geeta kya hai ji?", "gita", "mix"),
+    ("Vesak ke baare me bataiye", "vesak", "mix"),
+    ("Could you describe Nalanda University?", "nalanda", "en"),
+    ("Please tell me about Deepavali", "diwali", "en"),
+]
 CONTROL = [
     "दीवाली इस साल कब है?",
     "भारत का मौसम कैसा है?",
@@ -72,7 +86,9 @@ CHAINS = [
 def measure(client, _):
     reference = {(k, lang): (a, b, url) for k, _, url, lang, qs, a, b in lessons()}
     training = {tuple(tokens(q)) for _, _, _, _, qs, _, _ in lessons() for q in qs}
-    groups = {k: [] for k in ("lessons", "hi", "mix", "en", "outside", "chains")}
+    groups = {
+        k: [] for k in ("lessons", "hi", "mix", "en", "outside", "chains", "reserved")
+    }
     for key, _, url, lang, qs, a, b in lessons():
         prompts = [
             qs[0],
@@ -86,11 +102,11 @@ def measure(client, _):
             for r, expected in zip(replies, [a, b])
         )
         groups["lessons"].append(dict(topic=key, lang=lang, passed=ok))
-    for q, key, lang in NEW:
+    for q, key, lang in NEW + RESERVED:
         if tuple(tokens(q)) in training:
             raise ValueError("Training overlap: " + key)
         r = dialogue(client, [q])[0]
-        groups[lang].append(
+        groups["reserved" if (q, key, lang) in RESERVED else lang].append(
             dict(
                 prompt=q,
                 answer=r["response"],

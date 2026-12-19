@@ -1,0 +1,613 @@
+{
+  "version": "f1f78e513d24f399",
+  "scores": {
+    "lessons": 56,
+    "hi": 10,
+    "mix": 10,
+    "en": 4,
+    "outside": 10,
+    "chains": 5,
+    "reserved": 9
+  },
+  "groups": {
+    "lessons": [
+      {
+        "topic": "sanchi",
+        "lang": "en",
+        "passed": true
+      },
+      {
+        "topic": "sanchi",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "sanchi",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "nalanda",
+        "lang": "en",
+        "passed": true
+      },
+      {
+        "topic": "nalanda",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "nalanda",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "qutb",
+        "lang": "en",
+        "passed": true
+      },
+      {
+        "topic": "qutb",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "qutb",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "constitution",
+        "lang": "en",
+        "passed": true
+      },
+      {
+        "topic": "constitution",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "constitution",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "ramayana",
+        "lang": "en",
+        "passed": true
+      },
+      {
+        "topic": "ramayana",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "ramayana",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "diwali",
+        "lang": "en",
+        "passed": true
+      },
+      {
+        "topic": "diwali",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "diwali",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "vesak",
+        "lang": "en",
+        "passed": true
+      },
+      {
+        "topic": "vesak",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "vesak",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "paryushana",
+        "lang": "en",
+        "passed": true
+      },
+      {
+        "topic": "paryushana",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "paryushana",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "ashoka",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "ashoka",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "gandhi",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "gandhi",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "salt",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "salt",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "independence",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "independence",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "hindu",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "hindu",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "gita",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "gita",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "bhakti",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "bhakti",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "buddhism",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "buddhism",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "buddha",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "buddha",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "truths",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "truths",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "jain",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "jain",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "mahavira",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "mahavira",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "hello",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "hello",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "well",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "well",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "thanks",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "thanks",
+        "lang": "mix",
+        "passed": true
+      },
+      {
+        "topic": "study",
+        "lang": "hi",
+        "passed": true
+      },
+      {
+        "topic": "study",
+        "lang": "mix",
+        "passed": true
+      }
+    ],
+    "hi": [
+      {
+        "prompt": "सांची के बारे में बताओ।",
+        "answer": "मध्य प्रदेश का साँची अपने बौद्ध स्मारकों, खासकर विशाल स्तूप के लिए प्रसिद्ध है।",
+        "passed": true
+      },
+      {
+        "prompt": "प्राचीन नालंदा कहाँ था?",
+        "answer": "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+        "passed": true
+      },
+      {
+        "prompt": "कुतुब मीनार कहाँ स्थित है?",
+        "answer": "दिल्ली में स्थित कुतुब मीनार लगभग 72.5 मीटर ऊँची है।",
+        "passed": true
+      },
+      {
+        "prompt": "रामायण के लेखक कौन थे?",
+        "answer": "रामायण राम और सीता की कथा है। परंपरा के अनुसार संस्कृत रामायण के रचयिता वाल्मीकि हैं।",
+        "passed": true
+      },
+      {
+        "prompt": "मुझे दीपावली के बारे में बताइए",
+        "answer": "दीपावली रोशनी का त्योहार है। अलग-अलग समुदाय इसे अलग कारणों से मनाते हैं।",
+        "passed": true
+      },
+      {
+        "prompt": "सम्राट अशोक के बारे में बताओ",
+        "answer": "अशोक तीसरी शताब्दी ईसा पूर्व के मौर्य सम्राट थे। उन्होंने बौद्ध धर्म को संरक्षण दिया।",
+        "passed": true
+      },
+      {
+        "prompt": "जैन धर्म के बारे में बताइए।",
+        "answer": "जैन धर्म में अहिंसा और आत्मा की मुक्ति पर विशेष बल दिया जाता है।",
+        "passed": true
+      },
+      {
+        "prompt": "महावीर जी कौन थे?",
+        "answer": "जैन परंपरा में महावीर को वर्तमान कालचक्र का 24वाँ तीर्थंकर माना जाता है।",
+        "passed": true
+      },
+      {
+        "prompt": "परीक्षा की तैयारी कैसे करूँ?",
+        "answer": "एक छोटा विषय पढ़ें। फिर किताब बंद करके उसे अपने शब्दों में समझाने की कोशिश करें।",
+        "passed": true
+      },
+      {
+        "prompt": "गौतम बुद्ध के बारे में समझाओ",
+        "answer": "सिद्धार्थ गौतम एक आध्यात्मिक शिक्षक थे जिन्हें बुद्ध कहा जाता है।",
+        "passed": true
+      }
+    ],
+    "mix": [
+      {
+        "prompt": "Sanchi ke baare me samjhao",
+        "answer": "Madhya Pradesh ka Sanchi apne Buddhist monuments, khaaskar Great Stupa ke liye famous hai.",
+        "passed": true
+      },
+      {
+        "prompt": "Nalanda University kaha thi?",
+        "answer": "Ancient Nalanda aaj ke Bihar mein Buddhist education ka ek bada center tha.",
+        "passed": true
+      },
+      {
+        "prompt": "Qutub Minar ki unchai kitni hai?",
+        "answer": "Delhi ki Qutub Minar ki height lagbhag 72.5 meters hai.",
+        "passed": true
+      },
+      {
+        "prompt": "Ramayana kisne likhi thi?",
+        "answer": "Ramayan Ram aur Sita ki kahani hai. Sanskrit version ke rachayita parampara ke mutabik Valmiki maane jaate hain.",
+        "passed": true
+      },
+      {
+        "prompt": "Diwali ka meaning kya hai?",
+        "answer": "Diwali lights ka festival hai. Alag communities mein ise manane ke reasons alag hain.",
+        "passed": true
+      },
+      {
+        "prompt": "Bharat ko azaadi kab mili thi?",
+        "answer": "India ko 15 August 1947 ko British rule se azaadi mili.",
+        "passed": true
+      },
+      {
+        "prompt": "Gautam Buddha kon the?",
+        "answer": "Siddhartha Gautama ek spiritual teacher the jinhe Buddha kaha jaata hai.",
+        "passed": true
+      },
+      {
+        "prompt": "Jain dharma ke bare mein bataiye",
+        "answer": "Jainism mein ahimsa aur aatma ki liberation par khaas zor diya jaata hai.",
+        "passed": true
+      },
+      {
+        "prompt": "Bhagwan Mahavir kon the?",
+        "answer": "Jain parampara mein Mahavira ko is time cycle ka 24va Tirthankar maana jaata hai.",
+        "passed": true
+      },
+      {
+        "prompt": "Mujhe padhai ke tips do",
+        "answer": "Ek chhota topic padho. Phir book band karke use apne words mein samjhao.",
+        "passed": true
+      }
+    ],
+    "en": [
+      {
+        "prompt": "Tell me about the Great Stupa at Sanchi.",
+        "answer": "Sanchi in Madhya Pradesh is known for its Buddhist monuments, especially the Great Stupa.",
+        "passed": true
+      },
+      {
+        "prompt": "Where is the Qutb Minar?",
+        "answer": "The Qutb Minar is a tower in Delhi about 72.5 meters tall.",
+        "passed": true
+      },
+      {
+        "prompt": "Can you explain Paryushana?",
+        "answer": "Paryushana is a Jain observance centered on reflection, self-discipline and forgiveness.",
+        "passed": true
+      },
+      {
+        "prompt": "Who is the author of the Ramayana?",
+        "answer": "The Ramayana is an epic about Rama and Sita. Its Sanskrit version is traditionally attributed to Valmiki.",
+        "passed": true
+      }
+    ],
+    "outside": [
+      {
+        "prompt": "दीवाली इस साल कब है?",
+        "answer": "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।",
+        "passed": true
+      },
+      {
+        "prompt": "भारत का मौसम कैसा है?",
+        "answer": "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।",
+        "passed": true
+      },
+      {
+        "prompt": "कौन सा धर्म सबसे अच्छा है?",
+        "answer": "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।",
+        "passed": true
+      },
+      {
+        "prompt": "अशोक का पसंदीदा खाना क्या था?",
+        "answer": "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।",
+        "passed": true
+      },
+      {
+        "prompt": "Nalanda ka ticket kitne ka hai?",
+        "answer": "Topic ka naam batakar sawaal dobara poochhein.",
+        "passed": true
+      },
+      {
+        "prompt": "Kaunsa dharm best hai?",
+        "answer": "Topic ka naam batakar sawaal dobara poochhein.",
+        "passed": true
+      },
+      {
+        "prompt": "Diwali kab hai 2030 mein?",
+        "answer": "Topic ka naam batakar sawaal dobara poochhein.",
+        "passed": true
+      },
+      {
+        "prompt": "What time does Sanchi open?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "passed": true
+      },
+      {
+        "prompt": "Did Ashoka write the Ramayana?",
+        "answer": "I'm not sure I understand. Could you name the topic or rephrase your question?",
+        "passed": true
+      },
+      {
+        "prompt": "Mumbai ka weather kya hai?",
+        "answer": "Topic ka naam batakar sawaal dobara poochhein.",
+        "passed": true
+      }
+    ],
+    "chains": [
+      {
+        "prompts": [
+          "नालंदा",
+          "in hinglish",
+          "aur batao",
+          "in english"
+        ],
+        "answers": [
+          "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+          "Ancient Nalanda aaj ke Bihar mein Buddhist education ka ek bada center tha.",
+          "Asia ke alag-alag hisson se students aur scholars yahan padhne aate the.",
+          "Students and scholars came from different parts of Asia to study there."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Who was Ashoka?",
+          "हिंदी में",
+          "और बताओ",
+          "in english"
+        ],
+        "answers": [
+          "Ashoka was a Mauryan emperor in the third century BCE who supported Buddhism.",
+          "अशोक तीसरी शताब्दी ईसा पूर्व के मौर्य सम्राट थे। उन्होंने बौद्ध धर्म को संरक्षण दिया।",
+          "उनके अभिलेखों में कलिंग युद्ध से हुई पीड़ा पर खेद व्यक्त किया गया है।",
+          "His inscriptions express regret over the suffering caused by the Kalinga war."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Mahavir kaun the?",
+          "in hindi",
+          "Tell me more",
+          "in hinglish"
+        ],
+        "answers": [
+          "Jain parampara mein Mahavira ko is time cycle ka 24va Tirthankar maana jaata hai.",
+          "जैन परंपरा में महावीर को वर्तमान कालचक्र का 24वाँ तीर्थंकर माना जाता है।",
+          "उन्होंने संयम और जीवों के प्रति अहिंसा की शिक्षा दी।",
+          "Unhone sanyam aur sabhi jeevon ke prati ahimsa ki shiksha di."
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "गांधी",
+          "aur batao",
+          "3 + 4",
+          "और बताओ"
+        ],
+        "answers": [
+          "महात्मा गांधी भारत के स्वतंत्रता आंदोलन के प्रमुख नेताओं में से एक थे।",
+          "Topic ka naam batakar sawaal dobara poochhein.",
+          "Calculator · 7",
+          "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।"
+        ],
+        "passed": true
+      },
+      {
+        "prompts": [
+          "Dandi march kab hua?",
+          "aur batao",
+          "जैन धर्म",
+          "और बताओ"
+        ],
+        "answers": [
+          "Gandhi ji ne 1930 mein British salt law ko challenge karne ke liye Dandi March lead kiya.",
+          "Unhone samundar ke kinare namak uthakar kanoon toda.",
+          "जैन धर्म में अहिंसा और आत्मा की मुक्ति पर विशेष बल दिया जाता है।",
+          "जैन परंपरा में किसी एक संस्थापक की जगह तीर्थंकरों की परंपरा मानी जाती है।"
+        ],
+        "passed": true
+      }
+    ],
+    "reserved": [
+      {
+        "prompt": "कृपया नालन्दा के बारे में समझाइए",
+        "answer": "प्राचीन नालंदा आज के बिहार में बौद्ध शिक्षा का एक प्रमुख केंद्र था।",
+        "passed": true
+      },
+      {
+        "prompt": "मुझे जैन धर्म समझाओ",
+        "answer": "जैन धर्म में अहिंसा और आत्मा की मुक्ति पर विशेष बल दिया जाता है।",
+        "passed": true
+      },
+      {
+        "prompt": "कौन थे महावीर?",
+        "answer": "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।",
+        "passed": false
+      },
+      {
+        "prompt": "साँची का स्तूप क्या है?",
+        "answer": "मध्य प्रदेश का साँची अपने बौद्ध स्मारकों, खासकर विशाल स्तूप के लिए प्रसिद्ध है।",
+        "passed": true
+      },
+      {
+        "prompt": "दीपावली क्यों मनाई जाती है?",
+        "answer": "कृपया विषय का नाम बताकर सवाल दोबारा पूछें।",
+        "passed": false
+      },
+      {
+        "prompt": "Please bhakti ka matlab samjhao",
+        "answer": "Hindu traditions mein bhakti ka matlab Ishwar ke prati prem aur dedication hai.",
+        "passed": true
+      },
+      {
+        "prompt": "Mujhe Gautam Buddh ke bare mein batao",
+        "answer": "Topic ka naam batakar sawaal dobara poochhein.",
+        "passed": false
+      },
+      {
+        "prompt": "Bharat kab azaad hua tha?",
+        "answer": "India ko 15 August 1947 ko British rule se azaadi mili.",
+        "passed": true
+      },
+      {
+        "prompt": "Geeta kya hai ji?",
+        "answer": "Bhagavad Gita Mahabharat mein Krishna aur Arjun ke beech ka dialogue hai.",
+        "passed": true
+      },
+      {
+        "prompt": "Vesak ke baare me bataiye",
+        "answer": "Vesak par kai Buddhist communities Buddha ka janm, enlightenment aur mahaparinirvan yaad karti hain.",
+        "passed": true
+      },
+      {
+        "prompt": "Could you describe Nalanda University?",
+        "answer": "Nalanda was a major Buddhist center of learning in present-day Bihar.",
+        "passed": true
+      },
+      {
+        "prompt": "Please tell me about Deepavali",
+        "answer": "Diwali is a festival of lights. Its meaning varies by community and region.",
+        "passed": true
+      }
+    ]
+  }
+}

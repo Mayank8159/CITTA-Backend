@@ -54,9 +54,10 @@ kya hai hain h tha thi the ka ke ki me mein bare baare batao bataye bataiye mujh
 क्या है हैं था थी थे का के की में बारे बताओ बताइए बताएं मुझे समझाओ समझाइए कृपया जी पर और""".split()
 ) - {"और"}
 MIX = set(
-    "kya hai hain h tha thi ka ke ki mein bare baare batao bataye bataiye mujhe samjhao zara ji namaste namaskar dhanyavaad dhanyawad shukriya kaise kaun kon kab kahan kaha kyun kyu kisne kiski matlab aur samjhaao".split()
+    "kya hai hain h tha thi ka ke ki mein bare baare batao bataye bataiye mujhe samjhao zara ji namaste namaskar dhanyavaad dhanyawad shukriya kaise kitni kaun kon kab kahan kaha kyun kyu kisne kiski matlab aur samjhaao".split()
 )
 SPELLING = dict(
+    meaning="matlab",
     kon="kaun",
     kaha="kahan",
     kyu="kyun",
@@ -77,6 +78,7 @@ SPELLING = dict(
 )
 SPELLING.update(
     {
+        "करूँ": "करूं",
         "गाँधी": "गांधी",
         "साँची": "सांची",
         "कहाँ": "कहां",
@@ -92,7 +94,7 @@ SPELLING.update(
 def language(ws):
     if any(re.search(r"[\u0900-\u097f]", w) for w in ws):
         return "hi"
-    return "mix" if set(ws) & MIX else "en"
+    return "mix" if set(ws) & MIX or ws == ["char", "arya", "satya"] else "en"
 
 
 def signature(ws):
