@@ -1,5 +1,4 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Transform: AWS::Serverless-2016-10-31
 Description: CITTA Large V2 50M pretraining inference
 Parameters:
   ReleaseImage:
@@ -17,43 +16,100 @@ Resources:
         PasswordLength: 48
         ExcludePunctuation: true
   Gateway:
-    Type: AWS::Serverless::HttpApi
+    Type: AWS::ApiGatewayV2::Api
     Properties:
+      Name: !Ref AWS::StackName
+      ProtocolType: HTTP
+  DefaultStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref Gateway
+      StageName: '$default'
+      AutoDeploy: true
       DefaultRouteSettings:
         ThrottlingBurstLimit: 3
         ThrottlingRateLimit: 1
-  Inference:
-    Type: AWS::Serverless::Function
+  Logs:
+    Type: AWS::Logs::LogGroup
     Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-inference'
+      RetentionInDays: 7
+  Execution:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: WriteInferenceLogs
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt Logs.Arn
+  Inference:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-inference'
+      Role: !GetAtt Execution.Arn
       PackageType: Image
-      ImageUri: !Ref ReleaseImage
+      Code:
+        ImageUri: !Ref ReleaseImage
       Architectures: [x86_64]
       MemorySize: 2048
       Timeout: 25
       Environment:
         Variables:
           CITTA_TOKENS: !Sub '{{resolve:secretsmanager:${Token}:SecretString}}'
-      Events:
-        Health:
-          Type: HttpApi
-          Properties: {ApiId: !Ref Gateway, Path: /health, Method: GET}
-        Model:
-          Type: HttpApi
-          Properties: {ApiId: !Ref Gateway, Path: /v2/model, Method: GET}
-        Complete:
-          Type: HttpApi
-          Properties: {ApiId: !Ref Gateway, Path: /v2/complete, Method: POST}
-        Chat:
-          Type: HttpApi
-          Properties: {ApiId: !Ref Gateway, Path: /v2/chat, Method: POST}
-        Simulate:
-          Type: HttpApi
-          Properties: {ApiId: !Ref Gateway, Path: /v2/simulate, Method: POST}
-  Logs:
-    Type: AWS::Logs::LogGroup
+  Invoke:
+    Type: AWS::Lambda::Permission
     Properties:
-      LogGroupName: !Sub '/aws/lambda/${Inference}'
-      RetentionInDays: 7
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref Inference
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Gateway}/*/*/*'
+  Integration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Gateway
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt Inference.Arn
+      PayloadFormatVersion: '2.0'
+      TimeoutInMillis: 29000
+  HealthRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Gateway
+      RouteKey: 'GET /health'
+      Target: !Sub 'integrations/${Integration}'
+  ModelRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Gateway
+      RouteKey: 'GET /v2/model'
+      Target: !Sub 'integrations/${Integration}'
+  CompleteRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Gateway
+      RouteKey: 'POST /v2/complete'
+      Target: !Sub 'integrations/${Integration}'
+  ChatRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Gateway
+      RouteKey: 'POST /v2/chat'
+      Target: !Sub 'integrations/${Integration}'
+  SimulateRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Gateway
+      RouteKey: 'POST /v2/simulate'
+      Target: !Sub 'integrations/${Integration}'
 Outputs:
   Endpoint:
     Value: !Sub 'https://${Gateway}.execute-api.${AWS::Region}.${AWS::URLSuffix}'

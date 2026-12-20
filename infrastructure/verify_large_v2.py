@@ -27,18 +27,12 @@ def aws(*args):
 
 
 def verify(frontend=None):
-    outputs = dict(
-        row.split("\t", 1)
-        for row in aws(
-            "cloudformation",
-            "describe-stacks",
-            "--stack-name",
-            "citta-large-v2",
-            "--query",
-            "Stacks[0].Outputs[].[OutputKey,OutputValue]",
-        ).splitlines()
+    url = aws(
+        "apigatewayv2",
+        "get-apis",
+        "--query",
+        "Items[?Name=='citta-large-v2-50m' && Tags.CittaRelease=='4102755636e217d3'].ApiEndpoint",
     )
-    url = outputs["Endpoint"]
     if not re.fullmatch(
         r"https://[a-z0-9]+\.execute-api\.ap-southeast-2\.amazonaws\.com", url
     ):
@@ -47,7 +41,7 @@ def verify(frontend=None):
         "secretsmanager",
         "get-secret-value",
         "--secret-id",
-        outputs["TokenSecret"],
+        "citta-large-v2-50m/token",
         "--query",
         "SecretString",
     )
