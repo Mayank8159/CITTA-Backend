@@ -1,0 +1,46 @@
+{
+  "source": "runs/CITTA_Large_V2_10M.ipynb",
+  "kind": "initial pretraining",
+  "device": "Tesla T4",
+  "resumed_from_step": 62,
+  "checkpoint": "v2-step-000000000612.pt",
+  "verification": "Colab restored the checksum-verified step 612 checkpoint for full validation.",
+  "metrics": {
+    "step": 612,
+    "processed": 10000000,
+    "unique": 10001977,
+    "unique_seen": 10000000,
+    "train_loss": 4.42095947265625,
+    "validation": {
+      "loss": 5.1133392453193665,
+      "perplexity": 166.2244935183243,
+      "targets": 4096
+    },
+    "lr": 2.4558727321766224e-10,
+    "micro": 4,
+    "accum": 8,
+    "tokens_s": 10780.764341123233,
+    "step_seconds": 1.5178549355000053,
+    "gpu_percent_sample": 98,
+    "peak_allocated": 2232271872,
+    "rss": 2175299584,
+    "parameters": 100000000,
+    "data_bytes": 60153678,
+    "hours_100k": 0.002576605600385812,
+    "checkpoint_bytes": 1201638709
+  },
+  "full_validation": {
+    "step": 612,
+    "processed": 10000000,
+    "split": "validation",
+    "targets": 23634,
+    "loss": 4.5232686402885065,
+    "perplexity": 92.136266634774
+  },
+  "validation_sha256": "97356f2be4138677ffece664d2c97fb1f1b68d3f772fcd2994c18cf9f99e3463",
+  "comparison_1m": {
+    "loss_change": -2.5091962372075383,
+    "perplexity_reduction_percent": 91.86664141141148
+  },
+  "estimated_drive_free_bytes": 467948235
+}

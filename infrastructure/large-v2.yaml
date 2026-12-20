@@ -1,0 +1,61 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: CITTA Large V2 50M pretraining inference
+Parameters:
+  ReleaseImage:
+    Type: String
+    AllowedPattern: '[0-9]{12}\.dkr\.ecr\.ap-southeast-2\.amazonaws\.com/citta-nano@sha256:[0-9a-f]{64}'
+Rules:
+  SelectedRegion:
+    Assertions:
+      - Assert: !Equals [!Ref AWS::Region, ap-southeast-2]
+Resources:
+  Token:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      GenerateSecretString:
+        PasswordLength: 48
+        ExcludePunctuation: true
+  Gateway:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 3
+        ThrottlingRateLimit: 1
+  Inference:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      ImageUri: !Ref ReleaseImage
+      Architectures: [x86_64]
+      MemorySize: 2048
+      Timeout: 25
+      Environment:
+        Variables:
+          CITTA_TOKENS: !Sub '{{resolve:secretsmanager:${Token}:SecretString}}'
+      Events:
+        Health:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Gateway, Path: /health, Method: GET}
+        Model:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Gateway, Path: /v2/model, Method: GET}
+        Complete:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Gateway, Path: /v2/complete, Method: POST}
+        Chat:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Gateway, Path: /v2/chat, Method: POST}
+        Simulate:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Gateway, Path: /v2/simulate, Method: POST}
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${Inference}'
+      RetentionInDays: 7
+Outputs:
+  Endpoint:
+    Value: !Sub 'https://${Gateway}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
+  TokenSecret:
+    Value: !Ref Token

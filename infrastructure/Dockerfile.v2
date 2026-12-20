@@ -1,0 +1,8 @@
+FROM public.ecr.aws/lambda/python:3.13 AS runtime
+COPY backend/requirements-inference.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu && pip install --no-cache-dir -r /tmp/requirements.txt
+COPY backend/app/ ./backend/app/
+FROM runtime AS release
+COPY runs/releases/large-v2-50m/v2.pt runs/releases/large-v2-50m/v2.sha256 ./release/
+ENV CITTA_V2_EXPORT=/var/task/release CITTA_THREADS=1
+CMD ["backend.app.v2_lambda.handler"]

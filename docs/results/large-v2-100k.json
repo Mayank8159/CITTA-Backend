@@ -1,0 +1,40 @@
+{
+  "source": "notebooks/train_colab.ipynb",
+  "kind": "pretraining smoke test",
+  "device": "Tesla T4",
+  "checkpoint": "v2-step-000000000007.pt",
+  "verification": "Colab read-back SHA-256 check reported by notebook",
+  "metrics": {
+    "step": 7,
+    "processed": 100000,
+    "unique": 129983,
+    "unique_seen": 100000,
+    "train_loss": 8.08162784576416,
+    "validation": {
+      "loss": 8.278663635253906,
+      "perplexity": 3938.927019998817,
+      "targets": 4096
+    },
+    "lr": 0.00020503239696281943,
+    "micro": 4,
+    "accum": 8,
+    "tokens_s": 12275.327018817634,
+    "step_seconds": 1.1637746402857374,
+    "gpu_percent_sample": 89,
+    "peak_allocated": 2231079936,
+    "rss": 1695367168,
+    "parameters": 100000000,
+    "data_bytes": 921714,
+    "hours_100k": 0.002262895133888934,
+    "checkpoint_bytes": 1201164341
+  },
+  "full_validation": {
+    "step": 7,
+    "processed": 100000,
+    "split": "validation",
+    "targets": 23634,
+    "loss": 8.088468472304113,
+    "perplexity": 3256.6960286952967,
+    "source": "notebooks/evaluate_colab.ipynb"
+  }
+}

@@ -1,0 +1,767 @@
+{
+  "HuggingFaceFW/fineweb-edu": {
+    "purpose": "pretrain",
+    "config": "sample-10BT",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu",
+    "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+    "declared_license": "odc-by",
+    "access": "public metadata",
+    "reported_splits": [],
+    "repository_bytes": 6190715174200,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "roneneldan/TinyStories": {
+    "purpose": "pretrain",
+    "config": "default",
+    "status": "bounded_local",
+    "url": "https://huggingface.co/datasets/roneneldan/TinyStories",
+    "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+    "declared_license": "cdla-sharing-1.0",
+    "access": "public metadata",
+    "reported_splits": [],
+    "repository_bytes": 17294456299,
+    "training_split": "train",
+    "validation_split": "held out locally from train",
+    "processed_tokens": 0,
+    "prepared_train_targets": 55497,
+    "download_bytes": 1048576,
+    "input_sha256": "1c00f67921651ecf58c88044983fa9fe93ce4b3a372d2633bfc1d1de9dd3710a"
+  },
+  "wikimedia/wikipedia": {
+    "purpose": "pretrain",
+    "config": "20231101.simple",
+    "status": "bounded_local",
+    "url": "https://huggingface.co/datasets/wikimedia/wikipedia",
+    "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+    "declared_license": [
+      "cc-by-sa-3.0",
+      "gfdl"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "train"
+    ],
+    "repository_bytes": 1428501645283,
+    "training_split": "train",
+    "validation_split": "held out locally from train",
+    "processed_tokens": 0,
+    "used_revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+    "prepared_train_targets": 55539,
+    "download_bytes": 156885218,
+    "input_sha256": "93e6b4551c5d10aedb7b52b6f0065d1f60c3a38c7a3f209c83c75947705782fd"
+  },
+  "HuggingFaceFW/fineweb": {
+    "purpose": "pretrain",
+    "config": "sample-10BT",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb",
+    "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+    "declared_license": "odc-by",
+    "access": "public metadata",
+    "reported_splits": [],
+    "repository_bytes": 117390103814494,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "SkunkworksAI/openwebtext": {
+    "purpose": "pretrain",
+    "config": "default",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/SkunkworksAI/openwebtext",
+    "revision": null,
+    "declared_license": null,
+    "access": "HTTP Error 401: Unauthorized",
+    "reported_splits": [],
+    "repository_bytes": null,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "OpenAssistant/oasst1": {
+    "purpose": "instruction",
+    "config": "default",
+    "status": "staged_review",
+    "url": "https://huggingface.co/datasets/OpenAssistant/oasst1",
+    "revision": "fdf72ae0827c1cda404aff25b6603abec9e3399b",
+    "declared_license": "apache-2.0",
+    "access": "public metadata",
+    "reported_splits": [
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 398331795,
+    "training_split": "train",
+    "validation_split": "held out locally from train",
+    "processed_tokens": 0,
+    "source": "https://huggingface.co/datasets/OpenAssistant/oasst1/resolve/main/data/train-00000-of-00001-b42a775f407cee45.parquet",
+    "download_bytes": 39516251,
+    "input_sha256": "bbfadf5ed1278ba2208c837fdcad865adf65f5df55d80abadab2745db13fcb5e",
+    "prepared_train_targets": 141210
+  },
+  "OpenAssistant/oasst2": {
+    "purpose": "instruction",
+    "config": "default",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/OpenAssistant/oasst2",
+    "revision": "179dd21fc55192153d94adb0e0ce8f69e222bf75",
+    "declared_license": "apache-2.0",
+    "access": "public metadata",
+    "reported_splits": [
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 1660040328,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "databricks/databricks-dolly-15k": {
+    "purpose": "instruction",
+    "config": "default",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/databricks/databricks-dolly-15k",
+    "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+    "declared_license": "cc-by-sa-3.0",
+    "access": "public metadata",
+    "reported_splits": [],
+    "repository_bytes": 125841104,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "li2017dailydialog/daily_dialog": {
+    "purpose": "instruction",
+    "config": "default",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/li2017dailydialog/daily_dialog",
+    "revision": "ffde34acefcd956529c39c4fc78d993b5b7f7520",
+    "declared_license": [
+      "cc-by-nc-sa-4.0"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 48200535,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "Muennighoff/natural-instructions": {
+    "purpose": "instruction",
+    "config": "default",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/Muennighoff/natural-instructions",
+    "revision": "a29a9757125f4bb1c26445ad0d2ef7d9b2cc9c4c",
+    "declared_license": null,
+    "access": "public metadata",
+    "reported_splits": [],
+    "repository_bytes": 9251059067,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "Muennighoff/flan": {
+    "purpose": "instruction",
+    "config": "default",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/Muennighoff/flan",
+    "revision": "049702ca5ffc5b3c62bf226aac67ba1493e8d548",
+    "declared_license": null,
+    "access": "public metadata",
+    "reported_splits": [],
+    "repository_bytes": 4412700600,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "google-research-datasets/go_emotions": {
+    "purpose": "emotion",
+    "config": "simplified",
+    "status": "staged_review",
+    "url": "https://huggingface.co/datasets/google-research-datasets/go_emotions",
+    "revision": "add492243ff905527e67aeb8b80c082af02207c3",
+    "declared_license": [
+      "apache-2.0"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 387542925,
+    "training_split": "train",
+    "validation_split": "held out locally from train",
+    "processed_tokens": 0,
+    "source": "https://raw.githubusercontent.com/google-research/google-research/master/goemotions/data/train.tsv",
+    "download_bytes": 3519053,
+    "input_sha256": "1c254a142be5c00e80d819b9ae1bbd36d94b2eeb8f4b1271846508d57e57d9c5",
+    "prepared_train_targets": 3345
+  },
+  "dair-ai/emotion": {
+    "purpose": "emotion",
+    "config": "split",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/dair-ai/emotion",
+    "revision": "cab853a1dbdf4c42c2b3ef2173804746df8825fe",
+    "declared_license": [
+      "other"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 462785045,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "facebook/empathetic_dialogues": {
+    "purpose": "emotion",
+    "config": "default",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/facebook/empathetic_dialogues",
+    "revision": "9e2bcd65bc66b458e226f0eda6808bf7d831b3e0",
+    "declared_license": [
+      "cc-by-nc-4.0"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 297093228,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "cardiffnlp/tweet_eval": {
+    "purpose": "emotion",
+    "config": "sentiment",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/cardiffnlp/tweet_eval",
+    "revision": "b3a375baf0f409c77e6bc7aa35102b7b3534f8be",
+    "declared_license": [
+      "unknown"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 435513031,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "declare-lab/MELD": {
+    "purpose": "emotion",
+    "config": "default",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/declare-lab/MELD",
+    "revision": "9abc51ee7903424ffb971297608aa6d3d0de3bfa",
+    "declared_license": "gpl-3.0",
+    "access": "public metadata",
+    "reported_splits": [],
+    "repository_bytes": 11800840744,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "rajpurkar/squad": {
+    "purpose": "retrieval",
+    "config": "plain_text",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/rajpurkar/squad",
+    "revision": "7b6d24c440a36b6815f21b70d25016731768db1f",
+    "declared_license": "cc-by-sa-4.0",
+    "access": "public metadata",
+    "reported_splits": [
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 16279705,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "rajpurkar/squad_v2": {
+    "purpose": "retrieval",
+    "config": "squad_v2",
+    "status": "staged_review",
+    "url": "https://huggingface.co/datasets/rajpurkar/squad_v2",
+    "revision": "3ffb306f725f7d2ce8394bc1873b24868140c412",
+    "declared_license": [
+      "cc-by-sa-4.0"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 17738055,
+    "training_split": "train",
+    "validation_split": "held out locally from train",
+    "processed_tokens": 0,
+    "source": "https://rajpurkar.github.io/SQuAD-explorer/dataset/train-v2.0.json",
+    "download_bytes": 42123633,
+    "input_sha256": "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002",
+    "prepared_train_targets": 7543
+  },
+  "google-research-datasets/natural_questions": {
+    "purpose": "retrieval",
+    "config": "default",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/google-research-datasets/natural_questions",
+    "revision": "e8103d566bef4154c2c12b17c6095ec5275840cc",
+    "declared_license": [
+      "cc-by-sa-3.0"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 61486285796,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "mandshum/trivia_qa": {
+    "purpose": "retrieval",
+    "config": "rc",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/mandshum/trivia_qa",
+    "revision": null,
+    "declared_license": null,
+    "access": "HTTP Error 401: Unauthorized",
+    "reported_splits": [],
+    "repository_bytes": null,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "hotpotqa/hotpot_qa": {
+    "purpose": "retrieval",
+    "config": "distractor",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa",
+    "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+    "declared_license": [
+      "cc-by-sa-4.0"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 414841916,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "microsoft/wiki_qa": {
+    "purpose": "retrieval",
+    "config": "default",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/microsoft/wiki_qa",
+    "revision": "3f104672b5de699878fe7907afc486f0de325eb5",
+    "declared_license": [
+      "other"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 83221556,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "google/boolq": {
+    "purpose": "retrieval",
+    "config": "default",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/google/boolq",
+    "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+    "declared_license": [
+      "cc-by-sa-3.0"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 183397478,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "openai/gsm8k": {
+    "purpose": "tool",
+    "config": "main",
+    "status": "staged_review",
+    "url": "https://huggingface.co/datasets/openai/gsm8k",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "declared_license": [
+      "mit"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "test",
+      "train"
+    ],
+    "repository_bytes": 11758552,
+    "training_split": "train",
+    "validation_split": "held out locally from train",
+    "processed_tokens": 0,
+    "source": "https://raw.githubusercontent.com/openai/grade-school-math/master/grade_school_math/data/train.jsonl",
+    "download_bytes": 4166206,
+    "input_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+    "prepared_train_targets": 96669
+  },
+  "hendrycks/competition_math": {
+    "purpose": "tool",
+    "config": "default",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/hendrycks/competition_math",
+    "revision": "71b758ecc688b2822d07ffa7f8393299f1dc7cac",
+    "declared_license": [
+      "mit"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "test",
+      "train"
+    ],
+    "repository_bytes": 107709951,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "allenai/math_qa": {
+    "purpose": "tool",
+    "config": "default",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/allenai/math_qa",
+    "revision": "c4f1cc784c04c4957b50c97858f23893b633eea6",
+    "declared_license": [
+      "apache-2.0"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 266851779,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "deepmind/aqua_rat": {
+    "purpose": "tool",
+    "config": "raw",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/deepmind/aqua_rat",
+    "revision": "33301c6a050c96af81f63cad5562cb5363e88971",
+    "declared_license": [
+      "apache-2.0"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 516979658,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "ChilleD/SVAMP": {
+    "purpose": "tool",
+    "config": "default",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/ChilleD/SVAMP",
+    "revision": "5e0bf1e5e7c0e9c4bc39180d224f41f3f801b7ef",
+    "declared_license": "mit",
+    "access": "public metadata",
+    "reported_splits": [
+      "test",
+      "train"
+    ],
+    "repository_bytes": 13270654,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "code-search-net/code_search_net": {
+    "purpose": "code",
+    "config": "python",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/code-search-net/code_search_net",
+    "revision": "bd0cf261e357a3eb5c8fba490d23ec1a1cd59555",
+    "declared_license": [
+      "other"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 9043417317,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "bigcode/the-stack": {
+    "purpose": "code",
+    "config": "default",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/bigcode/the-stack",
+    "revision": "153f6301d232928d7f90d09b37fceb4fadc2c950",
+    "declared_license": [
+      "other"
+    ],
+    "access": "gated",
+    "reported_splits": [],
+    "repository_bytes": 1428808044994,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "bigcode/the-stack-dedup": {
+    "purpose": "code",
+    "config": "default",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/bigcode/the-stack-dedup",
+    "revision": "17cad72c886a2858e08d4c349a00d6466f54df63",
+    "declared_license": [
+      "other"
+    ],
+    "access": "gated",
+    "reported_splits": [],
+    "repository_bytes": 2635074387977,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "google-research-datasets/mbpp": {
+    "purpose": "code",
+    "config": "full",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/google-research-datasets/mbpp",
+    "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "declared_license": [
+      "cc-by-4.0"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "prompt",
+      "test",
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 53464300,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "fever/fever": {
+    "purpose": "alignment",
+    "config": "v1.0",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/fever/fever",
+    "revision": "2a74f2909caf2b8656343aeb8203e50bf84dcb56",
+    "declared_license": [
+      "cc-by-sa-3.0",
+      "gpl-3.0"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "labelled_dev",
+      "paper_dev",
+      "paper_test",
+      "train",
+      "unlabelled_dev",
+      "unlabelled_test",
+      "validation",
+      "wikipedia_pages"
+    ],
+    "repository_bytes": 45066828121,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "facebook/anli": {
+    "purpose": "alignment",
+    "config": "plain_text",
+    "status": "hold",
+    "url": "https://huggingface.co/datasets/facebook/anli",
+    "revision": "8e4813d81f46d313dac7892e1c28076917cfcdf9",
+    "declared_license": [
+      "cc-by-nc-4.0"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "dev_r1",
+      "dev_r2",
+      "dev_r3",
+      "test_r1",
+      "test_r2",
+      "test_r3",
+      "train_r1",
+      "train_r2",
+      "train_r3"
+    ],
+    "repository_bytes": 1411045581,
+    "training_split": null,
+    "validation_split": null,
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "cais/mmlu": {
+    "purpose": "evaluation",
+    "config": "all",
+    "status": "evaluation_only",
+    "url": "https://huggingface.co/datasets/cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "declared_license": [
+      "mit"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "auxiliary_train",
+      "dev",
+      "test",
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 95421341342,
+    "training_split": null,
+    "validation_split": "test",
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "allenai/ai2_arc": {
+    "purpose": "evaluation",
+    "config": "ARC-Challenge",
+    "status": "evaluation_only",
+    "url": "https://huggingface.co/datasets/allenai/ai2_arc",
+    "revision": "210d026faf9955653af8916fad021475a3f00453",
+    "declared_license": [
+      "cc-by-sa-4.0"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 94480182,
+    "training_split": null,
+    "validation_split": "test",
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "Rowan/hellaswag": {
+    "purpose": "evaluation",
+    "config": "default",
+    "status": "evaluation_only",
+    "url": "https://huggingface.co/datasets/Rowan/hellaswag",
+    "revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+    "declared_license": null,
+    "access": "public metadata",
+    "reported_splits": [
+      "test",
+      "train",
+      "validation"
+    ],
+    "repository_bytes": 36796285,
+    "training_split": null,
+    "validation_split": "validation",
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "truthfulqa/truthful_qa": {
+    "purpose": "evaluation",
+    "config": "generation",
+    "status": "evaluation_only",
+    "url": "https://huggingface.co/datasets/truthfulqa/truthful_qa",
+    "revision": "741b8276f2d1982aa3d5b832d3ee81ed3b896490",
+    "declared_license": [
+      "apache-2.0"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "validation"
+    ],
+    "repository_bytes": 20547824,
+    "training_split": null,
+    "validation_split": "validation",
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  },
+  "openai/openai_humaneval": {
+    "purpose": "evaluation",
+    "config": "openai_humaneval",
+    "status": "evaluation_only",
+    "url": "https://huggingface.co/datasets/openai/openai_humaneval",
+    "revision": "7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544",
+    "declared_license": [
+      "mit"
+    ],
+    "access": "public metadata",
+    "reported_splits": [
+      "test"
+    ],
+    "repository_bytes": 12363477,
+    "training_split": null,
+    "validation_split": "test",
+    "processed_tokens": 0,
+    "prepared_train_targets": 0
+  }
+}

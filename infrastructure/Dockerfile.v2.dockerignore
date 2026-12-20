@@ -1,0 +1,5 @@
+**
+!backend/app/*.py
+!backend/requirements-inference.txt
+!runs/releases/large-v2-50m/v2.pt
+!runs/releases/large-v2-50m/v2.sha256

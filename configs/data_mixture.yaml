@@ -1,0 +1,11 @@
+{
+  "token_budget": 130000,
+  "weights": {
+    "HuggingFaceFW/fineweb-edu": 45,
+    "roneneldan/TinyStories": 20,
+    "wikimedia/wikipedia": 20,
+    "programming": 5,
+    "buddhist": 5,
+    "other": 5
+  }
+}

@@ -1,5 +1,7 @@
 # CITTA Backend
 
+**Large V2** is frozen at 50 million pretraining targets and 100 million parameters. See [the API and frontend guide](docs/LARGE_V2_API.md) for the separate inference service, verified weights, deployment and request examples. The existing Medium service is independent.
+
 **Cognitive Intelligence through Transient Thought Architecture**
 
 CITTA is an experimental conversational AI backend built with FastAPI and PyTorch. It combines a recurrent conversation state with a small language model, arithmetic, a limited set of astronomy facts, and saved-note retrieval.

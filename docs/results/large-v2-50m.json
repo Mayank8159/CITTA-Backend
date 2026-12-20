@@ -1,0 +1,70 @@
+{
+  "source": "runs/CITTA_Large_V2_50M.ipynb",
+  "kind": "early pretraining",
+  "device": "Tesla T4",
+  "resumed_from_step": 612,
+  "checkpoint": "v2-step-000000003054.pt",
+  "verification": "Colab restored the checksum-verified step 3054 checkpoint for full validation. Drive lists both new checkpoint files at the logged sizes and both SHA-256 markers.",
+  "midpoint": {
+    "step": 1833,
+    "processed": 30004864,
+    "unique": 50000194,
+    "unique_seen": 30004864,
+    "train_loss": 3.492405444383621,
+    "validation": {
+      "loss": 3.981844335794449,
+      "perplexity": 53.615828686403376,
+      "targets": 4096
+    },
+    "lr": 0.00015013571678411822,
+    "micro": 4,
+    "accum": 8,
+    "tokens_s": 10688.205419356995,
+    "step_seconds": 1.5329046698828948,
+    "gpu_percent_sample": 99,
+    "peak_allocated": 2232271872,
+    "rss": 2000146432,
+    "parameters": 100000000,
+    "data_bytes": 300142980,
+    "hours_100k": 0.0025989187789626986,
+    "checkpoint_bytes": 1202324981
+  },
+  "metrics": {
+    "step": 3054,
+    "processed": 50000000,
+    "unique": 50000194,
+    "unique_seen": 50000000,
+    "train_loss": 3.465511441230774,
+    "validation": {
+      "loss": 3.740551918745041,
+      "perplexity": 42.1212312479022,
+      "targets": 4096
+    },
+    "lr": 2.0495930636021952e-11,
+    "micro": 4,
+    "accum": 8,
+    "tokens_s": 10659.169944287505,
+    "step_seconds": 1.5367065602321883,
+    "gpu_percent_sample": 97,
+    "peak_allocated": 2232271872,
+    "rss": 1925566464,
+    "parameters": 100000000,
+    "data_bytes": 300142980,
+    "hours_100k": 0.002605998208393753,
+    "checkpoint_bytes": 1202325237
+  },
+  "full_validation": {
+    "step": 3054,
+    "processed": 50000000,
+    "split": "validation",
+    "targets": 23634,
+    "loss": 2.965829919455287,
+    "perplexity": 19.410805964078097
+  },
+  "validation_sha256": "97356f2be4138677ffece664d2c97fb1f1b68d3f772fcd2994c18cf9f99e3463",
+  "comparison_10m": {
+    "loss_change": -1.5574387208332197,
+    "perplexity_reduction_percent": 78.93250218068627
+  },
+  "estimated_drive_free_bytes": 410563069
+}
