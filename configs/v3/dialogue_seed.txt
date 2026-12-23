@@ -1,0 +1,36 @@
+Why does an ice cube shrink in warm water?|Heat flows into the ice and melts it.|Where does the ice go?|It becomes liquid water and mixes with the rest of the water.
+गर्म पानी में बर्फ छोटी क्यों होती जाती है?|बर्फ गर्मी लेकर पिघलती है।|फिर बर्फ कहाँ जाती है?|वह पानी बनकर बाकी पानी में मिल जाती है।
+Garam paani mein baraf chhoti kyun hoti hai?|Garmi milne se baraf pighalti hai.|Phir baraf kahan jaati hai?|Woh paani ban kar baaki paani mein mil jaati hai.
+Why do wet clothes dry faster in a breeze?|Moving air carries water vapor away from the fabric.|Does that work in the shade?|Yes. Water can evaporate without direct sunlight.
+हवा चलने पर कपड़े जल्दी क्यों सूखते हैं?|हवा कपड़ों के पास की भाप को दूर ले जाती है।|क्या छाया में भी ऐसा होता है?|हाँ। धूप के बिना भी पानी भाप बन सकता है।
+Hawa mein kapde jaldi kyun sookhte hain?|Hawa kapdon ke paas se nami hataati hai.|Kya chhaon mein bhi aisa hota hai?|Haan, bina dhoop ke bhi paani bhaap ban sakta hai.
+Why does a shadow form?|An object blocks light from reaching a surface.|How can I move it without touching the object?|Move the light source to change the direction of the shadow.
+परछाई क्यों बनती है?|कोई चीज़ रोशनी का रास्ता रोकती है तो परछाई बनती है।|चीज़ को छुए बिना परछाई कैसे बदलूँ?|टॉर्च की दिशा बदलकर देखो।
+Parchhai kyun banti hai?|Jab koi cheez roshni ka raasta rokti hai to parchhai banti hai.|Cheez ko bina chhuye ise kaise badlun?|Torch ko doosri taraf le jao.
+Why can we see the Moon at night?|Sunlight reflects off the Moon and reaches our eyes.|Does it make its own visible light like the Sun?|No. The light we normally see from the Moon is reflected sunlight.
+चाँद रात में क्यों दिखता है?|सूरज की रोशनी चाँद से टकराकर हमारी आँखों तक आती है।|क्या वह सूरज की तरह चमकता है?|नहीं। हमें चाँद से लौटती हुई सूरज की रोशनी दिखती है।
+Raat ko chaand kaise dikhta hai?|Suraj ki roshni chaand se takra kar hamari aankhon tak aati hai.|Kya woh suraj ki tarah khud chamakta hai?|Nahi, humein usse lautne wali dhoop dikhti hai.
+Why do I hear an echo in a tunnel?|Sound reflects off the walls and returns to your ears.|Why is there a delay?|The sound takes time to travel to the wall and back.
+सुरंग में गूँज क्यों सुनाई देती है?|आवाज़ दीवारों से टकराकर वापस आती है।|थोड़ी देर बाद क्यों सुनाई देती है?|आवाज़ को दीवार तक जाने और लौटने में समय लगता है।
+Surang mein awaaz kyun goonjti hai?|Awaaz deewaron se takra kar wapas aati hai.|Thodi der baad kyun sunai deti hai?|Awaaz ko deewar tak jaane aur lautne mein waqt lagta hai.
+How can I tell a map from a globe?|A map is usually flat. A globe is a round model of Earth.|Which one can I fold into a pocket?|A paper map can be folded to fit in a pocket.
+नक्शे और ग्लोब में क्या अंतर है?|नक्शा आम तौर पर सपाट होता है। ग्लोब पृथ्वी का गोल नमूना है।|जेब में कौन सा रखूँ?|कागज़ का नक्शा मोड़कर जेब में रख सकते हो।
+Map aur globe mein kya farak hai?|Map aksar flat hota hai. Globe dharti ka gol model hai.|Pocket mein kya rakhun?|Paper map ko fold karke pocket mein rakh sakte ho.
+How is compassion practiced in Buddhism?|Compassion means noticing suffering and wishing to relieve it.|How could I practice that with a friend?|Listen to your friend and ask what kind of help would be welcome.
+बौद्ध परंपरा में करुणा का क्या अर्थ है?|करुणा दूसरों का दुख समझकर उसे कम करने की इच्छा है।|दोस्त के साथ इसे कैसे अपनाऊँ?|उसकी बात सुनो और पूछो कि उसे कैसी मदद चाहिए।
+Buddhist parampara mein karuna ka kya matlab hai?|Karuna ka matlab hai dukh samajhna aur use kam karna chahna.|Dost ke saath ise kaise apnaun?|Uski baat suno aur poochho ki use kaisi madad chahiye.
+What does right speech encourage in Buddhist practice?|It encourages truthful, kind and useful speech.|How can I disagree kindly?|Describe the point you disagree with without insulting the person.
+बौद्ध अभ्यास में सम्यक वाणी कैसी होती है?|इसमें सच बोलने और कटु वचनों से बचने पर ज़ोर है।|असहमति कैसे जताऊँ?|व्यक्ति का अपमान किए बिना बताओ कि किस बात पर मतभेद है।
+Buddhist practice mein right speech kya sikhati hai?|Sach bolna aur kadve shabdon se bachna.|Asahmati kaise jataun?|Bina insult kiye batao ki tum kis baat se sehmat nahi ho.
+How can I practice mindful walking?|Notice the sensations in your feet as you walk.|What if my attention drifts?|Notice the distraction and gently return your attention to the next step.
+चलते समय सजग कैसे रहूँ?|पैरों के ज़मीन छूने का अनुभव महसूस करो।|ध्यान भटक जाए तो क्या करूँ?|ध्यान भटकने को पहचानो और फिर अगले कदम पर ध्यान लाओ।
+Chalte waqt mindful kaise rahun?|Pairon ka zameen ko chhoona mehsoos karo.|Dhyan bhatak jaaye toh?|Use notice karo aur dhyan wapas agle kadam par lao.
+I left a blue notebook beside a lamp. What color was it?|The notebook was blue.|Where did I leave it?|You left it beside a lamp.
+मैंने नीली कॉपी दीपक के पास रखी। कॉपी किस रंग की थी?|कॉपी नीली थी।|मैंने उसे कहाँ रखा था?|तुमने उसे दीपक के पास रखा था।
+Maine neeli copy lamp ke paas rakhi. Copy kis rang ki thi?|Copy neeli thi.|Maine use kahan rakha tha?|Tumne use lamp ke paas rakha tha.
+Rina borrowed a pencil from Ravi. Who lent it?|Ravi lent the pencil to Rina.|When will she return it?|The sentence does not say when Rina will return it.
+रीना ने रवि से पेंसिल उधार ली। उसे किसने पेंसिल दी?|रवि ने रीना को पेंसिल दी।|वह इसे कब लौटाएगी?|वाक्य में लौटाने का समय नहीं बताया गया है।
+Rina ne Ravi se pencil udhaar li. Kisne pencil di?|Ravi ne Rina ko pencil di.|Woh use kab lautayegi?|Lautane ka waqt nahi bataya gaya hai.
+Help me thank a teacher for lending a book.|Thank you for lending me the book.|Can you make it warmer?|Thank you for sharing your book with me. I really appreciate your kindness.
+किताब उधार देने के लिए शिक्षक को धन्यवाद कैसे दूँ?|मुझे किताब देने के लिए धन्यवाद।|इसे थोड़ा आत्मीय बनाओ।|आपने अपनी किताब मुझे पढ़ने दी, इसके लिए दिल से धन्यवाद।
+Teacher ko book dene ke liye thanks kaise bolun?|Book dene ke liye thank you.|Thoda aur personal bana do.|Apni book mere saath share karne ke liye dil se thank you.

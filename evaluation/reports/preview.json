@@ -1,0 +1,30 @@
+{
+  "scenarios": 642,
+  "v3_model": null,
+  "v2": {
+    "turns": 1031,
+    "median_ms": 0.1,
+    "exact_correct": 21,
+    "exact_trials": 21,
+    "repeated_fourgram_turns": 0,
+    "sources": {
+      "calculator": 21,
+      "clarification": 984,
+      "greeting": 1,
+      "support": 25
+    }
+  },
+  "v3": {
+    "turns": 1031,
+    "median_ms": 2.01,
+    "exact_correct": 21,
+    "exact_trials": 21,
+    "repeated_fourgram_turns": 2,
+    "sources": {
+      "calculator": 21,
+      "memory": 1,
+      "retrieval": 127,
+      "unavailable": 882
+    }
+  }
+}

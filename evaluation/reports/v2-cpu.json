@@ -1,0 +1,146 @@
+{
+  "stage": "v2-pretraining",
+  "torch": "2.16.0+cpu",
+  "threads": 2,
+  "processed": 50000000,
+  "load_seconds": 3.2945926999673247,
+  "fp32": {
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "text": ", there was a small girl named Lily. She was very happy and loved to play with her toys. One day, Lily's mom said, \"Lily,",
+        "stop": "length",
+        "usage": {
+          "input_tokens": 5,
+          "output_tokens": 32
+        },
+        "generation_ms": 1510.19
+      },
+      {
+        "prompt": "A tree needs sunlight because",
+        "text": " it is not a good thing.",
+        "stop": "eos",
+        "usage": {
+          "input_tokens": 6,
+          "output_tokens": 7
+        },
+        "generation_ms": 257.52
+      },
+      {
+        "prompt": "How would you greet a classmate?",
+        "text": " I'm so happy to have a friend. I'm so glad I could help you. I'm so glad I could help you. I'm so glad I",
+        "stop": "length",
+        "usage": {
+          "input_tokens": 9,
+          "output_tokens": 32
+        },
+        "generation_ms": 1103.82
+      },
+      {
+        "prompt": "Write one sentence about a river.",
+        "text": "",
+        "stop": "eos",
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 0
+        },
+        "generation_ms": 47.37
+      },
+      {
+        "prompt": "\u0928\u092e\u0938\u094d\u0924\u0947, \u0906\u092a \u0915\u0948\u0938\u0947 \u0939\u0948\u0902?",
+        "text": ", \u0930",
+        "stop": "repetition",
+        "usage": {
+          "input_tokens": 36,
+          "output_tokens": 4
+        },
+        "generation_ms": 251.44
+      },
+      {
+        "prompt": "Paani ka rang kaisa hai?",
+        "text": " (Skai ka) is a kaqi",
+        "stop": "repetition",
+        "usage": {
+          "input_tokens": 13,
+          "output_tokens": 13
+        },
+        "generation_ms": 577.04
+      }
+    ],
+    "warm_tokens_s": 25.031400998574103,
+    "first_generation_ms": 1510.19,
+    "rss_bytes": 706748416,
+    "loop_stops": 2
+  },
+  "fp32_peak_rss_sample": 1492848640,
+  "int8": {
+    "samples": [
+      {
+        "prompt": "Once upon a time",
+        "text": ", there was a small girl named Lily. She was very happy and loved to play with her toys. One day, Lily's mom said, \"Lily,",
+        "stop": "length",
+        "usage": {
+          "input_tokens": 5,
+          "output_tokens": 32
+        },
+        "generation_ms": 1131.59
+      },
+      {
+        "prompt": "A tree needs sunlight because",
+        "text": " it is not a good thing.",
+        "stop": "eos",
+        "usage": {
+          "input_tokens": 6,
+          "output_tokens": 7
+        },
+        "generation_ms": 315.83
+      },
+      {
+        "prompt": "How would you greet a classmate?",
+        "text": " I'm so happy to have a friend. I'm so glad I could help you. I'm so glad I could help you. I'm so glad I",
+        "stop": "length",
+        "usage": {
+          "input_tokens": 9,
+          "output_tokens": 32
+        },
+        "generation_ms": 1127.71
+      },
+      {
+        "prompt": "Write one sentence about a river.",
+        "text": "",
+        "stop": "eos",
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 0
+        },
+        "generation_ms": 27.25
+      },
+      {
+        "prompt": "\u0928\u092e\u0938\u094d\u0924\u0947, \u0906\u092a \u0915\u0948\u0938\u0947 \u0939\u0948\u0902?",
+        "text": ", \u0930",
+        "stop": "repetition",
+        "usage": {
+          "input_tokens": 36,
+          "output_tokens": 4
+        },
+        "generation_ms": 255.91
+      },
+      {
+        "prompt": "Paani ka rang kaisa hai?",
+        "text": " (Skai ka) is a kaqi",
+        "stop": "repetition",
+        "usage": {
+          "input_tokens": 13,
+          "output_tokens": 13
+        },
+        "generation_ms": 726.13
+      }
+    ],
+    "warm_tokens_s": 22.830770986982383,
+    "first_generation_ms": 1131.59,
+    "rss_bytes": 815947776,
+    "loop_stops": 2
+  },
+  "int8_peak_rss_sample": 819597312,
+  "equal_outputs": 6
+}

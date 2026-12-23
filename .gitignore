@@ -34,3 +34,11 @@ datasets/raw/
 *.pth
 *.ckpt
 *.sqlite3*
+
+# Private training, evaluation drafts and notebook working copies
+.ipynb_checkpoints/
+*.safetensors.index.json
+*.zip.[0-9][0-9]
+evaluation/reports/*review*.csv
+evaluation/private/
+notebooks/*_executed.ipynb
